@@ -1,0 +1,372 @@
+/* =========================================
+   INDICADOR DE MONITORAMENTO
+========================================= */
+
+.historico-indicador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a1a1aa;
+}
+
+.historico-indicador::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a1a1aa;
+    flex-shrink: 0;
+}
+
+.historico-indicador.ativo {
+    color: #4ade80;
+}
+
+.historico-indicador.ativo::before {
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.35);
+}
+
+.historico-indicador.inativo {
+    color: #facc15;
+}
+
+.historico-indicador.inativo::before {
+    background: #facc15;
+}
+
+
+/* =========================================
+   BOTÕES DAS OFERTAS
+========================================= */
+
+.historico-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    min-width: 140px;
+}
+
+.historico-acoes .modal-oferta-botao {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.historico-botao {
+    appearance: none;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #ff791f;
+    border-radius: 8px;
+    background: transparent;
+    color: #ff791f;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.historico-botao:hover {
+    background: rgba(255, 121, 31, 0.12);
+}
+
+.historico-botao:focus-visible {
+    outline: 2px solid #ff791f;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   FUNDO DO SEGUNDO MODAL
+========================================= */
+
+.historico-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+
+/* =========================================
+   MODAL DO HISTÓRICO
+========================================= */
+
+.historico-modal {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 32px;
+    border: 1px solid #3b2b25;
+    border-radius: 18px;
+    background: #16161e;
+    color: #f4f4f5;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.65);
+    scrollbar-width: thin;
+    scrollbar-color: #55555e #16161e;
+}
+
+.historico-modal h2 {
+    margin: 0 40px 8px 0;
+    color: #ff791f;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.historico-modal h3 {
+    margin: 28px 0 16px;
+    color: #f4f4f5;
+    font-size: 19px;
+}
+
+.historico-subtitulo {
+    margin: 0 0 26px;
+    color: #a1a1aa;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   BOTÃO DE FECHAR
+========================================= */
+
+.historico-fechar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #383840;
+    border-radius: 8px;
+    background: #22222b;
+    color: #f4f4f5;
+    font-size: 26px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.historico-fechar:hover {
+    background: #ff791f;
+    color: #101015;
+}
+
+
+/* =========================================
+   ESTATÍSTICAS
+========================================= */
+
+.historico-estatisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.historico-estatistica {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #303038;
+    border-radius: 12px;
+    background: #202027;
+}
+
+.historico-estatistica span {
+    color: #a1a1aa;
+    font-size: 13px;
+}
+
+.historico-estatistica strong {
+    color: #f4f4f5;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.historico-estatistica.menor strong {
+    color: #4ade80;
+}
+
+.historico-estatistica.maior strong {
+    color: #ff791f;
+}
+
+
+/* =========================================
+   GRÁFICO CHART.JS
+========================================= */
+
+.historico-grafico {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #303038;
+    border-radius: 12px;
+    background: #111116;
+}
+
+.historico-grafico canvas {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================
+   TABELA DE REGISTROS
+========================================= */
+
+.historico-tabela-container {
+    width: 100%;
+    max-height: 280px;
+    overflow: auto;
+    border: 1px solid #303038;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.historico-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.historico-tabela th {
+    position: sticky;
+    top: 0;
+    padding: 14px 16px;
+    background: #24242d;
+    color: #ff791f;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.historico-tabela td {
+    padding: 14px 16px;
+    border-top: 1px solid #303038;
+    color: #e4e4e7;
+    white-space: nowrap;
+}
+
+.historico-tabela tbody tr:nth-child(even) {
+    background: #1c1c24;
+}
+
+.historico-tabela tbody tr:hover {
+    background: #282831;
+}
+
+.historico-tabela td:nth-child(2) {
+    font-weight: 600;
+}
+
+.historico-tabela td:nth-child(3) {
+    color: #4ade80;
+}
+
+
+/* =========================================
+   MENSAGENS E OBSERVAÇÕES
+========================================= */
+
+.historico-mensagem {
+    padding: 24px;
+    color: #a1a1aa;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.historico-observacao {
+    margin: 12px 0;
+    color: #a1a1aa;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   CONTROLE DE VISIBILIDADE
+========================================= */
+
+.historico-fundo[hidden],
+.historico-indicador[hidden],
+.historico-botao[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .historico-fundo {
+        padding: 12px;
+    }
+
+    .historico-modal {
+        padding: 20px;
+        max-height: 94vh;
+        border-radius: 12px;
+    }
+
+    .historico-modal h2 {
+        font-size: 22px;
+    }
+
+    .historico-estatisticas {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .historico-estatistica {
+        padding: 14px;
+    }
+
+    .historico-estatistica strong {
+        font-size: 20px;
+    }
+
+    .historico-grafico {
+        height: 240px;
+        padding: 6px;
+    }
+
+    .historico-acoes {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .historico-tabela th,
+    .historico-tabela td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}

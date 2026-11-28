@@ -1,0 +1,57 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS / Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.metadata/
+*.launch
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Credenciais e configuracoes privadas ###
+application-local.properties
+.env
+.env.*
+!.env.example
+
+### Arquivos de log ###
+*.log
+
+### Backups do banco de dados ###
+backup/
+backups/
+*.backup
+*.dump
+
+### Arquivos temporarios ###
+*.tmp
+
+### Arquivos do sistema operacional ###
+.DS_Store
+Thumbs.db

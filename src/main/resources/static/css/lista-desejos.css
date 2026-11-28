@@ -1,0 +1,20 @@
+/* Estilos exclusivos da lista de desejos. O style.css original permanece intacto. */
+.desejos-pagina { max-width: 1120px; margin: 0 auto; padding: 64px 6% 100px; min-height: calc(100vh - 85px); }
+.desejos-cabecalho { margin-bottom: 32px; }
+.desejos-cabecalho h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 12px; }
+.desejos-cabecalho > p:last-child { color: #b7b7c1; line-height: 1.6; }
+.desejos-lista { display: flex; flex-direction: column; gap: 12px; }
+.desejo-item { display: flex; align-items: center; gap: 22px; padding: 18px; background: #15151c; border: 1px solid #30262a; border-radius: 12px; }
+.desejo-capa { width: 78px; height: 108px; object-fit: contain; flex-shrink: 0; background: #101015; border-radius: 8px; }
+.desejo-conteudo { flex: 1; min-width: 0; }
+.desejo-nome { font-size: 18px; margin-bottom: 10px; overflow-wrap: anywhere; }
+.desejo-preco { color: #ff9145; font-weight: bold; font-size: 20px; }
+.desejo-observacao { color: #aaaab5; font-size: 13px; margin-top: 6px; }
+.desejo-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+.desejo-acoes button { border: 1px solid #ff791f; border-radius: 8px; padding: 12px 16px; font: bold 13px Arial, sans-serif; cursor: pointer; }
+.desejo-ver { background: #ff791f; color: #101015; }
+.desejo-remover { background: transparent; color: #ff9145; }
+.desejo-acoes button:hover { filter: brightness(1.15); }
+.desejo-acoes button:disabled { opacity: .55; cursor: wait; }
+@media (max-width: 760px) { .desejo-item { flex-wrap: wrap; gap: 14px; } .desejo-acoes { width: 100%; } .desejo-acoes button { flex: 1; } }
+@media (max-width: 420px) { .desejos-pagina { padding: 40px 5%; } .desejo-capa { width: 65px; height: 90px; } .desejo-nome { font-size: 16px; } }

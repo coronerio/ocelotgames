@@ -1,0 +1,37 @@
+# PostgreSQL
+
+spring.datasource.username=ocelot_app
+spring.datasource.password=SUA_SENHA_POSTGRESQL
+
+# IGDB / Twitch
+
+igdb.client-id=SEU_CLIENT_ID
+igdb.client-secret=SEU_CLIENT_SECRET
+
+# IsThereAnyDeal
+
+itad.api-key=SUA_CHAVE_ITAD
+
+# Configuracoes opcionais do banco de dados
+
+# backup.database=ocelotGames
+# backup.host=localhost
+# backup.port=5432
+
+# Configuracoes opcionais de backup
+
+# Informe o caminho do pg_dump caso nao esteja no PATH.
+
+# backup.pg-dump-path=C:/Program Files/PostgreSQL/18/bin/pg_dump.exe
+
+# Diretorio personalizado para armazenamento dos backups.
+
+# backup.directory=${user.home}/ocelotGames/backups
+
+# Habilita o backup automatico.
+
+# backup.enabled=true
+
+# Quantidade de backups automaticos mantidos.
+
+# backup.retention=7

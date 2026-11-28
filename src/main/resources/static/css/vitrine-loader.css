@@ -1,0 +1,337 @@
+
+#ocelot-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 24px;
+    overflow: auto;
+
+    background: radial-gradient(
+        ellipse at center,
+        #29130e 0%,
+        #130d10 48%,
+        #08080d 100%
+    );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+#ocelot-loading.ocelot-loading-saindo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#ocelot-loading .ocelot-loader-conteudo {
+    box-sizing: border-box;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: min(100%, 420px);
+    margin: auto;
+
+    gap: 28px;
+}
+
+#ocelot-loading .ocelot-loader-buraco-negro {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: 280px;
+    height: 280px;
+    max-width: 65vw;
+    max-height: 65vw;
+
+    margin: 0;
+    padding: 0;
+
+    isolation: isolate;
+
+    animation: loader-flutuar 6s ease-in-out infinite;
+}
+
+#ocelot-loading .ocelot-loader-disco {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #ffcb88 0%,
+        #ffaa53 25%,
+        #ff751c 58%,
+        #b43d0a 100%
+    );
+
+    box-shadow:
+        0 0 35px rgba(255, 110, 24, 0.28),
+        0 0 75px rgba(255, 85, 10, 0.12);
+
+    animation: loader-girar 12s linear infinite;
+}
+
+#ocelot-loading .ocelot-loader-centro {
+    position: absolute;
+    z-index: 2;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 62%;
+    height: 62%;
+
+    padding: 0;
+    margin: 0;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #160801 0%,
+        #060302 60%,
+        #000000 100%
+    );
+
+    box-shadow:
+        0 0 0 3px rgba(255, 120, 30, 0.14),
+        0 0 28px rgba(255, 94, 10, 0.24);
+
+    overflow: hidden;
+}
+
+#ocelot-loading .ocelot-loader-logo {
+    display: block;
+
+    position: static;
+
+    width: 82%;
+    height: 82%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: contain;
+
+    transform: none;
+
+    filter: drop-shadow(
+        0 0 10px rgba(255, 115, 24, 0.25)
+    );
+}
+
+#ocelot-loading .ocelot-loader-informacoes {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    text-align: center;
+}
+
+#ocelot-loading .ocelot-loader-informacoes h2 {
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 5px;
+
+    text-align: center;
+}
+
+#ocelot-loading .ocelot-loader-informacoes p {
+    margin: 0 0 24px;
+
+    color: #e0bdab;
+
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+
+    text-align: center;
+}
+
+#ocelot-loading .ocelot-loading-barra {
+    position: relative;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 7px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border-radius: 100px;
+
+    background: #30201b;
+
+    box-shadow:
+        0 0 0 1px rgba(255, 116, 32, 0.2);
+}
+
+#ocelot-loading .ocelot-loading-progresso {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 35%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #ff5217,
+        #ff8c26,
+        #ffc56b
+    );
+
+    box-shadow:
+        0 0 16px rgba(255, 110, 26, 0.7);
+
+    animation: loader-barra 2.4s ease-in-out infinite;
+}
+
+#ocelot-loading .ocelot-loading-continuar {
+    margin-top: 22px;
+    padding: 11px 18px;
+
+    border: 1px solid #ff812f;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #ffd5b6;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+#ocelot-loading .ocelot-loading-continuar[hidden] {
+    display: none;
+}
+
+#ocelot-loading .ocelot-loading-continuar:hover {
+    background: rgba(255, 125, 36, 0.12);
+}
+
+@keyframes loader-flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes loader-girar {
+    from {
+        transform: rotate(-28deg) scaleY(0.65);
+    }
+
+    to {
+        transform: rotate(332deg) scaleY(0.65);
+    }
+}
+
+@keyframes loader-barra {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    50% {
+        transform: translateX(130%);
+    }
+
+    100% {
+        transform: translateX(310%);
+    }
+}
+
+@media (max-width: 600px) {
+
+    #ocelot-loading .ocelot-loader-conteudo {
+        width: min(100%, 340px);
+        gap: 22px;
+    }
+
+    #ocelot-loading .ocelot-loader-buraco-negro {
+        width: 220px;
+        height: 220px;
+    }
+
+    #ocelot-loading .ocelot-loader-informacoes h2 {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #ocelot-loading .ocelot-loader-buraco-negro,
+    #ocelot-loading .ocelot-loader-disco,
+    #ocelot-loading .ocelot-loading-progresso {
+        animation: none;
+    }
+
+    #ocelot-loading .ocelot-loading-progresso {
+        width: 100%;
+        opacity: 0.65;
+    }
+}

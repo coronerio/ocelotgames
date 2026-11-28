@@ -1,0 +1,129 @@
+/* Estilos exclusivos da pesquisa.
+   Não alteram as vitrines existentes. */
+
+/* =========================================
+   BARRA DE PESQUISA
+========================================= */
+
+.cabecalho-com-pesquisa {
+    gap: 24px;
+}
+
+.cabecalho-com-pesquisa .marca {
+    flex-shrink: 0;
+}
+
+.cabecalho-com-pesquisa nav {
+    flex-shrink: 0;
+}
+
+.barra-pesquisa {
+    display: flex;
+    flex: 1;
+    max-width: 480px;
+    min-width: 0;
+    gap: 8px;
+}
+
+.barra-pesquisa input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #40343c;
+    border-radius: 8px;
+    background: #19151a;
+    color: #f5f5f5;
+    font: inherit;
+}
+
+.barra-pesquisa button {
+    padding: 10px 16px;
+    border: 1px solid #ff791f;
+    border-radius: 8px;
+    background: #ff791f;
+    color: #101015;
+    font: bold 13px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.barra-pesquisa button:hover {
+    background: #ffab62;
+}
+
+.barra-pesquisa :focus-visible,
+.pesquisa-pagina button:focus-visible {
+    outline: 2px solid #ffad69;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESULTADOS DA PESQUISA
+========================================= */
+
+.pesquisa-pagina #pesquisa-titulo {
+    overflow-wrap: anywhere;
+}
+
+#pesquisa-status {
+    color: #b7b7c1;
+    line-height: 1.6;
+}
+
+#pesquisa-progresso {
+    width: 100%;
+    height: 8px;
+    margin-top: 16px;
+    accent-color: #ff791f;
+}
+
+#pesquisa-progresso[hidden] {
+    display: none;
+}
+
+/* =========================================
+   LISTA DE DESEJOS
+========================================= */
+
+.pesquisa-pagina .desejo-acoes .pesquisa-remover,
+#modal-jogo-monitorar.pesquisa-remover {
+    background: #a72e38;
+    border-color: #a72e38;
+    color: #fff;
+}
+
+.pesquisa-pagina .desejo-capa[hidden] {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .cabecalho-com-pesquisa {
+        height: auto;
+        min-height: 85px;
+        flex-wrap: wrap;
+        padding-top: 14px;
+        padding-bottom: 14px;
+        gap: 12px;
+    }
+
+    .cabecalho-com-pesquisa .barra-pesquisa {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .cabecalho-com-pesquisa nav {
+        flex-shrink: 1;
+        flex-wrap: wrap;
+    }
+
+}

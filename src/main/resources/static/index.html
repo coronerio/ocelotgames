@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ocelot Games</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/pesquisa.css">
+    <link rel="stylesheet" href="/css/historico-precos.css">
+
+</head>
+
+<body>
+
+    <header class="cabecalho cabecalho-com-pesquisa">
+
+        <div class="marca">
+
+            <img src="/img/logo-ocelot.png"
+                 alt="Logo Ocelot Games"
+                 class="logo-cabecalho">
+
+            <h1>OCELOT <span>GAMES</span></h1>
+
+        </div>
+
+        <form class="barra-pesquisa"
+              action="/pesquisa.html"
+              method="get"
+              role="search">
+
+            <input type="search"
+                   name="nome"
+                   placeholder="Pesquisar jogos..."
+                   aria-label="Pesquisar jogos"
+                   required
+                   maxlength="120">
+
+            <button type="submit">Pesquisar</button>
+
+        </form>
+
+        <nav>
+
+            <a href="/">Início</a>
+            <a href="#ofertas">Ofertas</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="destaque">
+
+            <div class="buraco-negro" aria-hidden="true">
+
+                <div class="disco"></div>
+
+                <div class="centro">
+
+                    <img src="/img/logo-ocelot.png"
+                         alt=""
+                         class="logo-buraco-negro">
+
+                </div>
+
+            </div>
+
+            <div class="conteudo-destaque">
+
+                <p class="subtitulo">
+                    SEU UNIVERSO DE OFERTAS
+                </p>
+
+                <h2>
+                    Grandes jogos.<br>
+                    <span>Economias ainda maiores.</span>
+                </h2>
+
+                <p class="descricao">
+                    Descubra as melhores ofertas de jogos
+                    para PC em um só lugar.
+                </p>
+
+                <a class="botao" href="#ofertas">
+                    Explorar ofertas
+                </a>
+
+            </div>
+
+            <aside class="painel-login"
+                   aria-labelledby="painel-login-titulo">
+
+                <h2 id="painel-login-titulo">
+                    Bem-vindo de volta
+                </h2>
+
+                <p>Entre na sua conta para monitorar seus jogos.</p>
+
+                <form id="form-login" autocomplete="on">
+
+                    <label for="login-usuario">
+                        Nome de usuário
+                    </label>
+
+                    <input id="login-usuario"
+                           name="username"
+                           type="text"
+                           placeholder="Nome de usuário"
+                           autocomplete="username"
+                           required>
+
+                    <label for="login-senha">Senha</label>
+
+                    <input id="login-senha"
+                           name="password"
+                           type="password"
+                           placeholder="Senha"
+                           autocomplete="current-password"
+                           required>
+
+                    <button class="painel-login-entrar"
+                            type="submit">
+                        Entrar
+                    </button>
+
+                    <button class="painel-login-cadastrar"
+                            id="botao-cadastrar"
+                            type="button">
+                        Cadastrar
+                    </button>
+
+                </form>
+
+                <form id="form-cadastro"
+                      autocomplete="on"
+                      hidden>
+
+                    <label for="cadastro-usuario">
+                        Nome de usuário
+                    </label>
+
+                    <input id="cadastro-usuario"
+                           name="nome"
+                           type="text"
+                           placeholder="Escolha um nome de usuário"
+                           autocomplete="username"
+                           required>
+
+                    <label for="cadastro-senha">
+                        Senha (mínimo 6 caracteres)
+                    </label>
+
+                    <input id="cadastro-senha"
+                           name="senha"
+                           type="password"
+                           placeholder="Crie uma senha"
+                           autocomplete="new-password"
+                           minlength="6"
+                           required>
+
+                    <button class="painel-login-entrar"
+                            type="submit">
+                        Criar conta
+                    </button>
+
+                    <button class="painel-login-cadastrar"
+                            id="botao-voltar-login"
+                            type="button">
+                        Voltar para entrar
+                    </button>
+
+                </form>
+
+                <div id="painel-autenticado" hidden>
+
+                    <p id="saudacao-usuario"></p>
+
+                    <button class="painel-login-entrar"
+                            id="botao-lista-desejos"
+                            type="button">
+                        Consultar lista de desejos
+                    </button>
+
+                    <button class="painel-login-cadastrar"
+                            id="botao-sair"
+                            type="button">
+                        Sair
+                    </button>
+
+                </div>
+
+                <p id="mensagem-autenticacao"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+            </aside>
+
+        </section>
+
+        <section id="ofertas" class="secao-ofertas">
+
+            <div class="titulo-secao">
+
+                <p class="etiqueta-secao">DESTAQUES</p>
+
+                <h2>Maiores economias</h2>
+
+                <p>As maiores reduções de preço em reais.</p>
+
+            </div>
+
+            <div id="lista-melhores-ofertas"
+                 class="grade-ofertas"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section id="lancamentos" class="secao-ofertas">
+
+            <div class="titulo-secao">
+
+                <p class="etiqueta-secao">LANÇAMENTOS</p>
+
+                <h2>Lançamentos em promoção</h2>
+
+                <p>
+                    As maiores economias em jogos lançados
+                    nos últimos 365 dias.
+                </p>
+
+            </div>
+
+            <div id="lista-ofertas-lancamentos"
+                 class="grade-ofertas"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section id="aclamados" class="secao-ofertas">
+
+            <div class="titulo-secao">
+
+                <p class="etiqueta-secao">MAIS BEM AVALIADOS</p>
+
+                <h2>Jogos aclamados</h2>
+
+                <p>
+                    Grandes descontos em jogos com avaliação
+                    superior a 90/100 na IGDB e pelo menos
+                    100 avaliações.
+                </p>
+
+            </div>
+
+            <div id="lista-ofertas-aclamados"
+                 class="grade-ofertas"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section id="classicos" class="secao-ofertas">
+
+            <div class="titulo-secao">
+
+                <p class="etiqueta-secao">CLÁSSICOS</p>
+
+                <h2>Clássicos em promoção</h2>
+
+                <p>
+                    Jogos lançados há pelo menos quinze anos,
+                    com grandes reduções de preço.
+                </p>
+
+            </div>
+
+            <div id="lista-ofertas-classicos"
+                 class="grade-ofertas"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section id="em-alta" class="secao-ofertas">
+
+            <div class="titulo-secao">
+
+                <p class="etiqueta-secao">POPULARIDADE</p>
+
+                <h2>Em alta e em oferta</h2>
+
+                <p>
+                    Grandes economias em jogos destacados
+                    pelo indicador Playing da IGDB.
+                </p>
+
+            </div>
+
+            <div id="lista-ofertas-em-alta"
+                 class="grade-ofertas"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+
+        <p>
+            © 2026 Ocelot Games.
+            Seu universo de ofertas.
+        </p>
+
+    </footer>
+
+    <div id="modal-jogo"
+         class="modal-fundo"
+         hidden>
+
+        <section class="modal-jogo"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="modal-jogo-titulo">
+
+            <button id="modal-jogo-fechar"
+                    class="modal-fechar"
+                    type="button"
+                    aria-label="Fechar detalhes do jogo">
+                ×
+            </button>
+
+            <div class="modal-jogo-conteudo">
+
+                <img id="modal-jogo-imagem"
+                     class="modal-jogo-imagem"
+                     alt="Capa do jogo">
+
+                <div class="modal-jogo-informacoes">
+
+                    <h2 id="modal-jogo-titulo"></h2>
+
+                    <p id="modal-jogo-descricao"></p>
+
+                    <button id="modal-jogo-monitorar"
+                            class="botao"
+                            type="button"
+                            disabled>
+                        Adicionar à lista de desejos
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="modal-ofertas">
+
+                <h3>Ofertas disponíveis</h3>
+
+                <p class="modal-ofertas-descricao">
+                    Ofertas organizadas pela maior economia
+                    em reais.
+                </p>
+
+                <div id="modal-lista-ofertas"
+                     class="modal-lista-ofertas"
+                     aria-live="polite">
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="/js/chart.umd.js"></script>
+    <script src="/js/historico-precos.js"></script>
+    <script src="/js/autenticacao.js"></script>
+    <script src="/js/index.js?v=5"></script>
+
+</body>
+
+</html>

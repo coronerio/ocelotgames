@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pesquisa | Ocelot Games</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/lista-desejos.css">
+    <link rel="stylesheet" href="/css/pesquisa.css">
+    <link rel="stylesheet" href="/css/historico-precos.css">
+
+</head>
+
+<body>
+
+    <header class="cabecalho cabecalho-com-pesquisa">
+
+        <div class="marca">
+
+            <img src="/img/logo-ocelot.png"
+                 alt="Logo Ocelot Games"
+                 class="logo-cabecalho">
+
+            <h1>OCELOT <span>GAMES</span></h1>
+
+        </div>
+
+        <form class="barra-pesquisa"
+              action="/pesquisa.html"
+              method="get"
+              role="search">
+
+            <input type="search"
+                   name="nome"
+                   placeholder="Pesquisar jogos..."
+                   aria-label="Pesquisar jogos"
+                   required
+                   maxlength="120">
+
+            <button type="submit">
+                Pesquisar
+            </button>
+
+        </form>
+
+        <nav>
+
+            <a href="/">Início</a>
+
+            <a href="/lista-desejos.html">Lista de desejos</a>
+
+        </nav>
+
+    </header>
+
+    <main class="desejos-pagina pesquisa-pagina">
+
+        <div class="desejos-cabecalho">
+
+            <p class="etiqueta-secao">
+                CATÁLOGO DE JOGOS
+            </p>
+
+            <h2 id="pesquisa-titulo">
+                Resultados da pesquisa
+            </h2>
+
+            <p id="pesquisa-status"
+               role="status"
+               aria-live="polite">
+
+                Preparando pesquisa...
+
+            </p>
+
+            <progress id="pesquisa-progresso"
+                      hidden
+                      aria-label="Progresso da validação">
+            </progress>
+
+        </div>
+
+        <div id="pesquisa-resultados"
+             class="desejos-lista">
+        </div>
+
+    </main>
+
+    <div id="modal-jogo"
+         class="modal-fundo"
+         hidden>
+
+        <section class="modal-jogo"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="modal-jogo-titulo">
+
+            <button id="modal-jogo-fechar"
+                    class="modal-fechar"
+                    type="button"
+                    aria-label="Fechar detalhes do jogo">
+
+                ×
+
+            </button>
+
+            <div class="modal-jogo-conteudo">
+
+                <img id="modal-jogo-imagem"
+                     class="modal-jogo-imagem"
+                     alt="Capa do jogo">
+
+                <div class="modal-jogo-informacoes">
+
+                    <h2 id="modal-jogo-titulo">
+                        Nome do jogo
+                    </h2>
+
+                    <p id="modal-jogo-descricao">
+                        Descrição do jogo.
+                    </p>
+
+                    <button id="modal-jogo-monitorar"
+                            class="botao"
+                            type="button"
+                            disabled>
+
+                        Adicionar à lista de desejos
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="modal-ofertas">
+
+                <h3>Ofertas disponíveis</h3>
+
+                <p class="modal-ofertas-descricao">
+
+                    Ofertas organizadas pela maior economia
+                    em reais.
+
+                </p>
+
+                <div id="modal-lista-ofertas"
+                     class="modal-lista-ofertas"
+                     aria-live="polite">
+
+                    <p class="mensagem-ofertas">
+                        Carregando ofertas...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="/js/chart.umd.js"></script>
+    <script src="/js/historico-precos.js"></script>
+    <script src="/js/pesquisa.js"></script>
+
+</body>
+
+</html>
