@@ -1,6 +1,9 @@
 
 package br.edu.unoesc.springboot.ocelotGames.dto;
 
+/**
+ * Transporta os dados necessários ao cadastro do usuário.
+ */
 public class UsuarioCadastroDTO {
 
     private String nome;

@@ -5,6 +5,9 @@ import org.springframework.stereotype.Component;
 
 import br.edu.unoesc.springboot.ocelotGames.service.MonitoramentoService;
 
+/**
+ * Agenda a execução periódica do monitoramento de ofertas.
+ */
 @Component
 public class MonitoramentoScheduler {
 
@@ -14,6 +17,9 @@ public class MonitoramentoScheduler {
         this.monitoramentoService = monitoramentoService;
     }
 
+    /**
+     * Executa o monitoramento periódico de ofertas.
+     */
     @Scheduled(fixedDelay = 3600000)
     public void executarMonitoramento() {
         monitoramentoService.monitorarOfertas();

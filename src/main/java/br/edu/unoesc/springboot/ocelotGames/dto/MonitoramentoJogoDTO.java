@@ -2,6 +2,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.util.Map;
 
+/**
+ * Transporta o estado de monitoramento e as referências de histórico de um jogo.
+ */
 public class MonitoramentoJogoDTO {
 
     private boolean monitorado;

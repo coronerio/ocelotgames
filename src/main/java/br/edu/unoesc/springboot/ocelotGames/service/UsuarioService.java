@@ -11,6 +11,9 @@ import br.edu.unoesc.springboot.ocelotGames.dto.UsuarioDTO;
 import br.edu.unoesc.springboot.ocelotGames.model.Usuario;
 import br.edu.unoesc.springboot.ocelotGames.repository.UsuarioRepository;
 
+/**
+ * Gerencia o cadastro, a consulta, a atualização e a desativação de usuários.
+ */
 @Service
 public class UsuarioService {
 
@@ -25,6 +28,12 @@ public class UsuarioService {
         this.usuarioRepository = usuarioRepository;
     }
 
+    /**
+     * Valida os dados de cadastro e persiste o usuário com a senha codificada.
+     *
+     * @param dados dados enviados pelo usuário
+     * @return resultado da operação
+     */
     @Transactional
     public UsuarioDTO cadastrar(UsuarioCadastroDTO dados) {
 
@@ -51,6 +60,12 @@ public class UsuarioService {
         return converterParaDTO(usuario);
     }
 
+    /**
+     * Consulta um registro pelo identificador informado.
+     *
+     * @param id identificador do registro
+     * @return resultado da operação
+     */
     @Transactional(readOnly = true)
     public UsuarioDTO buscarPorId(Long id) {
 
@@ -61,6 +76,12 @@ public class UsuarioService {
         return converterParaDTO(usuario);
     }
 
+    /**
+     * Consulta o usuário pelo nome, sem distinguir maiúsculas de minúsculas.
+     *
+     * @param nome nome utilizado na consulta
+     * @return resultado da operação
+     */
     @Transactional(readOnly = true)
     public UsuarioDTO buscarPorNome(String nome) {
 
@@ -74,6 +95,13 @@ public class UsuarioService {
         return converterParaDTO(usuario);
     }
 
+    /**
+     * Atualiza o nome do usuário após validar sua disponibilidade.
+     *
+     * @param id identificador do registro
+     * @param dados dados enviados pelo usuário
+     * @return resultado da operação
+     */
     @Transactional
     public UsuarioDTO alterarUsuario(
             Long id,
@@ -106,6 +134,11 @@ public class UsuarioService {
         return converterParaDTO(usuario);
     }
 
+    /**
+     * Desativa a conta sem excluir fisicamente o registro.
+     *
+     * @param id identificador do registro
+     */
     @Transactional
     public void desativarUsuario(Long id) {
 

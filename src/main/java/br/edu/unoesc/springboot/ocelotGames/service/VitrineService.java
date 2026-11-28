@@ -27,6 +27,9 @@ import br.edu.unoesc.springboot.ocelotGames.provider.IsThereAnyDealProvider;
 
 @Service
 
+/**
+ * Seleciona e mantém as ofertas exibidas nas cinco vitrines do sistema.
+ */
 public class VitrineService {
 
     private static final int MAXIMO_CANDIDATOS = 100;
@@ -67,6 +70,9 @@ public class VitrineService {
 
     }
 
+    /**
+     * Atualiza as ofertas das cinco vitrines do sistema.
+     */
     public synchronized void atualizarVitrines() {
 
         atualizarMelhoresOfertas();
@@ -621,6 +627,12 @@ public class VitrineService {
 
     }
 
+    /**
+     * Seleciona ofertas com correspondência válida para exibição.
+     *
+     * @param candidatos ofertas candidatas à seleção
+     * @return lista de resultados da consulta
+     */
     public List<OfertaVitrineDTO> selecionarOfertasValidas(
 
             List<OfertaPesquisaITADDTO> candidatos) {
@@ -944,30 +956,55 @@ public List<JogoResultadoPesquisaDTO> validarJogosPesquisa(
 }
 
     
+    /**
+     * Retorna a vitrine de melhores ofertas.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<OfertaVitrineDTO> listarMelhores() {
 
         return cacheVitrines.get("melhores");
 
     }
 
+    /**
+     * Retorna a vitrine de lançamentos.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<OfertaVitrineDTO> listarLancamentos() {
 
         return cacheVitrines.get("lancamentos");
 
     }
 
+    /**
+     * Retorna a vitrine de jogos aclamados.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<OfertaVitrineDTO> listarAclamados() {
 
         return cacheVitrines.get("aclamados");
 
     }
 
+    /**
+     * Retorna a vitrine de clássicos.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<OfertaVitrineDTO> listarClassicos() {
 
         return cacheVitrines.get("classicos");
 
     }
 
+    /**
+     * Retorna a vitrine de jogos em alta.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<OfertaVitrineDTO> listarEmAlta() {
 
         return cacheVitrines.get("em-alta");

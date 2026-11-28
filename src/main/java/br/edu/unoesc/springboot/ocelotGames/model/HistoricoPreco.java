@@ -12,6 +12,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 
+/**
+ * Entidade que representa um registro de preço associado a uma oferta.
+ */
 @Entity
 @SequenceGenerator(name = "seq_historico", sequenceName = "seq_historico", allocationSize = 1, initialValue = 1)
 public class HistoricoPreco {

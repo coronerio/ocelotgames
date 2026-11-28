@@ -3,6 +3,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * Transporta informações de um jogo adicionado à lista de desejos.
+ */
 public class ItemListaDesejosDTO {
 
     private Long id;

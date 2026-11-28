@@ -3,6 +3,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.time.LocalDate;
 
+/**
+ * Representa o resultado da pesquisa e da validação de correspondência de um jogo.
+ */
 public class JogoResultadoPesquisaDTO {
 
     private Long identificadorIGDB;

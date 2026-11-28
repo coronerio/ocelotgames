@@ -10,6 +10,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 
+/**
+ * Entidade que representa um jogo e seus identificadores nos catálogos externos.
+ */
 @Entity
 @SequenceGenerator(name = "seq_jogo", sequenceName = "seq_jogo", allocationSize = 1, initialValue = 1)
 public class Jogo {

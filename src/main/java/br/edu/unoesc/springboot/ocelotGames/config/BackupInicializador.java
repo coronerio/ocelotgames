@@ -7,6 +7,9 @@ import org.springframework.stereotype.Component;
 
 import br.edu.unoesc.springboot.ocelotGames.service.BackupService;
 
+/**
+ * Aciona o backup na inicialização quando a configuração está habilitada.
+ */
 @Component
 @ConditionalOnProperty(
     name = "backup.enabled",

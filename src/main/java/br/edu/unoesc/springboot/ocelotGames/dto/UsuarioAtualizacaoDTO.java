@@ -1,6 +1,9 @@
 
 package br.edu.unoesc.springboot.ocelotGames.dto;
 
+/**
+ * Transporta os dados para atualização do usuário.
+ */
 public class UsuarioAtualizacaoDTO {
 
     private String nome;

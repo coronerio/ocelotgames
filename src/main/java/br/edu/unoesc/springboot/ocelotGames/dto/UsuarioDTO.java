@@ -3,6 +3,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * Transporta informações do usuário sem expor sua senha.
+ */
 public class UsuarioDTO {
 
     private Long id;

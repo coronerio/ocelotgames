@@ -20,6 +20,9 @@ import br.edu.unoesc.springboot.ocelotGames.repository.ItemListaDesejosRepositor
 import br.edu.unoesc.springboot.ocelotGames.repository.JogoRepository;
 import br.edu.unoesc.springboot.ocelotGames.repository.OfertaRepository;
 
+/**
+ * Consulta o histórico de preços e o estado de monitoramento dos jogos.
+ */
 @Service
 public class HistoricoPrecoService {
 
@@ -40,6 +43,12 @@ public class HistoricoPrecoService {
         this.itemListaDesejosRepository = itemListaDesejosRepository;
     }
 
+    /**
+     * Consulta os registros de histórico de uma oferta.
+     *
+     * @param ofertaId identificador interno da oferta
+     * @return lista de resultados da consulta
+     */
     @Transactional(readOnly = true)
     public List<HistoricoPrecoDTO> buscarHistorico(Long ofertaId) {
 
@@ -64,6 +73,12 @@ public class HistoricoPrecoService {
         return historicosDTO;
     }
 
+    /**
+     * Consulta o menor preço registrado para a oferta.
+     *
+     * @param ofertaId identificador interno da oferta
+     * @return menor preço registrado
+     */
     @Transactional(readOnly = true)
     public BigDecimal obterMenorPrecoHistorico(Long ofertaId) {
 
@@ -81,6 +96,12 @@ public class HistoricoPrecoService {
         return historicoPrecoOptional.get().getPreco();
     }
 
+    /**
+     * Consulta o estado de monitoramento e as referências de histórico do jogo.
+     *
+     * @param identificadorIGDB identificador do jogo na IGDB
+     * @return resultado da operação
+     */
     @Transactional(readOnly = true)
     public MonitoramentoJogoDTO consultarMonitoramento(
             Long identificadorIGDB) {

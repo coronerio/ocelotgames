@@ -17,6 +17,9 @@ import br.edu.unoesc.springboot.ocelotGames.repository.JogoRepository;
 import br.edu.unoesc.springboot.ocelotGames.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 
+/**
+ * Gerencia a inclusão, remoção e consulta de jogos na lista de desejos.
+ */
 @Service
 public class ItemListaDesejosService {
 
@@ -50,6 +53,12 @@ public class ItemListaDesejosService {
         );
     }
 
+    /**
+     * Adiciona um jogo à lista de desejos do usuário.
+     *
+     * @param usuarioId identificador interno do usuário
+     * @param identificadorIGDB identificador do jogo na IGDB
+     */
     @Transactional
     public void adicionarJogo(Long usuarioId, Long identificadorIGDB) {
 
@@ -85,6 +94,12 @@ public class ItemListaDesejosService {
         itemListaDesejosRepository.save(itemListaDesejos);
     }
 
+    /**
+     * Remove um jogo da lista de desejos do usuário.
+     *
+     * @param usuarioId identificador interno do usuário
+     * @param identificadorIGDB identificador do jogo na IGDB
+     */
     @Transactional
     public void removerJogo(Long usuarioId, Long identificadorIGDB) {
 
@@ -105,6 +120,12 @@ public class ItemListaDesejosService {
                 usuarioId, jogo.getId());
     }
 
+    /**
+     * Consulta os jogos da lista de desejos do usuário.
+     *
+     * @param usuarioId identificador interno do usuário
+     * @return lista de resultados da consulta
+     */
     @Transactional
     public List<ItemListaDesejosDTO> listarJogos(Long usuarioId) {
 
@@ -124,6 +145,13 @@ public class ItemListaDesejosService {
         return itensDTO;
     }
 
+    /**
+     * Verifica se o jogo está na lista de desejos do usuário.
+     *
+     * @param usuarioId identificador interno do usuário
+     * @param identificadorIGDB identificador do jogo na IGDB
+     * @return verdadeiro se o jogo estiver na lista
+     */
     @Transactional
     public boolean verificarJogoNaLista(
             Long usuarioId, Long identificadorIGDB) {

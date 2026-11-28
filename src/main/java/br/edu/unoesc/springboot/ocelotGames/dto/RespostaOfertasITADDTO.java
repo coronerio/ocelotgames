@@ -2,6 +2,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.util.List;
 
+/**
+ * Representa a resposta paginada da consulta de ofertas da ITAD.
+ */
 public class RespostaOfertasITADDTO {
 
 	private Integer nextOffset;

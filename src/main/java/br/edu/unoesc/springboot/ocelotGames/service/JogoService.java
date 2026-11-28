@@ -14,6 +14,9 @@ import br.edu.unoesc.springboot.ocelotGames.provider.IGDBProvider;
 import br.edu.unoesc.springboot.ocelotGames.repository.JogoRepository;
 import jakarta.transaction.Transactional;
 
+/**
+ * Gerencia consultas, cadastro e correspondência de jogos.
+ */
 @Service
 public class JogoService {
 
@@ -59,6 +62,12 @@ public class JogoService {
         );
     }
 
+    /**
+     * Pesquisa registros pelo nome informado.
+     *
+     * @param nome nome utilizado na consulta
+     * @return lista de resultados da consulta
+     */
     @Transactional
     public List<JogoPesquisaDTO> buscarPorNome(String nome) {
 
@@ -69,6 +78,12 @@ public class JogoService {
         return igdbProvider.pesquisarJogoPorNome(nome.trim());
     }
 
+    /**
+     * Consulta um registro pelo identificador informado.
+     *
+     * @param id identificador do registro
+     * @return resultado da operação
+     */
     @Transactional
     public JogoPesquisaDTO buscarPorId(Long id) {
 
@@ -79,6 +94,12 @@ public class JogoService {
         return converterParaDTO(jogo);
     }
 
+    /**
+     * Consulta os detalhes de um jogo no catálogo IGDB.
+     *
+     * @param identificadorIGDB identificador do jogo na IGDB
+     * @return resultado da operação
+     */
     public JogoPesquisaDTO buscarDetalhesIGDB(
             Long identificadorIGDB) {
 
@@ -102,6 +123,12 @@ public class JogoService {
         return jogo;
     }
 
+    /**
+     * Recupera ou cadastra um jogo com correspondência validada entre os catálogos.
+     *
+     * @param identificadorIGDB identificador do jogo na IGDB
+     * @return jogo recuperado ou cadastrado, quando disponível
+     */
     @Transactional
     public Optional<Jogo> obterOuCadastrarJogo(
             Long identificadorIGDB) {
@@ -246,6 +273,12 @@ public class JogoService {
         return total;
     }
 
+    /**
+     * Pesquisa uma correspondência na IGDB a partir do título da ITAD.
+     *
+     * @param tituloITAD título do jogo na ITAD
+     * @return resultado da operação
+     */
     public JogoPesquisaDTO buscarCorrespondenciaIGDB(
             String tituloITAD) {
 
@@ -291,6 +324,12 @@ public class JogoService {
         return correspondencia;
     }
 
+    /**
+     * Pesquisa uma alternativa de capa na IGDB a partir do título da ITAD.
+     *
+     * @param tituloITAD título do jogo na ITAD
+     * @return resultado da operação
+     */
     public JogoPesquisaDTO buscarCapaAlternativaIGDB(
             String tituloITAD) {
 

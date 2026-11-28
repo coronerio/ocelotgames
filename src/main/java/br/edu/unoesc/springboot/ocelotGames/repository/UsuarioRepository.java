@@ -8,6 +8,9 @@ import org.springframework.stereotype.Repository;
 
 import br.edu.unoesc.springboot.ocelotGames.model.Usuario;
 
+/**
+ * Centraliza as consultas e operações de persistência de usuários.
+ */
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 

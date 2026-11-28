@@ -12,6 +12,9 @@ import br.edu.unoesc.springboot.ocelotGames.dto.JogoPesquisaDTO;
 import br.edu.unoesc.springboot.ocelotGames.dto.JogoResultadoPesquisaDTO;
 import br.edu.unoesc.springboot.ocelotGames.service.PesquisaJogoService;
 
+/**
+ * Expõe a pesquisa de jogos e a validação de correspondências entre catálogos.
+ */
 @RestController
 @RequestMapping("/pesquisa")
 public class PesquisaJogoController {
@@ -22,11 +25,23 @@ public class PesquisaJogoController {
         this.pesquisaJogoService = pesquisaJogoService;
     }
 
+    /**
+     * Pesquisa jogos pelo nome informado.
+     *
+     * @param nome nome utilizado na consulta
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/jogos")
     public ResponseEntity<List<JogoPesquisaDTO>> pesquisarJogos(@RequestParam("nome") String nome) {
         return ResponseEntity.ok(pesquisaJogoService.pesquisarJogos(nome));
     }
 
+    /**
+     * Valida a correspondência dos jogos informados.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/validar")
     public ResponseEntity<List<JogoResultadoPesquisaDTO>> validarJogos(
             @RequestParam("identificadoresIGDB") List<Long> identificadoresIGDB) {
@@ -37,6 +52,12 @@ public class PesquisaJogoController {
         }
     }
 
+    /**
+     * Executa a etapa rápida de validação dos jogos.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/validar-rapido")
     public ResponseEntity<List<JogoResultadoPesquisaDTO>> validarJogosRapido(
             @RequestParam("identificadoresIGDB") List<Long> identificadoresIGDB) {
@@ -47,6 +68,12 @@ public class PesquisaJogoController {
         }
     }
 
+    /**
+     * Executa a etapa complementar de validação dos jogos.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/validar-complementar")
     public ResponseEntity<List<JogoResultadoPesquisaDTO>> validarJogosComplementar(
             @RequestParam("identificadoresIGDB") List<Long> identificadoresIGDB) {

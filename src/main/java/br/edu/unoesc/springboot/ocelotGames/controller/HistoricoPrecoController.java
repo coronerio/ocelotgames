@@ -12,6 +12,9 @@ import br.edu.unoesc.springboot.ocelotGames.dto.HistoricoPrecoDTO;
 import br.edu.unoesc.springboot.ocelotGames.dto.MonitoramentoJogoDTO;
 import br.edu.unoesc.springboot.ocelotGames.service.HistoricoPrecoService;
 
+/**
+ * Expõe consultas ao histórico de preços e ao estado de monitoramento.
+ */
 @RestController
 @RequestMapping("/historico-precos")
 public class HistoricoPrecoController {
@@ -24,6 +27,12 @@ public class HistoricoPrecoController {
         this.historicoPrecoService = historicoPrecoService;
     }
 
+    /**
+     * Consulta os registros de histórico de uma oferta.
+     *
+     * @param ofertaId identificador interno da oferta
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/oferta/{ofertaId}")
     public ResponseEntity<List<HistoricoPrecoDTO>> buscarHistorico(
             @PathVariable("ofertaId") Long ofertaId) {
@@ -33,6 +42,12 @@ public class HistoricoPrecoController {
         );
     }
 
+    /**
+     * Consulta o estado de monitoramento e as referências de histórico do jogo.
+     *
+     * @param identificadorIGDB identificador do jogo na IGDB
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/jogo/{identificadorIGDB}/monitoramento")
     public ResponseEntity<MonitoramentoJogoDTO> consultarMonitoramento(
             @PathVariable("identificadorIGDB") Long identificadorIGDB) {

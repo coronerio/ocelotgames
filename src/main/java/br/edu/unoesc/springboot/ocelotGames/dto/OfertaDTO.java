@@ -3,6 +3,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.math.BigDecimal;
 
+/**
+ * Transporta informações de uma oferta persistida.
+ */
 public class OfertaDTO {
 
     private String identificadorExterno;

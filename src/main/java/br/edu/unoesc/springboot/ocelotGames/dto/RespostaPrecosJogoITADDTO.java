@@ -2,6 +2,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.util.List;
 
+/**
+ * Representa a resposta de preços de um jogo na ITAD.
+ */
 public class RespostaPrecosJogoITADDTO {
 
     private String id;

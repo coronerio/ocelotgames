@@ -20,6 +20,9 @@ import org.springframework.web.client.RestClient;
 import br.edu.unoesc.springboot.ocelotGames.dto.JogoPesquisaDTO;
 import br.edu.unoesc.springboot.ocelotGames.dto.TwitchTokenDTO;
 
+/**
+ * Realiza consultas ao catálogo IGDB utilizando a autenticação da Twitch.
+ */
 @Component
 public class IGDBProvider {
 
@@ -68,11 +71,24 @@ public class IGDBProvider {
     	
     }
     
+    /**
+     * Pesquisa jogos pelo título no catálogo externo.
+     *
+     * @param nome nome utilizado na consulta
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> pesquisarJogoPorNome(String nome) {
 
     	return pesquisarJogoPorNome(nome, 10);
     }
     
+    /**
+     * Pesquisa jogos pelo título no catálogo externo.
+     *
+     * @param nome nome utilizado na consulta
+     * @param limite limite de resultados
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> pesquisarJogoPorNome(String nome, int limite) {
 
     	verificarLimitePesquisaNome(limite);
@@ -86,6 +102,13 @@ public class IGDBProvider {
         return obterRespostaPesquisaNome(consulta, token);
     }
     
+    /**
+     * Pesquisa jogos de PC na IGDB pelo nome informado.
+     *
+     * @param nome nome utilizado na consulta
+     * @param limite limite de resultados
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> pesquisarJogosPCPorNome(String nome, int limite){
     	
     	verificarLimitePesquisaNome(limite);
@@ -101,6 +124,12 @@ public class IGDBProvider {
     	
     }
 
+    /**
+     * Consulta um jogo pelo identificador da IGDB.
+     *
+     * @param identificadorIGDB identificador do jogo na IGDB
+     * @return resultado da operação
+     */
     public JogoPesquisaDTO pesquisarJogoPorIdentificadorIGDB(
             Long identificadorIGDB) {
 
@@ -123,6 +152,12 @@ public class IGDBProvider {
                 : resposta.get(0);
     }
 
+    /**
+     * Consulta os jogos correspondentes aos identificadores informados.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> buscarJogosPorIdentificadores(
             List<Long> identificadoresIGDB) {
 
@@ -190,6 +225,12 @@ public class IGDBProvider {
         return resultados;
     }
 
+    /**
+     * Consulta os anos de lançamento para PC dos jogos informados.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return anos de lançamento para PC agrupados por identificador IGDB
+     */
     public Map<Long, Set<Integer>> buscarAnosLancamentoPC(
             List<Long> identificadoresIGDB) {
 
@@ -297,6 +338,11 @@ public class IGDBProvider {
         return anosPorJogo;
     }
 
+    /**
+     * Consulta os identificadores de jogos em alta na IGDB.
+     *
+     * @return resultado da operação
+     */
     public Set<Long> buscarJogosEmAlta() {
 
         TwitchTokenDTO token = twitchAuthProvider.obterToken();
@@ -336,6 +382,12 @@ public class IGDBProvider {
         return identificadores;
     }
 
+    /**
+     * Consulta candidatos à vitrine de lançamentos recentes.
+     *
+     * @param quantidade quantidade solicitada de resultados
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> buscarLancamentosRecentes(
             int quantidade) {
 
@@ -376,6 +428,12 @@ public class IGDBProvider {
         return resposta == null ? List.of() : resposta;
     }
 
+    /**
+     * Consulta candidatos à vitrine de jogos aclamados.
+     *
+     * @param quantidade quantidade solicitada de resultados
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> buscarJogosAclamados(
             int quantidade) {
 
@@ -399,6 +457,12 @@ public class IGDBProvider {
         return resposta == null ? List.of() : resposta;
     }
 
+    /**
+     * Consulta candidatos à vitrine de clássicos.
+     *
+     * @param quantidade quantidade solicitada de resultados
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> buscarJogosClassicos(
             int quantidade) {
 
@@ -442,6 +506,12 @@ public class IGDBProvider {
         return resposta == null ? List.of() : resposta;
     }
 
+    /**
+     * Consulta os identificadores Steam associados ao jogo na IGDB.
+     *
+     * @param id identificador do registro
+     * @return identificadores Steam encontrados
+     */
     public Set<Long> buscarSteamAppIds(Long id) {
         Set<Long> ids = new LinkedHashSet<>();
         if (id == null || id <= 0) return ids;
@@ -457,6 +527,12 @@ public class IGDBProvider {
         return ids;
     }
 
+    /**
+     * Consulta os títulos alternativos do jogo na IGDB.
+     *
+     * @param id identificador do registro
+     * @return títulos alternativos encontrados
+     */
     public Set<String> buscarTitulosAlternativos(Long id) {
         Set<String> nomes = new LinkedHashSet<>();
         if (id == null || id <= 0) return nomes;

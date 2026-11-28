@@ -2,6 +2,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/**
+ * Representa os dados do token de autenticação da Twitch.
+ */
 public class TwitchTokenDTO {
 
 	@JsonProperty("access_token")

@@ -15,6 +15,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+/**
+ * Gera backups do PostgreSQL e controla a retenção dos arquivos automáticos.
+ */
 @Service
 public class BackupService {
 
@@ -45,6 +48,9 @@ public class BackupService {
     @Value("${backup.retention:7}")
     private int quantidadeBackups;
 
+    /**
+     * Gera o backup diário, evitando duplicatas e removendo backups antigos após o sucesso.
+     */
     public synchronized void gerarBackup() {
 
         Path arquivoTemporario = null;

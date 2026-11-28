@@ -21,6 +21,9 @@ import br.edu.unoesc.springboot.ocelotGames.dto.OfertaPesquisaITADDTO;
 import br.edu.unoesc.springboot.ocelotGames.dto.RespostaOfertasITADDTO;
 import br.edu.unoesc.springboot.ocelotGames.dto.RespostaPrecosJogoITADDTO;
 
+/**
+ * Consulta jogos, lojas e preços na API IsThereAnyDeal.
+ */
 @Component
 public class IsThereAnyDealProvider {
 
@@ -40,10 +43,23 @@ public class IsThereAnyDealProvider {
                 .build();
     }
 
+    /**
+     * Pesquisa jogos pelo título no catálogo externo.
+     *
+     * @param nome nome utilizado na consulta
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaITADDTO> pesquisarJogoPorNome(String nome) {
         return pesquisarJogoPorNome(nome, 10);
     }
 
+    /**
+     * Pesquisa jogos pelo título no catálogo externo.
+     *
+     * @param nome nome utilizado na consulta
+     * @param limite limite de resultados
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaITADDTO> pesquisarJogoPorNome(
             String nome, int limite) {
 
@@ -67,6 +83,12 @@ public class IsThereAnyDealProvider {
         return resposta;
     }
 
+    /**
+     * Consulta a data de lançamento do jogo na ITAD.
+     *
+     * @param identificadorITAD identificador do jogo na ITAD
+     * @return data de lançamento, quando disponível
+     */
     public LocalDate buscarDataLancamento(String identificadorITAD) {
 
         if (identificadorITAD == null || identificadorITAD.isBlank()) {
@@ -160,17 +182,34 @@ public class IsThereAnyDealProvider {
         }
     }
 
+    /**
+     * Consulta ofertas da ITAD priorizando a economia absoluta.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<OfertaPesquisaITADDTO> buscarMelhoresOfertas() {
 
         return buscarMelhoresOfertas(QUANTIDADE_PADRAO);
     }
 
+    /**
+     * Consulta ofertas da ITAD priorizando a economia absoluta.
+     *
+     * @param quantidade quantidade solicitada de resultados
+     * @return lista de resultados da consulta
+     */
     public List<OfertaPesquisaITADDTO> buscarMelhoresOfertas(
             int quantidade) {
 
         return consultarOfertas(null, quantidade);
     }
 
+    /**
+     * Consulta ofertas associadas à loja informada.
+     *
+     * @param identificadorLojaITAD identificador da loja na ITAD
+     * @return lista de resultados da consulta
+     */
     public List<OfertaPesquisaITADDTO> buscarOfertasPorLoja(
             Integer identificadorLojaITAD) {
 
@@ -180,6 +219,13 @@ public class IsThereAnyDealProvider {
         );
     }
 
+    /**
+     * Consulta ofertas associadas à loja informada.
+     *
+     * @param identificadorLojaITAD identificador da loja na ITAD
+     * @param quantidade quantidade solicitada de resultados
+     * @return lista de resultados da consulta
+     */
     public List<OfertaPesquisaITADDTO> buscarOfertasPorLoja(
             Integer identificadorLojaITAD,
             int quantidade) {
@@ -295,6 +341,11 @@ public class IsThereAnyDealProvider {
         return ofertas;
     }
 
+    /**
+     * Consulta as lojas disponíveis na ITAD para a região brasileira.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<LojaPesquisaITADDTO> buscarLojas() {
 
         List<LojaPesquisaITADDTO> resposta =
@@ -312,6 +363,12 @@ public class IsThereAnyDealProvider {
         return resposta;
     }
 
+    /**
+     * Consulta as ofertas do jogo pelo identificador ITAD.
+     *
+     * @param jogoId identificador do jogo
+     * @return lista de resultados da consulta
+     */
     public List<OfertaLojaITADDTO> buscarOfertasPorJogo(
             String jogoId) {
 
@@ -441,6 +498,12 @@ public List<RespostaPrecosJogoITADDTO> buscarPrecosEmLote(
     return resultados;
 }
 
+    /**
+     * Pesquisa o identificador ITAD a partir do identificador Steam.
+     *
+     * @param appId identificador do aplicativo na Steam
+     * @return identificador ITAD encontrado, quando disponível
+     */
     public String buscarIdentificadorPorSteamAppId(Long appId) {
         if (appId == null || appId <= 0) return null;
         Map<String, Object> resposta = restClient.get()

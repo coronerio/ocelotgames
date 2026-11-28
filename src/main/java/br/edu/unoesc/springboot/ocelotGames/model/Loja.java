@@ -7,6 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 
+/**
+ * Entidade que representa uma loja de jogos digitais.
+ */
 @Entity
 @SequenceGenerator(name = "seq_loja", sequenceName = "seq_loja", allocationSize = 1, initialValue = 1)
 public class Loja {

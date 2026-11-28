@@ -11,6 +11,9 @@ import br.edu.unoesc.springboot.ocelotGames.model.Loja;
 import br.edu.unoesc.springboot.ocelotGames.provider.IsThereAnyDealProvider;
 import br.edu.unoesc.springboot.ocelotGames.repository.LojaRepository;
 
+/**
+ * Sincroniza o cadastro local de lojas com a ITAD.
+ */
 @Service
 public class LojaService {
 
@@ -25,6 +28,11 @@ public class LojaService {
         this.isThereAnyDealProvider = isThereAnyDealProvider;
     }
 
+    /**
+     * Cadastra as lojas da ITAD que ainda não existem no banco de dados.
+     *
+     * @return quantidade de novas lojas cadastradas
+     */
     @Transactional
     public int sincronizarLojas() {
 

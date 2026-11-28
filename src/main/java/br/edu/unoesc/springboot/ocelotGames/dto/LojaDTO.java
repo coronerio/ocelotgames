@@ -1,5 +1,8 @@
 package br.edu.unoesc.springboot.ocelotGames.dto;
 
+/**
+ * Transporta informações de uma loja.
+ */
 public class LojaDTO {
 
 	private String identificadorExterno;

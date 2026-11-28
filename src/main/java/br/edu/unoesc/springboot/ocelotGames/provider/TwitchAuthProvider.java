@@ -9,6 +9,9 @@ import org.springframework.web.client.RestClient;
 
 import br.edu.unoesc.springboot.ocelotGames.dto.TwitchTokenDTO;
 
+/**
+ * Obtém o token de acesso necessário às consultas da IGDB.
+ */
 @Component
 public class TwitchAuthProvider {
 
@@ -24,6 +27,11 @@ public class TwitchAuthProvider {
         this.restClient = builder.build();
     }
     
+    /**
+     * Solicita um token de acesso à Twitch.
+     *
+     * @return dados do token de acesso
+     */
     public TwitchTokenDTO obterToken() {
 
         MultiValueMap<String, String> dados = new LinkedMultiValueMap<>();

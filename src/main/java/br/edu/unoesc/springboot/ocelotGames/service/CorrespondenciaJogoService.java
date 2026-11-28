@@ -20,6 +20,9 @@ import br.edu.unoesc.springboot.ocelotGames.dto.JogoResultadoPesquisaDTO;
 import br.edu.unoesc.springboot.ocelotGames.provider.IGDBProvider;
 import br.edu.unoesc.springboot.ocelotGames.provider.IsThereAnyDealProvider;
 
+/**
+ * Valida a correspondência de jogos entre os catálogos IGDB e ITAD.
+ */
 @Service
 public class CorrespondenciaJogoService {
 
@@ -45,6 +48,12 @@ public class CorrespondenciaJogoService {
         this.isThereAnyDealProvider = isThereAnyDealProvider;
     }
 
+    /**
+     * Valida a correspondência do jogo utilizando as estratégias de pesquisa disponíveis.
+     *
+     * @param jogo dados do jogo a validar
+     * @return resultado da operação
+     */
     public JogoResultadoPesquisaDTO validarCorrespondencia(
             JogoPesquisaDTO jogo) {
 
@@ -60,6 +69,12 @@ public class CorrespondenciaJogoService {
         return validarCorrespondenciaComplementar(jogo);
     }
 
+    /**
+     * Verifica a correspondência por meio da estratégia rápida de pesquisa.
+     *
+     * @param jogo dados do jogo a validar
+     * @return resultado da operação
+     */
     public JogoResultadoPesquisaDTO validarCorrespondenciaRapida(
             JogoPesquisaDTO jogo) {
 
@@ -68,6 +83,12 @@ public class CorrespondenciaJogoService {
         return validarCorrespondenciasRapidas(List.of(jogo)).get(0);
     }
 
+    /**
+     * Valida rapidamente as correspondências de um conjunto de jogos.
+     *
+     * @param jogos jogos a validar
+     * @return lista de resultados da consulta
+     */
     public List<JogoResultadoPesquisaDTO> validarCorrespondenciasRapidas(
             List<JogoPesquisaDTO> jogos) {
 
@@ -186,6 +207,12 @@ public class CorrespondenciaJogoService {
         return null;
     }
 
+    /**
+     * Aplica a pesquisa complementar para identificar o jogo no catálogo ITAD.
+     *
+     * @param jogo dados do jogo a validar
+     * @return resultado da operação
+     */
     public JogoResultadoPesquisaDTO validarCorrespondenciaComplementar(
             JogoPesquisaDTO jogo) {
 

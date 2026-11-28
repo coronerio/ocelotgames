@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.edu.unoesc.springboot.ocelotGames.scheduler.VitrineScheduler;
 
+/**
+ * Informa o estado de atualização das vitrines.
+ */
 @RestController
 @RequestMapping("/ofertas/vitrine")
 public class VitrineStatusController {
@@ -21,6 +24,11 @@ public class VitrineStatusController {
         this.vitrineScheduler = vitrineScheduler;
     }
 
+    /**
+     * Informa o estado atual da atualização das vitrines.
+     *
+     * @return resultado da operação
+     */
     @GetMapping("/status")
     public Map<String, Boolean> consultarStatus() {
 

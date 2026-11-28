@@ -3,6 +3,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Transporta os dados de um registro de histórico de preços.
+ */
 public class HistoricoPrecoDTO {
 
 	private BigDecimal preco;

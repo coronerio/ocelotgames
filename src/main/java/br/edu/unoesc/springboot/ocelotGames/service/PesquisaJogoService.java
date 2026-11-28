@@ -18,6 +18,9 @@ import br.edu.unoesc.springboot.ocelotGames.model.Jogo;
 import br.edu.unoesc.springboot.ocelotGames.provider.IGDBProvider;
 import br.edu.unoesc.springboot.ocelotGames.repository.JogoRepository;
 
+/**
+ * Pesquisa jogos de PC e coordena a validação entre os catálogos externos.
+ */
 @Service
 public class PesquisaJogoService {
 
@@ -40,6 +43,12 @@ public class PesquisaJogoService {
         this.jogoRepository = jogoRepository;
     }
 
+    /**
+     * Pesquisa jogos pelo nome informado.
+     *
+     * @param nome nome utilizado na consulta
+     * @return lista de resultados da consulta
+     */
     public List<JogoPesquisaDTO> pesquisarJogos(String nome) {
 
         if (nome == null || nome.isBlank()) {
@@ -53,18 +62,36 @@ public class PesquisaJogoService {
         return jogos == null ? List.of() : jogos;
     }
 
+    /**
+     * Valida a correspondência dos jogos informados.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return lista de resultados da consulta
+     */
     public List<JogoResultadoPesquisaDTO> validarJogos(
             List<Long> identificadoresIGDB) {
 
         return validarEtapa(identificadoresIGDB, true, true);
     }
 
+    /**
+     * Executa a etapa rápida de validação dos jogos.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return lista de resultados da consulta
+     */
     public List<JogoResultadoPesquisaDTO> validarJogosRapido(
             List<Long> identificadoresIGDB) {
 
         return validarEtapa(identificadoresIGDB, true, false);
     }
 
+    /**
+     * Executa a etapa complementar de validação dos jogos.
+     *
+     * @param identificadoresIGDB identificadores dos jogos na IGDB
+     * @return lista de resultados da consulta
+     */
     public List<JogoResultadoPesquisaDTO> validarJogosComplementar(
             List<Long> identificadoresIGDB) {
 

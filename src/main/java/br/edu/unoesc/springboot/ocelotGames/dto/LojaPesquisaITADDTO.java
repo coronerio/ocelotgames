@@ -1,5 +1,8 @@
 package br.edu.unoesc.springboot.ocelotGames.dto;
 
+/**
+ * Representa os dados de uma loja retornados pela ITAD.
+ */
 public class LojaPesquisaITADDTO {
 
     private Integer id;

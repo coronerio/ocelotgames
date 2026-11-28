@@ -3,6 +3,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.math.BigDecimal;
 
+/**
+ * Reúne informações de jogos e ofertas para exibição nas vitrines.
+ */
 public class OfertaVitrineDTO {
 
     private String identificadorITAD;

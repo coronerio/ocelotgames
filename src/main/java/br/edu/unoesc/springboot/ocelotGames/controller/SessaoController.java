@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RestController;
 import br.edu.unoesc.springboot.ocelotGames.dto.UsuarioDTO;
 import br.edu.unoesc.springboot.ocelotGames.service.UsuarioService;
 
+/**
+ * Disponibiliza informações sobre a sessão do usuário.
+ */
 @RestController
 public class SessaoController {
 
@@ -20,6 +23,12 @@ public class SessaoController {
         this.usuarioService = usuarioService;
     }
 
+    /**
+     * Consulta as informações da sessão atual.
+     *
+     * @param principal identidade autenticada na sessão
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/sessao")
     public ResponseEntity<?> consultarSessao(Principal principal) {
 

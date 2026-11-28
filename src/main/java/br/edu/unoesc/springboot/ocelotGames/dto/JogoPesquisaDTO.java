@@ -9,6 +9,9 @@ import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/**
+ * Representa informações de jogos retornadas pelo catálogo IGDB.
+ */
 public class JogoPesquisaDTO {
 
     @JsonProperty("id")

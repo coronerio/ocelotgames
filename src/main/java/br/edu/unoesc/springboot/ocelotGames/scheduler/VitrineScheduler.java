@@ -10,6 +10,9 @@ import org.springframework.stereotype.Component;
 
 import br.edu.unoesc.springboot.ocelotGames.service.VitrineService;
 
+/**
+ * Coordena a atualização inicial e periódica das vitrines.
+ */
 @Component
 public class VitrineScheduler {
 
@@ -25,6 +28,9 @@ public class VitrineScheduler {
         this.vitrineService = vitrineService;
     }
 
+    /**
+     * Inicia a primeira atualização das vitrines.
+     */
     @EventListener(ApplicationReadyEvent.class)
     public void iniciarAtualizacao() {
 
@@ -37,6 +43,9 @@ public class VitrineScheduler {
         thread.start();
     }
 
+    /**
+     * Executa a atualização periódica das vitrines.
+     */
     @Scheduled(
             fixedDelay = 1800000,
             initialDelay = 1800000

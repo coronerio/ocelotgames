@@ -1,5 +1,8 @@
 package br.edu.unoesc.springboot.ocelotGames.dto;
 
+/**
+ * Representa um jogo encontrado na pesquisa da ITAD.
+ */
 public class JogoPesquisaITADDTO {
 
     private String id;

@@ -20,6 +20,9 @@ import br.edu.unoesc.springboot.ocelotGames.dto.UsuarioCadastroDTO;
 import br.edu.unoesc.springboot.ocelotGames.dto.UsuarioDTO;
 import br.edu.unoesc.springboot.ocelotGames.service.UsuarioService;
 
+/**
+ * Expõe operações de cadastro, consulta, atualização e desativação de usuários.
+ */
 @RestController
 @RequestMapping("/usuarios")
 public class UsuarioController {
@@ -30,6 +33,12 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
+    /**
+     * Recebe os dados de cadastro de um usuário.
+     *
+     * @param dados dados enviados pelo usuário
+     * @return resposta HTTP da operação
+     */
     @PostMapping
     public ResponseEntity<UsuarioDTO> cadastrarUsuario(
             @RequestBody UsuarioCadastroDTO dados) {
@@ -40,6 +49,12 @@ public class UsuarioController {
                 .body(usuario);
     }
 
+    /**
+     * Consulta os dados do usuário informado.
+     *
+     * @param id identificador do registro
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioDTO> buscarUsuario(
             @PathVariable Long id) {
@@ -48,6 +63,13 @@ public class UsuarioController {
                 usuarioService.buscarPorId(id));
     }
 
+    /**
+     * Recebe a solicitação de atualização do usuário.
+     *
+     * @param id identificador do registro
+     * @param dados dados enviados pelo usuário
+     * @return resposta HTTP da operação
+     */
     @PutMapping("/{id}")
     public ResponseEntity<UsuarioDTO> alterarUsuario(
             @PathVariable Long id,
@@ -57,6 +79,12 @@ public class UsuarioController {
                 usuarioService.alterarUsuario(id, dados));
     }
 
+    /**
+     * Solicita a desativação da conta do usuário.
+     *
+     * @param id identificador do registro
+     * @return resposta HTTP da operação
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluirUsuario(
             @PathVariable Long id) {
@@ -66,6 +94,12 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     * Converte uma falha de validação em resposta HTTP.
+     *
+     * @param erro exceção de validação recebida
+     * @return resposta HTTP da operação
+     */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, String>> tratarErroValidacao(
             IllegalArgumentException erro) {

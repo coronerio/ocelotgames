@@ -21,6 +21,9 @@ import br.edu.unoesc.springboot.ocelotGames.repository.ItemListaDesejosRepositor
 import br.edu.unoesc.springboot.ocelotGames.repository.LojaRepository;
 import br.edu.unoesc.springboot.ocelotGames.repository.OfertaRepository;
 
+/**
+ * Atualiza as ofertas dos jogos presentes nas listas de desejos.
+ */
 @Service
 public class MonitoramentoService {
 
@@ -41,6 +44,11 @@ public class MonitoramentoService {
         this.lojaRepository = lojaRepository;
     }
 
+    /**
+     * Consulta os jogos distintos presentes nas listas de desejos.
+     *
+     * @return lista de resultados da consulta
+     */
     public List<Jogo> buscarJogosMonitorados() {
         return itemListaDesejosRepository.buscarJogosMonitorados();
     }
@@ -90,6 +98,11 @@ public class MonitoramentoService {
         return List.copyOf(melhoresOfertas.values());
     }
 
+    /**
+     * Atualiza os preços e a disponibilidade das ofertas dos jogos monitorados.
+     *
+     * @param jogosMonitorados jogos que devem ter os preços atualizados
+     */
     @Transactional
     public void atualizarPrecos(List<Jogo> jogosMonitorados) {
 
@@ -213,6 +226,9 @@ public class MonitoramentoService {
         }
     }
 
+    /**
+     * Executa o processo de consulta e atualização das ofertas monitoradas.
+     */
     @Transactional
     public void monitorarOfertas() {
 

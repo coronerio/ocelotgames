@@ -15,14 +15,28 @@ import org.springframework.security.web.SecurityFilterChain;
 import br.edu.unoesc.springboot.ocelotGames.model.Usuario;
 import br.edu.unoesc.springboot.ocelotGames.repository.UsuarioRepository;
 
+/**
+ * Define a autenticação, a autorização e a proteção das rotas da aplicação.
+ */
 @Configuration
 public class SecurityConfig {
 
+    /**
+     * Disponibiliza o codificador de senhas utilizado na autenticação.
+     *
+     * @return resultado da operação
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * Configura a consulta de usuários para autenticação.
+     *
+     * @param usuarioRepository repositório de usuários
+     * @return resultado da operação
+     */
     @Bean
     public UserDetailsService userDetailsService(
             UsuarioRepository usuarioRepository) {
@@ -45,6 +59,12 @@ public class SecurityConfig {
         };
     }
 
+    /**
+     * Define as regras de segurança das requisições HTTP.
+     *
+     * @param http configuração de segurança HTTP
+     * @return resultado da operação
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http) throws Exception {

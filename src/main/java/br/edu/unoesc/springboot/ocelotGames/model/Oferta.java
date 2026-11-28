@@ -12,6 +12,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 
+/**
+ * Entidade que representa o preço e a disponibilidade de um jogo em uma loja.
+ */
 @Entity
 @SequenceGenerator(name = "seq_oferta", sequenceName = "seq_oferta", allocationSize = 1, initialValue = 1)
 public class Oferta {

@@ -17,6 +17,9 @@ import br.edu.unoesc.springboot.ocelotGames.dto.OfertaVitrineDTO;
 import br.edu.unoesc.springboot.ocelotGames.service.HistoricoPrecoService;
 import br.edu.unoesc.springboot.ocelotGames.service.OfertaService;
 
+/**
+ * Disponibiliza ofertas, vitrines e consultas de histórico.
+ */
 @RestController
 @RequestMapping("/ofertas")
 public class OfertaController {
@@ -32,6 +35,11 @@ public class OfertaController {
         this.historicoPrecoService = historicoPrecoService;
     }
 
+    /**
+     * Consulta as ofertas disponíveis ordenadas pela economia absoluta.
+     *
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/melhores")
     public ResponseEntity<List<OfertaDTO>> listarMelhoresOfertas() {
 
@@ -40,6 +48,12 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta as ofertas associadas à loja informada.
+     *
+     * @param lojaId identificador interno da loja
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/loja/{lojaId}")
     public ResponseEntity<List<OfertaDTO>> listarOfertasPorLoja(
             @PathVariable Long lojaId) {
@@ -49,6 +63,12 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta as ofertas do jogo nas lojas.
+     *
+     * @param jogoId identificador do jogo
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/jogo/{jogoId}")
     public ResponseEntity<List<OfertaDTO>> buscarOfertasPorJogo(
             @PathVariable Long jogoId) {
@@ -58,6 +78,12 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta o histórico de preços da oferta.
+     *
+     * @param ofertaId identificador interno da oferta
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/{ofertaId}/historico")
     public ResponseEntity<List<HistoricoPrecoDTO>> buscarHistoricoPreco(
             @PathVariable Long ofertaId) {
@@ -67,6 +93,11 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta as melhores ofertas da vitrine.
+     *
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/melhores")
     public ResponseEntity<List<OfertaPesquisaITADDTO>>
             listarMelhoresOfertasVitrine() {
@@ -76,6 +107,12 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta as ofertas da vitrine para uma loja da ITAD.
+     *
+     * @param identificadorLojaITAD identificador da loja na ITAD
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/loja/{identificadorLojaITAD}")
     public ResponseEntity<List<OfertaPesquisaITADDTO>>
             listarOfertasVitrinePorLoja(
@@ -88,6 +125,11 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta as melhores ofertas com os dados de exibição dos jogos.
+     *
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/completa/melhores")
     public ResponseEntity<List<OfertaVitrineDTO>>
             listarMelhoresOfertasVitrineCompleta() {
@@ -97,6 +139,12 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta as ofertas de uma loja com os dados de exibição dos jogos.
+     *
+     * @param identificadorLojaITAD identificador da loja na ITAD
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/completa/loja/{identificadorLojaITAD}")
     public ResponseEntity<List<OfertaVitrineDTO>>
             listarOfertasVitrineCompletaPorLoja(
@@ -109,6 +157,12 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta os preços do jogo nas lojas da ITAD.
+     *
+     * @param identificadorITAD identificador do jogo na ITAD
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/jogo/{identificadorITAD}")
     public ResponseEntity<List<OfertaLojaITADDTO>>
             listarOfertasVitrinePorJogo(
@@ -121,6 +175,11 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta a vitrine de lançamentos em promoção.
+     *
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/categorias/lancamentos")
     public ResponseEntity<List<OfertaVitrineDTO>>
             listarLancamentosEmPromocao() {
@@ -130,6 +189,11 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta a vitrine de jogos aclamados.
+     *
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/categorias/aclamados")
     public ResponseEntity<List<OfertaVitrineDTO>>
             listarJogosAclamados() {
@@ -139,6 +203,11 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta a vitrine de clássicos em promoção.
+     *
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/categorias/classicos")
     public ResponseEntity<List<OfertaVitrineDTO>>
             listarClassicosEmPromocao() {
@@ -148,6 +217,11 @@ public class OfertaController {
         );
     }
 
+    /**
+     * Consulta a vitrine de jogos em alta.
+     *
+     * @return resposta HTTP da operação
+     */
     @GetMapping("/vitrine/categorias/em-alta")
     public ResponseEntity<List<OfertaVitrineDTO>>
             listarJogosEmAlta() {

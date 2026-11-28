@@ -2,6 +2,9 @@ package br.edu.unoesc.springboot.ocelotGames.dto;
 
 import java.util.Map;
 
+/**
+ * Representa uma oferta de uma loja retornada pela ITAD.
+ */
 public class OfertaLojaITADDTO {
 
     private Map<String, Object> shop;

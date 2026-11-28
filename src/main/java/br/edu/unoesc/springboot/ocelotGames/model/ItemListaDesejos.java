@@ -13,6 +13,9 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
+/**
+ * Entidade que associa um usuário a um jogo de sua lista de desejos.
+ */
 @Entity
 @Table(
     uniqueConstraints = {
