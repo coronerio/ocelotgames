@@ -176,6 +176,6 @@ Todas as sequências foram definidas com valor inicial igual a 1 e incremento un
 
 ## 8. Documentação complementar
 
-- [Modelo lógico do banco de dados](modelo-logico-normalizado.png)
+- [Modelo lógico do banco de dados](diagrama-logico-normalizado-bd.png)
 - [Normalização do banco de dados](normalizacao.md)
-- [Script de criação do banco de dados](../../database/01_schema.sql)
+- [Script de criação do banco de dados](../database/01_schema.sql)

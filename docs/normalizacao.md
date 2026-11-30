@@ -45,4 +45,4 @@ O atributo `moeda` também é mantido nas ofertas e nos registros históricos, e
 
 Na tabela `historico_preco`, a manutenção dos valores registrados a cada alteração relevante permite preservar as condições comerciais observadas anteriormente, independentemente dos valores atuais da oferta.
 
-Essas decisões foram adotadas para atender às necessidades de consulta, integração e acompanhamento histórico do sistema. A persistência dessas informações facilita sua recuperação e reduz a necessidade de determinados cálculos durante as consultas, além de permitir futuras ampliações do sistema. Dessa forma, a manutenção dessas redund
+Essas decisões foram adotadas para atender às necessidades de consulta, integração e acompanhamento histórico do sistema. A persistência dessas informações facilita sua recuperação e reduz a necessidade de determinados cálculos durante as consultas, além de permitir futuras ampliações do sistema.
