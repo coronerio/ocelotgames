@@ -78,3 +78,34 @@ Os bancos de dados relacionais constituem uma forma amplamente utilizada de orga
 Outro aspecto relevante na modelagem relacional é a normalização, processo que busca reduzir redundâncias desnecessárias e evitar inconsistências decorrentes das operações de inserção, atualização e exclusão de dados. A normalização é discutida com maior atenção em uma seção posterior deste artigo.
 
 Além do armazenamento de informações, os sistemas gerenciadores de bancos de dados disponibilizam recursos que auxiliam na integridade, recuperação e manipulação dos registros. Entre esses recursos encontram-se as restrições de integridade (*constraints*), os índices, as visões (*views*), os gatilhos (*triggers*) e os procedimentos armazenados (*stored procedures*). Tais mecanismos permitem atribuir ao próprio banco de dados determinadas responsabilidades que poderiam ser implementadas na aplicação, além de contribuir para a organização das consultas, a integridade das informações e a otimização de determinadas operações. Esses aspectos tornam-se especialmente relevantes nas etapas de desenvolvimento em que a consistência dos dados e o desempenho do sistema passam a ser analisados com maior atenção.
+
+## 3 MATERIAIS E MÉTODOS
+
+### 3.1 METODOLOGIA DE DESENVOLVIMENTO E PLANEJAMENTO
+
+Dentre as diversas possibilidades que poderiam ser utilizadas no desenvolvimento do Ocelot Games, destaca-se uma abordagem iterativa e incremental, sendo organizado em etapas que permitiram a implementação progressiva das funcionalidades do sistema. O grupo optou por essa abordagem, pois por se tratar de um projeto com muitas ideias iniciais, não somente o tempo de realização deveria ser analisado a fim de determinar o que ficaria na versão final, mas também a complexidade e viabilidade de implementação de certos elementos.
+
+Em um primeiro momento, a proposta do sistema e os principais requisitos foram apontados. A seguir, as fontes externas necessárias para o funcionamento do sistema, notavelmente as APIs IGDB e IsThereAnyDeal, foram selecionadas com base em critérios de disponibilidade de valores em real, complexidade de implementação e diversidade de catálogo. A partir dessas definições iniciais, inicio-se a modelagem da base de dados e a estruturação da aplicação, com a montagem das classes básicas e o relacionamento entre elas. Dentre esses elementos, estavam as bases da pesquisa de jogos, consulta de ofertas, gerenciamento de usuários, listas de desejos e monitoramento de preços.
+
+O planejamento das atividades considerou as relações de dependência entre os componentes do sistema. Dessa forma, determinadas funcionalidades somente puderam ser implementadas após a conclusão de estruturas fundamentais, como as entidades, os repositórios e os mecanismos de comunicação com as APIs externas. Desse modo, evitamos trabalhar em partes de código que seriam eventualmente descartadas por não se conectarem com o que já foi produzido até então.
+
+O Quadro 1 apresenta as principais etapas que constituíram o desenvolvimento do projeto.
+
+**Quadro 1: Etapas de desenvolvimento do Ocelot Games**
+
+| Etapa | Atividades desenvolvidas |
+|---|---|
+| 1. Planejamento inicial | Definição da proposta, dos objetivos e dos requisitos do sistema. |
+| 2. Modelagem inicial | Estruturação da arquitetura e elaboração do modelo de banco de dados. |
+| 3. Estruturação da aplicação | Implementação das entidades, dos repositórios e dos componentes de configuração. |
+| 4. Integração externa | Implementação da comunicação com as APIs IGDB e IsThereAnyDeal. |
+| 5. Regras de negócio | Desenvolvimento dos serviços, controladores e mecanismos de monitoramento. |
+| 6. Interfaces | Desenvolvimento das telas e dos mecanismos de interação com os usuários. |
+| 7. Recursos complementares | Implementação dos mecanismos de segurança, histórico de preços e recursos administrativos do banco de dados. |
+| 8. Testes e refinamentos | Identificação de falhas, correção de inconsistências e aperfeiçoamento das funcionalidades. |
+| 9. Documentação técnica | Elaboração dos diagramas UML, do dicionário de dados e da documentação do código-fonte. |
+| 10. Documentação acadêmica | Elaboração e organização do artigo no repositório do projeto. |
+
+*Fonte: Os autores (2026).*
+
+As etapas apresentadas não ocorreram de maneira estritamente sequencial, uma vez que a implementação de novas funcionalidades frequentemente exigiu a revisão de componentes desenvolvidos anteriormente. O planejamento foi, portanto, ajustado ao longo do projeto, considerando as dificuldades técnicas encontradas, os resultados dos testes e os requisitos estabelecidos pelas disciplinas envolvidas.
