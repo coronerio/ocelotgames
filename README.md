@@ -269,3 +269,155 @@ A partir da proposta estabelecida, foram definidas regras de negócio responsáv
 *Fonte: Elaborado pelos autores (2026).*
 
 As regras estabelecidas orientaram tanto a implementação das funcionalidades quanto a estruturação do banco de dados, especialmente no que diz respeito aos relacionamentos entre usuários, jogos, listas de desejos, ofertas e registros históricos.
+
+### 4.2 FUNCIONALIDADES E TELAS DO SISTEMA
+
+As interfaces do Ocelot Games foram desenvolvidas buscando estabelecer uma identidade visual consistente e facilitar o acesso às principais funcionalidades da aplicação. Para isso, adotou-se uma composição predominantemente escura, com elementos em tonalidades de laranja destinados a destacar informações relevantes e recursos de interação.
+
+As funcionalidades são apresentadas a seguir, considerando as interfaces desenvolvidas e suas respectivas contribuições para o modelo de negócio estabelecido.
+
+#### 4.2.1 Página inicial e vitrines de ofertas
+
+A página inicial constitui o primeiro contato do usuário com o Ocelot Games, apresentando a proposta do sistema e disponibilizando recursos de pesquisa, navegação, consulta de ofertas e autenticação.
+
+Conforme apresentado na Figura 1, o usuário pode iniciar a pesquisa de jogos ou explorar as ofertas disponibilizadas pelo sistema sem a necessidade de possuir uma conta cadastrada.
+
+**Figura 1: Página inicial do Ocelot Games**
+
+![Página inicial do Ocelot Games](docs/telas/01-pagina-inicial.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+As vitrines de ofertas constituem um dos principais recursos da página inicial. Sua finalidade consiste em apresentar oportunidades de compra organizadas segundo diferentes critérios, permitindo que o usuário encontre jogos de seu interesse mesmo sem realizar uma pesquisa específica.
+
+Entre os critérios utilizados para a organização das vitrines encontram-se a economia proporcionada pelas ofertas, a data de lançamento dos jogos, sua popularidade e os estabelecimentos responsáveis pela comercialização.
+
+A Figura 2 apresenta a vitrine de lançamentos em promoção, destinada à exibição de ofertas de jogos lançados nos últimos 365 dias.
+
+**Figura 2: Vitrine de lançamentos em promoção**
+
+![Vitrine de lançamentos em promoção](docs/telas/02-vitrines-ofertas.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+Cada oferta apresenta informações como o nome do jogo, sua imagem de capa, a loja responsável pela comercialização, o preço original, o preço promocional, o percentual de desconto e a economia proporcionada em reais.
+
+Além disso, são disponibilizadas opções para adicionar o jogo à lista de desejos, mediante autenticação, ou acessar diretamente a página da oferta na respectiva loja.
+
+A organização das vitrines considera a economia absoluta proporcionada pelas ofertas, em vez de utilizar exclusivamente o percentual de desconto como critério de classificação. Essa decisão permite destacar ofertas que representam reduções monetárias mais expressivas para o consumidor.
+
+#### 4.2.2 Pesquisa de jogos
+
+O mecanismo de pesquisa permite localizar jogos eletrônicos a partir dos termos informados pelo usuário. Diferentemente de uma consulta restrita aos registros armazenados no banco de dados, a pesquisa utiliza informações provenientes das APIs externas, ampliando a quantidade de produtos que podem ser encontrados sem exigir seu cadastramento prévio na aplicação.
+
+Durante o processamento da pesquisa, são realizadas verificações destinadas a identificar correspondências entre os jogos retornados pela IGDB e aqueles disponíveis na IsThereAnyDeal.
+
+A Figura 3 apresenta os resultados obtidos a partir de uma pesquisa pelo termo "Resident Evil".
+
+**Figura 3: Interface de pesquisa de jogos**
+
+![Resultados da pesquisa de jogos](docs/telas/03-pesquisa-jogos.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A interface apresenta o nome, a imagem de capa e a data de lançamento dos jogos encontrados, além de disponibilizar opções para consultar suas ofertas e adicioná-los à lista de desejos.
+
+Uma particularidade dessa funcionalidade consiste na apresentação progressiva dos resultados. Enquanto as correspondências inicialmente identificadas são disponibilizadas ao usuário, o sistema realiza verificações complementares sobre os demais jogos encontrados. O progresso desse processamento é apresentado na própria interface.
+
+Essa abordagem foi adotada com o objetivo de reduzir o tempo de espera pela apresentação dos primeiros resultados, evitando que o usuário necessite aguardar a conclusão de todas as verificações para iniciar sua interação com o sistema.
+
+#### 4.2.3 Detalhes dos jogos e comparação de ofertas
+
+Ao selecionar um jogo, o usuário pode acessar uma interface que reúne suas informações descritivas e comerciais. Essa interface é apresentada em uma janela sobreposta à página atual, possibilitando a consulta das informações sem exigir o redirecionamento para uma nova página.
+
+A Figura 4 apresenta a interface de detalhes do jogo Dark Souls III.
+
+**Figura 4: Interface de detalhes de um jogo**
+
+![Detalhes do jogo Dark Souls III](docs/telas/04-detalhes-jogo.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+As informações descritivas são obtidas por meio da IGDB e incluem o nome do jogo, a imagem de capa, a descrição, a data de lançamento, a avaliação e a quantidade de avaliações registradas na plataforma.
+
+A interface também apresenta a situação de monitoramento do jogo e disponibiliza a possibilidade de adicioná-lo à lista de desejos, desde que o usuário esteja autenticado.
+
+As informações comerciais são apresentadas na mesma janela, conforme demonstrado na Figura 5.
+
+**Figura 5: Comparação de ofertas entre diferentes lojas digitais**
+
+![Comparação de ofertas do jogo Dark Souls III](docs/telas/05-comparacao-ofertas.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+As ofertas são organizadas de acordo com a economia absoluta proporcionada, apresentando o preço original, o preço atual, o percentual de desconto e o valor correspondente à redução do preço.
+
+É importante destacar que a maior economia absoluta não implica necessariamente o menor preço final. Por esse motivo, a interface disponibiliza as diferentes informações comerciais simultaneamente, permitindo que o próprio consumidor determine qual oferta considera mais vantajosa.
+
+Caso o usuário tenha interesse em adquirir determinado jogo, poderá acessar o endereço eletrônico da oferta por meio da opção "Ver na loja". A aquisição do produto ocorre externamente ao Ocelot Games, no estabelecimento responsável pela comercialização.
+
+#### 4.2.4 Cadastro e autenticação de usuários
+
+Embora as principais funcionalidades de consulta possam ser utilizadas por visitantes, determinados recursos do Ocelot Games exigem a identificação do usuário. Para essa finalidade, foram implementados mecanismos de cadastro e autenticação.
+
+A Figura 6 apresenta a interface disponibilizada na página inicial para acesso a uma conta existente ou realização de um novo cadastro.
+
+**Figura 6: Interface de acesso e opção de cadastro**
+
+![Interface de autenticação e opção de cadastro](docs/telas/06-cadastro.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A autenticação permite estabelecer a identificação do usuário durante sua interação com a aplicação, possibilitando o acesso às funcionalidades vinculadas à sua conta.
+
+Após a autenticação, a interface inicial apresenta um painel contendo a identificação do usuário e opções para consultar sua lista de desejos ou encerrar a sessão, conforme demonstrado na Figura 7.
+
+**Figura 7: Painel do usuário autenticado**
+
+![Painel do usuário autenticado](docs/telas/07-login.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A separação entre funcionalidades públicas e funcionalidades que exigem autenticação foi estabelecida com o objetivo de preservar a facilidade de acesso às informações comerciais, ao mesmo tempo que permite individualizar os dados relacionados às preferências de cada usuário.
+
+#### 4.2.5 Lista de desejos
+
+A lista de desejos permite que os usuários autenticados organizem os jogos pelos quais possuem interesse, disponibilizando um ambiente destinado à consulta dos produtos selecionados.
+
+Conforme apresentado na Figura 8, cada registro contém a identificação do jogo, sua imagem de capa, a data de inclusão na lista e opções para consultar suas ofertas ou removê-lo da coleção.
+
+**Figura 8: Interface da lista de desejos**
+
+![Lista de desejos do usuário](docs/telas/08-lista-desejos.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+Além de proporcionar uma forma de organização pessoal, essa funcionalidade está diretamente relacionada ao monitoramento automatizado de preços. A inclusão de um jogo na lista de desejos estabelece sua participação nesse processo, caso ainda não esteja sendo monitorado em razão do interesse de outro usuário.
+
+A remoção de um jogo da lista não implica necessariamente a interrupção de seu monitoramento, uma vez que outros usuários podem mantê-lo em suas respectivas listas de desejos.
+
+Essa característica permite separar os interesses individuais dos usuários do processo coletivo de monitoramento, evitando a necessidade de realizar consultas externas independentes para cada registro da lista de desejos.
+
+#### 4.2.6 Monitoramento e histórico de preços
+
+O monitoramento de preços constitui uma das principais funcionalidades do Ocelot Games, sendo responsável pela obtenção periódica das informações comerciais referentes aos jogos presentes nas listas de desejos dos usuários.
+
+Os dados obtidos durante esse processo são utilizados para atualizar as ofertas armazenadas no banco de dados e registrar suas variações de preço ao longo do tempo.
+
+A Figura 9 apresenta o histórico de preços do jogo Chrono Cross: The Radical Dreamers Edition, comercializado pela Humble Store.
+
+**Figura 9: Interface de consulta ao histórico de preços**
+
+![Histórico de preços de Chrono Cross](docs/telas/09-historico-precos.webp)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A interface apresenta três indicadores principais: o último preço registrado, o menor preço registrado e o maior preço registrado. Além desses indicadores, são disponibilizados um gráfico de evolução dos preços e uma tabela contendo as datas, os horários, os valores e os percentuais de desconto correspondentes aos registros históricos.
+
+No exemplo apresentado, o menor preço registrado corresponde a R$ 44,47, enquanto o maior corresponde a R$ 46,54. O último preço registrado é de R$ 44,65.
+
+Embora o percentual de desconto permaneça em 60% nos registros visíveis na figura, observa-se uma variação nos valores monetários ao longo do período. Esse comportamento demonstra a relevância de armazenar e analisar os preços efetivamente praticados, em vez de considerar exclusivamente os percentuais promocionais.
+
+Cabe destacar que o histórico é constituído pelos registros efetivamente obtidos pelo Ocelot Games durante os processos de monitoramento. Portanto, os dados não representam necessariamente todas as variações ocorridas entre as consultas realizadas, tampouco contemplam períodos anteriores ao início do monitoramento do jogo.
+
+A disponibilização dessas informações possibilita ao consumidor avaliar as ofertas atuais considerando os valores anteriormente registrados, complementando a comparação de preços entre diferentes estabelecimentos e consolidando a proposta central do sistema.
