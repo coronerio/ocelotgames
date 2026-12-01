@@ -213,3 +213,59 @@ A utilização do Mockito possibilitou simular o comportamento de determinadas d
 Além dos testes automatizados, foram realizadas verificações manuais das funcionalidades por meio da execução da aplicação e da observação das informações retornadas pelo sistema. Esse processo possibilitou identificar inconsistências relacionadas à comunicação com as APIs externas, à persistência das informações e ao comportamento das funcionalidades disponibilizadas aos usuários.
 
 Os testes e as verificações ocorreram ao longo do desenvolvimento, contribuindo para o refinamento das regras de negócio e para a identificação de problemas que exigiram a revisão de componentes previamente implementados.
+
+## 4 RESULTADOS E DISCUSSÃO
+
+O desenvolvimento do Ocelot Games resultou em uma aplicação web voltada à centralização de informações e ofertas de jogos eletrônicos, reunindo funcionalidades relacionadas à pesquisa de produtos, comparação de preços, gerenciamento de listas de desejos e monitoramento automatizado. Nesta seção, são apresentados os resultados obtidos durante a implementação do sistema, considerando seus aspectos funcionais, estruturais e técnicos, bem como os requisitos estabelecidos pelas disciplinas envolvidas.
+
+### 4.1 DESCRIÇÃO DO MODELO DE NEGÓCIO
+
+O Ocelot Games não atua diretamente na comercialização dos produtos apresentados no sistema, mas como um intermediário informacional entre os consumidores e os estabelecimentos responsáveis por sua comercialização. Busca-se favorecer a comparação entre as ofertas disponibilizadas por diferentes lojas digitais, contribuindo para ampliar a visibilidade daquelas menos conhecidas pelos consumidores e estimular a concorrência entre os estabelecimentos.
+
+A proposta geral baseia-se na centralização de ofertas de jogos eletrônicos comercializados por diferentes lojas digitais, facilitando o acesso dos consumidores às informações necessárias para a tomada de decisões de compra. O público-alvo é constituído principalmente por consumidores brasileiros de jogos eletrônicos para computadores pessoais que desejam comparar preços, identificar oportunidades de compra e acompanhar as variações de preço de produtos de seu interesse.
+
+Uma das características centrais do modelo de negócio consiste na possibilidade de consultar informações sobre jogos e suas respectivas ofertas sem a necessidade de realizar um cadastro no sistema. Entretanto, para utilizar os recursos de gerenciamento da lista de desejos, é necessário possuir uma conta e estar autenticado na aplicação.
+
+A lista de desejos possui uma finalidade que vai além da simples organização dos interesses do consumidor. Sua implementação também foi planejada para evitar o armazenamento de grandes volumes de dados relacionados a produtos pelos quais não existe interesse manifestado pelos usuários. A inclusão de determinado jogo nessa lista estabelece sua participação no processo automatizado de monitoramento de preços. Dessa forma, o sistema direciona seus recursos de monitoramento aos produtos pelos quais existe interesse manifestado por pelo menos um usuário.
+
+As consultas automatizadas são realizadas por jogo monitorado, independentemente da quantidade de usuários que o possuem em suas listas de desejos, enquanto os registros históricos são armazenados individualmente para cada oferta. Essa organização permite que as informações históricas sejam compartilhadas entre os consumidores interessados no mesmo produto, evitando consultas externas repetidas e armazenamentos redundantes.
+
+O Quadro 4 apresenta os principais elementos que caracterizam o modelo de negócio do Ocelot Games.
+
+**Quadro 4: Caracterização do modelo de negócio do Ocelot Games**
+
+| Elemento | Descrição |
+|---|---|
+| Proposta de valor | Centralização, comparação e monitoramento de ofertas de jogos eletrônicos. |
+| Público-alvo | Consumidores brasileiros de jogos para computadores pessoais. |
+| Canal de acesso | Aplicação web. |
+| Recursos principais | Pesquisa de jogos, vitrines de ofertas, comparação de preços, lista de desejos e histórico de preços. |
+| Fontes de informação | APIs IGDB e IsThereAnyDeal. |
+| Infraestrutura | Aplicação Java desenvolvida com Spring Boot e banco de dados PostgreSQL. |
+| Atividade principal | Obtenção, processamento, organização e monitoramento de informações comerciais sobre jogos eletrônicos. |
+| Comercialização | Realizada externamente pelas respectivas lojas digitais. |
+| Receita | Não foi implementado um mecanismo de monetização na versão desenvolvida. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A partir da proposta estabelecida, foram definidas regras de negócio responsáveis por delimitar o comportamento do sistema e orientar a implementação de suas funcionalidades. As principais regras são apresentadas no Quadro 5.
+
+**Quadro 5: Principais regras de negócio do Ocelot Games**
+
+| Identificador | Regra de negócio |
+|---|---|
+| RN01 | O sistema é direcionado ao mercado de jogos eletrônicos para computadores pessoais. |
+| RN02 | As ofertas apresentadas devem possuir valores em reais (BRL). |
+| RN03 | A pesquisa de jogos e a consulta de ofertas podem ser realizadas sem autenticação. |
+| RN04 | O gerenciamento da lista de desejos exige que o usuário esteja autenticado. |
+| RN05 | Um usuário não pode adicionar o mesmo jogo mais de uma vez à sua lista de desejos. |
+| RN06 | Um jogo participa do monitoramento automatizado enquanto estiver presente na lista de desejos de pelo menos um usuário. |
+| RN07 | O monitoramento de um jogo é compartilhado entre todos os usuários interessados nele. |
+| RN08 | As alterações relevantes nos preços das ofertas monitoradas devem ser registradas em seu histórico. |
+| RN09 | A indisponibilidade de uma oferta não deve implicar a exclusão de seu histórico de preços. |
+| RN10 | As transações comerciais são realizadas nas lojas responsáveis pelas ofertas, e não no Ocelot Games. |
+| RN11 | Jogos gratuitos não constituem o foco do monitoramento de ofertas do sistema. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+As regras estabelecidas orientaram tanto a implementação das funcionalidades quanto a estruturação do banco de dados, especialmente no que diz respeito aos relacionamentos entre usuários, jogos, listas de desejos, ofertas e registros históricos.
