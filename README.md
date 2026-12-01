@@ -83,11 +83,11 @@ Além do armazenamento de informações, os sistemas gerenciadores de bancos de 
 
 ### 3.1 METODOLOGIA DE DESENVOLVIMENTO E PLANEJAMENTO
 
-Dentre as diversas possibilidades que poderiam ser utilizadas no desenvolvimento do Ocelot Games, destaca-se uma abordagem iterativa e incremental, sendo organizado em etapas que permitiram a implementação progressiva das funcionalidades do sistema. O grupo optou por essa abordagem, pois por se tratar de um projeto com muitas ideias iniciais, não somente o tempo de realização deveria ser analisado a fim de determinar o que ficaria na versão final, mas também a complexidade e viabilidade de implementação de certos elementos.
+Dentre as diversas abordagens que poderiam ser utilizadas no desenvolvimento do Ocelot Games, optou-se pela abordagem iterativa e incremental, organizando o desenvolvimento em etapas que permitiram a implementação progressiva das funcionalidades do sistema. Por se tratar de um projeto com muitas ideias iniciais, foi necessário considerar não somente o tempo disponível para sua realização, mas também a complexidade e a viabilidade de implementação de determinados elementos, a fim de definir quais funcionalidades integrariam a versão final.
 
-Em um primeiro momento, a proposta do sistema e os principais requisitos foram apontados. A seguir, as fontes externas necessárias para o funcionamento do sistema, notavelmente as APIs IGDB e IsThereAnyDeal, foram selecionadas com base em critérios de disponibilidade de valores em real, complexidade de implementação e diversidade de catálogo. A partir dessas definições iniciais, inicio-se a modelagem da base de dados e a estruturação da aplicação, com a montagem das classes básicas e o relacionamento entre elas. Dentre esses elementos, estavam as bases da pesquisa de jogos, consulta de ofertas, gerenciamento de usuários, listas de desejos e monitoramento de preços.
+Em um primeiro momento, foram definidos a proposta do sistema e seus principais requisitos. A seguir, as fontes externas necessárias para seu funcionamento, especialmente as APIs IGDB e IsThereAnyDeal, foram selecionadas considerando critérios como a disponibilidade de informações comerciais em reais, a complexidade de implementação e a diversidade dos catálogos. A partir dessas definições iniciais, iniciou-se a modelagem da base de dados e a estruturação da aplicação, com a implementação das classes fundamentais e dos relacionamentos entre elas. Dentre esses elementos, estavam as bases das funcionalidades de pesquisa de jogos, consulta de ofertas, gerenciamento de usuários, listas de desejos e monitoramento de preços.
 
-O planejamento das atividades considerou as relações de dependência entre os componentes do sistema. Dessa forma, determinadas funcionalidades somente puderam ser implementadas após a conclusão de estruturas fundamentais, como as entidades, os repositórios e os mecanismos de comunicação com as APIs externas. Desse modo, evitamos trabalhar em partes de código que seriam eventualmente descartadas por não se conectarem com o que já foi produzido até então.
+O planejamento das atividades considerou as relações de dependência entre os componentes do sistema. Dessa forma, determinadas funcionalidades somente puderam ser implementadas após a conclusão de estruturas fundamentais, como as entidades, os repositórios e os mecanismos de comunicação com as APIs externas. Com isso, buscou-se evitar o desenvolvimento prematuro de componentes que poderiam se tornar incompatíveis com as estruturas existentes ou exigir reformulações significativas.
 
 O Quadro 1 apresenta as principais etapas que constituíram o desenvolvimento do projeto.
 
@@ -106,6 +106,110 @@ O Quadro 1 apresenta as principais etapas que constituíram o desenvolvimento do
 | 9. Documentação técnica | Elaboração dos diagramas UML, do dicionário de dados e da documentação do código-fonte. |
 | 10. Documentação acadêmica | Elaboração e organização do artigo no repositório do projeto. |
 
-*Fonte: Os autores (2026).*
+*Fonte: Elaborado pelos autores (2026).*
 
 As etapas apresentadas não ocorreram de maneira estritamente sequencial, uma vez que a implementação de novas funcionalidades frequentemente exigiu a revisão de componentes desenvolvidos anteriormente. O planejamento foi, portanto, ajustado ao longo do projeto, considerando as dificuldades técnicas encontradas, os resultados dos testes e os requisitos estabelecidos pelas disciplinas envolvidas.
+
+### 3.2 TECNOLOGIAS UTILIZADAS
+
+A seleção das tecnologias empregadas no Ocelot Games levou em consideração os conteúdos estudados nas três disciplinas envolvidas ao longo do semestre, assim como as necessidades específicas do sistema. Para o desenvolvimento do *back-end*, utilizou-se a linguagem Java, em sua versão 21, juntamente com o *framework* Spring Boot. Isso possibilitou não somente colocar em prática conhecimentos abordados ao longo do semestre, mas também aprofundá-los mediante a integração de componentes com responsabilidades distintas e a implementação de mecanismos de persistência e comunicação entre sistemas. O *front-end* foi desenvolvido utilizando HTML, CSS e JavaScript, tecnologias responsáveis, respectivamente, pela estruturação das páginas, pela apresentação visual dos elementos e pela implementação dos comportamentos interativos das interfaces.
+
+Para o armazenamento de informações, foi utilizado o PostgreSQL, sistema gerenciador de banco de dados estudado na disciplina de Banco de Dados II. A comunicação entre a aplicação Java e o banco de dados ocorreu por meio da Jakarta Persistence API (JPA), sendo o Hibernate utilizado como mecanismo de mapeamento objeto-relacional.
+
+O Visual Paradigm Online foi utilizado na elaboração dos diagramas UML. Na elaboração dos diagramas de classes, recorreu-se também ao auxílio de ferramentas de inteligência artificial, sob supervisão e revisão dos integrantes do grupo, considerando a quantidade de classes, atributos, métodos e relacionamentos presentes na aplicação, muitos dos quais foram acrescentados ou modificados ao longo do desenvolvimento iterativo.
+
+O Quadro 2 apresenta as principais tecnologias e ferramentas utilizadas durante o desenvolvimento.
+
+**Quadro 2: Tecnologias e ferramentas utilizadas no projeto**
+
+| Tecnologia ou ferramenta | Finalidade |
+|---|---|
+| Java 21 | Desenvolvimento da lógica da aplicação. |
+| Spring Boot 4.1.2 | Estruturação e execução da aplicação web. |
+| Spring Web MVC | Implementação dos controladores e disponibilização dos recursos da aplicação. |
+| Spring Data JPA | Abstração das operações de persistência de dados. |
+| Hibernate | Mapeamento objeto-relacional. |
+| Spring Security | Implementação dos mecanismos de autenticação e segurança. |
+| PostgreSQL | Armazenamento e gerenciamento dos dados relacionais. |
+| HTML | Estruturação das interfaces. |
+| CSS | Estilização das interfaces. |
+| JavaScript | Interatividade e comunicação das interfaces com o servidor. |
+| Apache Maven | Gerenciamento de dependências e construção da aplicação. |
+| JUnit 5 | Implementação e execução de testes automatizados. |
+| Mockito | Simulação de dependências durante os testes. |
+| Eclipse IDE | Ambiente de desenvolvimento da aplicação Java. |
+| DBeaver | Administração e modelagem do banco de dados. |
+| Visual Paradigm Online | Elaboração dos diagramas UML. |
+| Git | Controle de versões do projeto. |
+| GitHub | Hospedagem do repositório e disponibilização da documentação. |
+| IGDB API | Consulta de informações sobre jogos eletrônicos. |
+| IsThereAnyDeal API | Consulta de preços, ofertas e informações sobre lojas digitais. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A utilização conjunta dessas tecnologias permitiu estabelecer uma estrutura de desenvolvimento que contempla desde a apresentação das informações aos usuários até o processamento das regras de negócio, a comunicação com serviços externos e a persistência dos dados.
+
+### 3.3 ARQUITETURA DA APLICAÇÃO
+
+A arquitetura do Ocelot Games foi desenvolvida em camadas, seguindo práticas de organização de aplicações que utilizam o Spring Boot, com o objetivo de estabelecer uma separação clara entre as responsabilidades dos componentes que constituem o sistema. O grupo buscou manter essa organização à medida que novas funcionalidades foram implementadas, facilitando não somente a documentação e a manutenção do sistema, mas também a compreensão das responsabilidades de cada elemento.
+
+A camada de apresentação é constituída pelas interfaces desenvolvidas em HTML, CSS e JavaScript, responsáveis pela interação com o usuário e pelo envio de requisições ao servidor.
+
+No *back-end*, os controladores (*controllers*) são responsáveis por receber as requisições e encaminhá-las aos serviços correspondentes. Os serviços (*services*), por sua vez, concentram as principais regras de negócio da aplicação, incluindo o processamento das informações recebidas, a validação dos dados e a execução das operações solicitadas.
+
+A comunicação com as APIs externas é realizada por componentes denominados *providers*, responsáveis por estabelecer a comunicação com os serviços externos e disponibilizar as informações obtidas aos demais componentes da aplicação. A camada de persistência é constituída pelas entidades e pelos repositórios (*repositories*). As entidades representam os elementos do domínio que necessitam de armazenamento, enquanto os repositórios disponibilizam operações de consulta, inserção, atualização e exclusão de registros no banco de dados.
+
+Além dessas estruturas principais, um levantamento realizado pelo grupo antes da implementação do projeto indicou a relevância dos objetos de transferência de dados, denominados DTOs (*Data Transfer Objects*), para a organização das informações transmitidas entre os componentes da aplicação. O principal fator que motivou sua utilização foi a necessidade de manipular informações provenientes da pesquisa de jogos que ainda não estivessem cadastrados no banco de dados, sem exigir a persistência imediata dessas informações.
+
+O sistema também dispõe de componentes de configuração e agendamento de tarefas, responsáveis por estabelecer aspectos relacionados à segurança, à comunicação externa e à execução automatizada de processos, como o monitoramento de preços e a atualização das vitrines de ofertas.
+
+O Quadro 3 apresenta a organização dos principais pacotes da aplicação.
+
+**Quadro 3: Organização dos pacotes da aplicação**
+
+| Pacote | Responsabilidade |
+|---|---|
+| `controller` | Recebimento de requisições e disponibilização dos recursos da aplicação. |
+| `service` | Implementação das regras de negócio. |
+| `provider` | Comunicação com as APIs externas. |
+| `repository` | Operações de persistência e consulta ao banco de dados. |
+| `model` | Representação das entidades do domínio. |
+| `dto` | Organização e transferência de informações. |
+| `config` | Configuração dos componentes e mecanismos da aplicação. |
+| `scheduler` | Agendamento e execução automatizada de tarefas. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A divisão das responsabilidades entre esses componentes contribui para a redução do acoplamento entre diferentes partes do sistema, favorecendo a organização, a realização de testes e a manutenção das funcionalidades implementadas.
+
+### 3.4 INTEGRAÇÃO COM APIs EXTERNAS
+
+Uma das principais características do Ocelot Games consiste na integração de informações provenientes de diferentes serviços externos. Para viabilizar suas funcionalidades, foram utilizadas duas APIs: a IGDB (*Internet Game Database*) e a IsThereAnyDeal (ITAD).
+
+A IGDB é utilizada como fonte de informações relacionadas às características dos jogos eletrônicos. Por meio dessa API, a aplicação obtém dados como nome, descrição, imagem de capa, data de lançamento e avaliações. O acesso ao serviço ocorre mediante autenticação utilizando os mecanismos disponibilizados pela Twitch. A API IsThereAnyDeal é responsável pelo fornecimento das informações comerciais utilizadas pelo sistema, incluindo preços atuais, preços originais, percentuais de desconto, lojas responsáveis pela comercialização dos jogos e endereços eletrônicos das ofertas.
+
+A escolha das APIs constituiu uma das etapas mais decisivas do projeto. Durante o levantamento realizado pelo grupo, foram identificadas APIs que possibilitariam a inclusão de jogos destinados a consoles. Entretanto, essas alternativas não foram adotadas por disponibilizarem informações comerciais em dólares, sem contemplar adequadamente os preços praticados no mercado brasileiro.
+
+Considerando a existência de políticas de precificação regional na indústria de jogos eletrônicos, a simples conversão monetária com base na cotação vigente não representaria necessariamente os valores efetivamente praticados no Brasil. Além disso, dentre as alternativas analisadas pelo grupo, não foi identificada uma API de uso gratuito que reunisse satisfatoriamente as informações comerciais e descritivas necessárias ao funcionamento do sistema, incluindo ofertas, descrições e imagens dos jogos. Esses fatores fundamentaram a decisão de integrar duas APIs distintas, apesar do aumento da complexidade de implementação.
+
+Considerando que as duas APIs possuem estruturas e identificadores próprios, foi necessário desenvolver mecanismos de correspondência entre os jogos retornados por cada serviço. Essa correspondência constitui uma etapa importante do processamento das informações, uma vez que permite associar as características de determinado jogo às suas respectivas ofertas, apesar de os dados serem provenientes de fontes distintas.
+
+O sistema foi delimitado ao mercado de jogos eletrônicos para computadores pessoais, considerando ofertas disponibilizadas para consumidores brasileiros e apresentadas em reais (BRL). Jogos gratuitos não fazem parte do escopo estabelecido para o monitoramento de ofertas, embora possam ser encontrados por meio do mecanismo de pesquisa da versão atual do sistema.
+
+As informações obtidas externamente são processadas conforme as regras de negócio da aplicação. Determinados dados são armazenados no banco de dados, especialmente aqueles relacionados aos jogos monitorados, às ofertas e aos registros históricos necessários para o acompanhamento das variações de preços.
+
+A integração entre essas fontes permite complementar as informações disponibilizadas individualmente por cada API, constituindo a base para as funcionalidades de pesquisa, comparação e monitoramento oferecidas pelo Ocelot Games.
+
+### 3.5 VERSIONAMENTO E TESTES
+
+Durante o desenvolvimento do Ocelot Games, utilizou-se o Git como ferramenta de controle de versões e o GitHub como plataforma de hospedagem do repositório. A utilização dessas ferramentas possibilitou o registro das alterações realizadas no código-fonte e nos documentos que constituem o projeto, permitindo acompanhar sua evolução ao longo do desenvolvimento.
+
+O repositório reúne, além do código-fonte da aplicação, os scripts SQL responsáveis pela estruturação e configuração do banco de dados, os diagramas UML, o modelo lógico relacional, o dicionário de dados e a documentação acadêmica do projeto.
+
+Para auxiliar na verificação do funcionamento dos componentes da aplicação, foram implementados testes automatizados utilizando JUnit 5 e Mockito. Buscou-se abranger diferentes componentes e funcionalidades do sistema, considerando a diversidade de responsabilidades presentes na aplicação. Os testes facilitaram a detecção de erros e regressões decorrentes das frequentes alterações realizadas nas classes ao longo do desenvolvimento.
+
+A utilização do Mockito possibilitou simular o comportamento de determinadas dependências, permitindo avaliar componentes de maneira isolada, sem exigir que todas as estruturas da aplicação ou serviços externos estivessem disponíveis durante a execução dos testes unitários.
+
+Além dos testes automatizados, foram realizadas verificações manuais das funcionalidades por meio da execução da aplicação e da observação das informações retornadas pelo sistema. Esse processo possibilitou identificar inconsistências relacionadas à comunicação com as APIs externas, à persistência das informações e ao comportamento das funcionalidades disponibilizadas aos usuários.
+
+Os testes e as verificações ocorreram ao longo do desenvolvimento, contribuindo para o refinamento das regras de negócio e para a identificação de problemas que exigiram a revisão de componentes previamente implementados.
