@@ -284,7 +284,7 @@ Conforme apresentado na Figura 1, o usuário pode iniciar a pesquisa de jogos ou
 
 **Figura 1: Página inicial do Ocelot Games**
 
-![Página inicial do Ocelot Games](docs/telas/01-pagina-inicial.webp)
+![Página inicial do Ocelot Games](docs/telas/01-pagina-inicial.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -296,7 +296,7 @@ A Figura 2 apresenta a vitrine de lançamentos em promoção, destinada à exibi
 
 **Figura 2: Vitrine de lançamentos em promoção**
 
-![Vitrine de lançamentos em promoção](docs/telas/02-vitrines-ofertas.webp)
+![Vitrine de lançamentos em promoção](docs/telas/02-vitrines-ofertas.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -316,7 +316,7 @@ A Figura 3 apresenta os resultados obtidos a partir de uma pesquisa pelo termo "
 
 **Figura 3: Interface de pesquisa de jogos**
 
-![Resultados da pesquisa de jogos](docs/telas/03-pesquisa-jogos.webp)
+![Resultados da pesquisa de jogos](docs/telas/03-pesquisa-jogos.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -334,7 +334,7 @@ A Figura 4 apresenta a interface de detalhes do jogo Dark Souls III.
 
 **Figura 4: Interface de detalhes de um jogo**
 
-![Detalhes do jogo Dark Souls III](docs/telas/04-detalhes-jogo.webp)
+![Detalhes do jogo Dark Souls III](docs/telas/04-detalhes-jogo.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -346,7 +346,7 @@ As informações comerciais são apresentadas na mesma janela, conforme demonstr
 
 **Figura 5: Comparação de ofertas entre diferentes lojas digitais**
 
-![Comparação de ofertas do jogo Dark Souls III](docs/telas/05-comparacao-ofertas.webp)
+![Comparação de ofertas do jogo Dark Souls III](docs/telas/05-comparacao-ofertas.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -364,7 +364,7 @@ A Figura 6 apresenta a interface disponibilizada na página inicial para acesso 
 
 **Figura 6: Interface de acesso e opção de cadastro**
 
-![Interface de autenticação e opção de cadastro](docs/telas/06-cadastro.webp)
+![Interface de autenticação e opção de cadastro](docs/telas/06-cadastro.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -374,7 +374,7 @@ Após a autenticação, a interface inicial apresenta um painel contendo a ident
 
 **Figura 7: Painel do usuário autenticado**
 
-![Painel do usuário autenticado](docs/telas/07-login.webp)
+![Painel do usuário autenticado](docs/telas/07-login.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -388,7 +388,7 @@ Conforme apresentado na Figura 8, cada registro contém a identificação do jog
 
 **Figura 8: Interface da lista de desejos**
 
-![Lista de desejos do usuário](docs/telas/08-lista-desejos.webp)
+![Lista de desejos do usuário](docs/telas/08-lista-desejos.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -408,7 +408,7 @@ A Figura 9 apresenta o histórico de preços do jogo Chrono Cross: The Radical D
 
 **Figura 9: Interface de consulta ao histórico de preços**
 
-![Histórico de preços de Chrono Cross](docs/telas/09-historico-precos.webp)
+![Histórico de preços de Chrono Cross](docs/telas/09-historico-precos.png)
 
 *Fonte: Elaborado pelos autores (2026).*
 
