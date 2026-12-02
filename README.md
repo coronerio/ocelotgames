@@ -421,3 +421,119 @@ Embora o percentual de desconto permaneça em 60% nos registros visíveis na fig
 Cabe destacar que o histórico é constituído pelos registros efetivamente obtidos pelo Ocelot Games durante os processos de monitoramento. Portanto, os dados não representam necessariamente todas as variações ocorridas entre as consultas realizadas, tampouco contemplam períodos anteriores ao início do monitoramento do jogo.
 
 A disponibilização dessas informações possibilita ao consumidor avaliar as ofertas atuais considerando os valores anteriormente registrados, complementando a comparação de preços entre diferentes estabelecimentos e consolidando a proposta central do sistema.
+
+### 4.3 IMPLEMENTAÇÃO DOS CONCEITOS DE POO
+
+A programação orientada a objetos, conforme mencionado anteriormente, foi um dos pilares centrais do desenvolvimento do Ocelot Games, tanto para montar um isstema organizado dentre tantos objetos com comportamentos distintos quanto para utilizar os conceitos abordados na disciplina de Programação II. Os conceitos principais são: encapsulamento, herança e polimorfismo.
+
+#### 4.3.1 Encapsulamento
+
+O encapsulamento foi empregado na definição dos atributos das classes e no estabelecimento de mecanismos de acesso e modificação de seus valores. Nas entidades do domínio, por exemplo, os atributos foram declarados com o modificador de acesso `private`, sendo disponibilizados métodos públicos para sua manipulação.
+
+Um exemplo da aplicação desse conceito encontra-se na classe `Usuario`, especificamente no método responsável pela atribuição do nome do usuário.
+
+```java
+private String nome;
+
+public String getNome() {
+    return nome;
+}
+
+public void setNome(String nome) {
+    if (nome == null || nome.isBlank()) {
+        throw new IllegalArgumentException(
+            "O nome de usuário não pode ser vazio."
+        );
+    }
+
+    this.nome = nome.trim();
+}
+```
+
+Nesse exemplo, o atributo `nome` não pode ser acessado diretamente por outras classes. Sua modificação ocorre por meio de um método que verifica a validade do valor recebido e remove espaços desnecessários de suas extremidades antes de atribuí-lo ao objeto.
+
+Dessa forma, o encapsulamento não se limita à restrição de acesso aos atributos, mas também permite estabelecer regras para sua manipulação, contribuindo para a manutenção de um estado consistente dos objetos.
+
+#### 4.3.2 Herança
+
+A herança está presente na estrutura dos repositórios da aplicação, por meio da extensão de interfaces disponibilizadas pelo Spring Data JPA.
+
+Os repositórios foram definidos de modo a aproveitar as operações de persistência fornecidas pela interface `JpaRepository`, acrescentando métodos específicos conforme as necessidades de cada entidade.
+
+A interface `JogoRepository` constitui um exemplo dessa implementação.
+
+```java
+@Repository
+public interface JogoRepository extends JpaRepository<Jogo, Long> {
+
+    Optional<Jogo> findByIdentificadorIGDB(Long identificadorIGDB);
+
+    boolean existsByIdentificadorIGDB(Long identificadorIGDB);
+
+    List<Jogo> findByNomeContainingIgnoreCase(String nome);
+}
+```
+
+Ao estender a interface `JpaRepository`, o repositório passa a disponibilizar operações de persistência previamente definidas, como `save()`, `findById()`, `findAll()` e `deleteById()`, sem que seja necessário declará-las individualmente em cada repositório.
+
+Além dessas operações, a interface apresenta métodos específicos relacionados à pesquisa e à identificação dos jogos armazenados no banco de dados.
+
+A utilização da herança entre interfaces contribui para a reutilização de abstrações, a redução de declarações repetitivas e a padronização das operações de persistência realizadas pelos diferentes componentes da aplicação.
+
+#### 4.3.3 Polimorfismo
+
+O polimorfismo foi empregado na utilização de interfaces como abstrações para componentes cujas implementações concretas podem variar.
+
+Um exemplo encontra-se no mecanismo responsável pela proteção das senhas dos usuários. Na classe `SecurityConfig`, foi definido um componente cujo tipo de retorno corresponde à interface `PasswordEncoder`, enquanto o objeto retornado pertence à classe `BCryptPasswordEncoder`.
+
+```java
+@Bean
+public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+}
+```
+
+Na classe `UsuarioService`, a dependência é declarada utilizando a interface, conforme apresentado no trecho a seguir.
+
+```java
+private final PasswordEncoder passwordEncoder;
+private final UsuarioRepository usuarioRepository;
+
+public UsuarioService(
+        PasswordEncoder passwordEncoder,
+        UsuarioRepository usuarioRepository) {
+
+    this.passwordEncoder = passwordEncoder;
+    this.usuarioRepository = usuarioRepository;
+}
+```
+
+Durante o cadastramento de um usuário, o serviço utiliza o método `encode()` para produzir o hash da senha antes de armazená-la no banco de dados.
+
+```java
+usuario.setSenha(passwordEncoder.encode(senha));
+```
+
+Embora o serviço utilize uma referência do tipo `PasswordEncoder`, o comportamento executado corresponde à implementação concreta disponibilizada pela classe `BCryptPasswordEncoder`.
+
+Essa abordagem permite que a implementação do mecanismo de proteção de senhas seja substituída por outra compatível com a interface, sem exigir alterações no código responsável pelo cadastramento dos usuários.
+
+A aplicação do polimorfismo, associada à injeção de dependências, contribui para a redução do acoplamento entre os componentes e facilita a realização de testes automatizados.
+
+#### 4.3.4 Considerações sobre a aplicação da POO
+
+A utilização dos conceitos de programação orientada a objetos no Ocelot Games não se restringiu à representação das entidades armazenadas no banco de dados. Esses conceitos também estiveram presentes na organização dos serviços, repositórios, controladores e demais componentes responsáveis pelo funcionamento da aplicação.
+
+O Quadro 6 sintetiza os exemplos apresentados nesta seção.
+
+**Quadro 6: Aplicação dos conceitos de programação orientada a objetos**
+
+| Conceito | Componente utilizado como exemplo | Aplicação |
+|---|---|---|
+| Encapsulamento | `Usuario` | Restrição de acesso aos atributos e validação dos valores por meio de métodos públicos. |
+| Herança | `JogoRepository` | Extensão da interface `JpaRepository` e reutilização das operações de persistência. |
+| Polimorfismo | `SecurityConfig` e `UsuarioService` | Utilização da interface `PasswordEncoder` com uma implementação concreta baseada no BCrypt. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A utilização conjunta desses conceitos contribuiu para a organização do código-fonte e para a implementação de componentes com responsabilidades distintas, favorecendo a manutenção, a reutilização de abstrações e a evolução das funcionalidades do sistema.
