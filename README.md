@@ -537,3 +537,373 @@ O Quadro 6 sintetiza os exemplos apresentados nesta seção.
 *Fonte: Elaborado pelos autores (2026).*
 
 A utilização conjunta desses conceitos contribuiu para a organização do código-fonte e para a implementação de componentes com responsabilidades distintas, favorecendo a manutenção, a reutilização de abstrações e a evolução das funcionalidades do sistema.
+
+### 4.4 MODELAGEM UML
+
+A modelagem do Ocelot Games foi realizada com base nos princípios UML, utilizando o programa Visual Paradigm Online. O objetivo é representar o funcionamento e a estrutura da aplicação sob diferentes perspectivas, sendo elas caso de uso, sequênia, atividades, estados e classes. Nota-se que, a fim de reduzir a complexidade de um diagrama único, como o de classes, certos diagramas foram divididos em vários menores, a fim não só de manter a organização mas também facilitar a posterior atualização deles.
+
+#### 4.4.1 Diagrama de casos de uso
+
+O diagrama de casos de uso apresenta as principais funcionalidades disponibilizadas pelo Ocelot Games e identifica os atores envolvidos em sua utilização. Foram considerados tanto os usuários da aplicação quanto os serviços externos responsáveis pelo fornecimento das informações utilizadas pelo sistema.
+
+A Figura 10 apresenta o diagrama de casos de uso elaborado para o projeto.
+
+**Figura 10: Diagrama de casos de uso do Ocelot Games**
+
+![Diagrama de casos de uso](docs/uml/diagrama-casos-uso.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O diagrama estabelece uma distinção entre dois perfis de utilização: o visitante e o usuário autenticado. O visitante pode realizar pesquisas, visualizar as vitrines, consultar informações sobre os jogos e acessar os recursos públicos da aplicação. Também são disponibilizadas as funcionalidades de criação de conta e autenticação.
+
+O usuário autenticado, representado como uma especialização do visitante, possui acesso adicional às funcionalidades relacionadas à sua conta e à lista de desejos, incluindo a consulta, a adição e a remoção de jogos.
+
+A representação também contempla a participação das APIs IGDB e IsThereAnyDeal no fornecimento das informações descritivas e comerciais dos jogos. A integração dessas fontes constitui um elemento fundamental para a identificação dos produtos e a apresentação de suas respectivas ofertas.
+
+A funcionalidade denominada "Encontrar jogo" representa a convergência entre duas possibilidades de interação: a pesquisa direta por determinado produto e a exploração das vitrines de ofertas. Independentemente da forma utilizada para localizar o jogo, o usuário pode prosseguir para a consulta de suas informações.
+
+O monitoramento automatizado de preços, por sua vez, constitui um processo interno da aplicação, sendo representado com maior detalhamento nos diagramas de sequência, atividades e estados apresentados posteriormente.
+
+#### 4.4.2 Diagramas de sequência
+
+Os diagramas de sequência foram elaborados com o objetivo de representar a comunicação entre os principais participantes envolvidos na execução das funcionalidades do sistema, evidenciando a ordem lógica das operações e as informações transmitidas entre eles.
+
+Para favorecer a compreensão dos fluxos, determinadas estruturas internas da aplicação foram agrupadas em participantes com responsabilidades mais abrangentes. Dessa forma, os diagramas concentram-se nas interações entre o usuário, as interfaces, os serviços, o banco de dados e as APIs externas, enquanto a estrutura interna dos componentes é apresentada nos diagramas de classes.
+
+Nota-se que o grupo não considerou viável fazer um diagrama de sequência envolvendo as camadas de funções propriamente ditas do Java, ou seja, foi adotada uma certa abstração nas funcionalidades relatadas nesta etapa. Por consequência, os diagramas não utilizam nomes de métodos Java e atributos como parâmetros, mas sim frases que denotam a funcão dos mesmos. Assim sendo, etapas que agregaria complexidade desnecessária, como a autenticação via Twitch, foram removidas.
+
+Foram elaborados cinco diagramas de sequência, correspondentes aos processos de pesquisa de jogos, consulta de detalhes, adição à lista de desejos, monitoramento automatizado e consulta ao histórico de preços.
+
+**Figura 11: Diagrama de sequência da pesquisa de jogos**
+
+![Diagrama de sequência da pesquisa de jogos](docs/uml/diagrama-sequencia-pesquisa-jogos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O processo de pesquisa inicia-se com o envio do nome informado pelo usuário ao serviço responsável pela consulta. Inicialmente, são obtidos jogos candidatos por meio da IGDB, considerando o escopo de jogos destinados a computadores pessoais.
+
+Os candidatos são submetidos a um processo de validação organizado em lotes de cinco jogos. Durante essa etapa, são consultados os registros existentes no banco de dados para identificar correspondências previamente estabelecidas entre os identificadores das APIs.
+
+Quando existem correspondências pendentes, são realizadas consultas complementares à IGDB e à IsThereAnyDeal, buscando obter as informações necessárias para sua validação.
+
+A organização desse processo em lotes possibilita a apresentação progressiva dos resultados, conforme demonstrado anteriormente na interface de pesquisa. Essa abordagem busca reduzir o tempo de espera percebido pelo usuário, ao mesmo tempo que permite reaproveitar informações já armazenadas no sistema.
+
+**Figura 12: Diagrama de sequência da consulta de detalhes de jogos**
+
+![Diagrama de sequência da consulta de detalhes de jogos](docs/uml/diagrama-sequencia-detalhe-jogos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A consulta de detalhes inicia-se com a seleção de determinado jogo pelo usuário. O fluxo contempla a verificação de seu estado de monitoramento, a obtenção das informações descritivas e a consulta das ofertas disponíveis.
+
+O banco de dados é consultado para identificar a situação de monitoramento e as referências associadas ao produto. As informações descritivas são obtidas por meio do identificador da IGDB, enquanto as informações comerciais são consultadas utilizando o identificador correspondente na IsThereAnyDeal.
+
+Embora provenientes de estruturas distintas, essas informações são reunidas na interface de detalhes, permitindo que o usuário consulte as características do jogo e compare suas ofertas em um mesmo ambiente.
+
+O diagrama evidencia, portanto, a complementaridade das duas APIs e a importância dos mecanismos de correspondência implementados durante o desenvolvimento.
+
+**Figura 13: Diagrama de sequência da adição de jogos à lista de desejos**
+
+![Diagrama de sequência da adição de jogos à lista de desejos](docs/uml/diagrama-sequencia-adiciona-lista-desejos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O processo de adição de um jogo à lista de desejos envolve a identificação do usuário e a verificação da existência do jogo no banco de dados.
+
+Caso o produto ainda não esteja cadastrado ou não possua um identificador correspondente na IsThereAnyDeal, são realizadas operações complementares para obtenção de suas informações, estabelecimento da correspondência e persistência do registro.
+
+Posteriormente, verifica-se a existência da associação entre o usuário e o jogo. O fluxo apresentado representa a situação em que essa associação ainda não existe, permitindo a criação do item na lista de desejos e o retorno da confirmação ao usuário.
+
+Esse processo evidencia uma das decisões adotadas na persistência dos dados: a possibilidade de consultar jogos provenientes das APIs externas sem exigir que todos sejam previamente armazenados no banco de dados.
+
+A persistência dos registros ocorre conforme a necessidade das funcionalidades, evitando o cadastramento indiscriminado de todos os produtos retornados pelas pesquisas.
+
+**Figura 14: Diagrama de sequência do monitoramento automatizado de preços**
+
+![Diagrama de sequência do monitoramento de preços](docs/uml/diagrama-sequencia-monitoramento-precos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O monitoramento automatizado constitui um dos processos centrais do Ocelot Games. Conforme representado no diagrama, sua execução é iniciada pelo componente `MonitoramentoScheduler`, tanto na inicialização da aplicação quanto em intervalos de uma hora.
+
+Inicialmente, são consultados os jogos distintos presentes nas listas de desejos dos usuários. Para cada jogo monitorado, realiza-se uma consulta à IsThereAnyDeal utilizando seu identificador correspondente, seguida pela seleção do menor preço disponível por loja.
+
+Para cada oferta selecionada, o sistema identifica a loja responsável por sua comercialização e verifica a existência de uma oferta previamente cadastrada para a combinação entre jogo e loja. Dependendo do resultado da consulta, realiza-se a inserção de um novo registro ou a atualização de uma oferta existente.
+
+Durante a persistência dessas informações, o próprio banco de dados é responsável pelo registro histórico, mediante a execução de um gatilho (*trigger*), quando aplicável.
+
+Após o processamento das ofertas retornadas pela API, são verificadas as ofertas anteriormente cadastradas, permitindo identificar e desativar aquelas que deixaram de estar disponíveis.
+
+A estrutura do processo permite concentrar o monitoramento nos jogos pelos quais existe interesse manifestado pelos usuários, preservando os registros históricos e evitando a repetição de consultas para um mesmo produto.
+
+**Figura 15: Diagrama de sequência da consulta ao histórico de preços**
+
+![Diagrama de sequência da consulta ao histórico de preços](docs/uml/diagrama-sequencia-consulta-historico-de-precos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O processo de consulta ao histórico de preços inicia-se com a solicitação dos registros associados a determinada oferta.
+
+O serviço responsável consulta o banco de dados utilizando o identificador da oferta, recuperando os registros históricos em ordem cronológica. Essas informações são encaminhadas à interface, na qual são calculadas as estatísticas e gerados os elementos de visualização, incluindo o gráfico de evolução dos preços e a tabela de registros.
+
+Diferentemente das consultas de ofertas atuais, essa funcionalidade utiliza informações previamente armazenadas no banco de dados do Ocelot Games, não dependendo de uma nova consulta às APIs externas para recuperar os registros históricos.
+
+Essa distinção permite que o sistema disponibilize informações resultantes de seu próprio processo de monitoramento, complementando os dados comerciais obtidos externamente.
+
+#### 4.4.3 Diagramas de atividades
+
+Os diagramas de atividades foram elaborados para representar os principais fluxos de execução do Ocelot Games, incluindo as alternativas de interação, as condições necessárias à realização de determinadas operações e os processos repetitivos presentes na aplicação. A ideia é ser uma alternativa ao diagrama de caso de uso, porém mais detalhada no que diz respeito às escolhas e possibilidades de interação do sistema.
+
+Foram selecionados dois fluxos principais: a interação do usuário com as funcionalidades do sistema e o processo automatizado de monitoramento de preços.
+
+**Figura 16: Diagrama de atividades da interação do usuário com o sistema**
+
+![Diagrama de atividades da interação do usuário](docs/uml/diagrama-atividades-1.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O primeiro diagrama apresenta as possibilidades de interação do usuário a partir do acesso ao Ocelot Games. Inicialmente, o usuário pode optar pela pesquisa de um jogo específico ou pela exploração das vitrines de ofertas.
+
+Caso a pesquisa não retorne resultados, o sistema informa sua ausência, permitindo que o usuário realize uma nova tentativa. Quando são encontrados resultados ou selecionado um produto por meio das vitrines, o fluxo converge para a consulta das informações do jogo.
+
+A apresentação dos detalhes envolve a obtenção das informações descritivas na IGDB, a consulta das ofertas na IsThereAnyDeal e a verificação do estado de monitoramento. Essas atividades são representadas por meio de uma estrutura de bifurcação e sincronização, evidenciando sua complementaridade na composição das informações apresentadas.
+
+Após a exibição dos detalhes, são representadas três possibilidades de interação: adicionar o jogo à lista de desejos, consultar seu histórico de preços ou acessar a página da loja responsável por determinada oferta.
+
+A adição à lista de desejos depende da autenticação do usuário, enquanto a consulta ao histórico depende da existência das informações históricas correspondentes. Essas condições são representadas por estruturas de decisão, permitindo identificar os diferentes comportamentos previstos.
+
+O diagrama sintetiza, portanto, o fluxo de utilização das principais funcionalidades públicas e autenticadas do sistema.
+
+**Figura 17: Diagrama de atividades do monitoramento automatizado de preços**
+
+![Diagrama de atividades do monitoramento de preços](docs/uml/diagrama-atividades-2.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O segundo diagrama apresenta as atividades executadas durante o processo automatizado de monitoramento.
+
+Após sua inicialização, são identificados os jogos distintos presentes nas listas de desejos. Enquanto existirem jogos a serem processados, são realizadas consultas à IsThereAnyDeal para obtenção das ofertas atuais, seguidas pela seleção do menor preço por loja.
+
+O processamento de cada oferta envolve a identificação da loja e a verificação da existência de um registro correspondente no banco de dados. Conforme o resultado dessa verificação, o fluxo é direcionado à atualização de uma oferta existente ou à criação de um novo registro.
+
+Após a persistência, o histórico de preços é registrado por meio do gatilho implementado no banco de dados, quando aplicável.
+
+Ao concluir o processamento das ofertas de determinado jogo, são verificadas aquelas anteriormente cadastradas, permitindo marcar como indisponíveis as ofertas ausentes no retorno atual da API.
+
+Esse fluxo é repetido até que todos os jogos monitorados tenham sido processados.
+
+A representação evidencia a existência de duas estruturas de repetição: uma destinada ao processamento dos jogos e outra destinada ao processamento de suas respectivas ofertas. Essa organização permite compreender o funcionamento do monitoramento independentemente dos detalhes específicos de sua implementação em Java.
+
+#### 4.4.4 Diagramas de estados
+
+Os diagramas de estados foram utilizados para representar os comportamentos de elementos do sistema que possuem diferentes situações ao longo de sua utilização.
+
+No Ocelot Games, foram identificados dois aspectos particularmente relevantes para essa representação: a participação de um jogo no monitoramento automatizado e a disponibilidade das ofertas armazenadas no banco de dados. Os diagramas de estado ficaram bem menores que os anteriores, porém é notório que o grupo não localizou situações mais viáveis e com maior complexidade para representar nestes diagramas. Assim sendo, apesar de básicos, os dois diagramas de estado fornecidos abordam aspectos relevantes do Ocelot Games, e não são dispensáveis.
+
+**Figura 18: Diagrama de estados do monitoramento de jogos**
+
+![Diagrama de estados do monitoramento de jogos](docs/uml/diagrama-estados-monitoramento.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O primeiro diagrama representa os dois estados possíveis de um jogo em relação ao processo de monitoramento: não monitorado e monitorado.
+
+Inicialmente, considera-se que o jogo não participa do monitoramento. A transição para o estado monitorado ocorre quando é estabelecida a primeira associação entre esse jogo e a lista de desejos de um usuário.
+
+A inclusão do mesmo jogo nas listas de outros usuários não modifica seu estado de monitoramento, uma vez que o produto já participa desse processo. Da mesma forma, a remoção de uma associação não interrompe o monitoramento enquanto existirem outros usuários interessados no jogo.
+
+A transição para o estado não monitorado ocorre somente quando é removida a última associação existente entre o jogo e as listas de desejos dos usuários.
+
+Essa representação sintetiza a regra de negócio segundo a qual o monitoramento é realizado de maneira compartilhada, independentemente da quantidade de usuários interessados em determinado produto.
+
+**Figura 19: Diagrama de estados da disponibilidade de ofertas**
+
+![Diagrama de estados da disponibilidade de ofertas](docs/uml/diagrama-estados-disponibilidade-oferta.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O segundo diagrama representa os estados de disponibilidade de uma oferta durante sua existência no sistema.
+
+Ao ser cadastrada, a oferta assume o estado disponível. Enquanto continuar presente nos resultados das consultas realizadas durante o monitoramento, suas informações podem ser atualizadas sem que ocorra uma mudança de estado.
+
+Quando determinada oferta anteriormente cadastrada deixa de ser retornada pela API durante o processo de monitoramento, ocorre sua transição para o estado indisponível.
+
+Caso volte a ser identificada em uma consulta posterior, a oferta pode ser reativada e ter suas informações atualizadas, retornando ao estado disponível.
+
+A manutenção desses dois estados permite representar a situação comercial das ofertas sem exigir a exclusão de seus registros. Consequentemente, as informações históricas podem ser preservadas mesmo durante os períodos em que determinada oferta não está disponível.
+
+Os dois diagramas de estados possuem uma característica em comum: não foi estabelecido um estado final, uma vez que as situações representadas podem sofrer novas alterações ao longo da utilização do sistema.
+
+#### 4.4.5 Diagramas de classes
+
+Para os diagramas de classes, foi necessária a divisão em oito diagramas com responsabilidades distintas. Isso porque agrupar todos os elementos resultaria em um diagrama de grandes dimensões, algo obviamente inviável de se fazer após a etapa de desenvolvimento do projeto. Sobre essa última observação, nota-se que o modelo inicial do diagrama de classes, elaborado ainda na etapa de planejamento, era significativamente menor que sua versão final, apresentada abaixo.
+
+##### 4.4.5.1 Entidades de domínio
+
+O diagrama de entidades de domínio apresenta as classes que representam os principais elementos persistidos pelo Ocelot Games, bem como seus atributos e relacionamentos.
+
+**Figura 20: Diagrama de classes das entidades de domínio**
+
+![Diagrama de classes das entidades de domínio](docs/uml/diagrama-classes-dom%C3%ADnio.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A estrutura é constituída por seis entidades: `Usuario`, `Jogo`, `Loja`, `Oferta`, `HistoricoPreco` e `ItemListaDesejos`.
+
+A classe `Jogo` representa as informações relacionadas aos jogos eletrônicos, incluindo seus identificadores nas APIs externas. A classe `Loja` representa os estabelecimentos responsáveis pela comercialização dos produtos, enquanto a classe `Oferta` estabelece a associação entre determinado jogo e uma loja, armazenando suas informações comerciais.
+
+A classe `HistoricoPreco` representa os registros históricos associados às ofertas, permitindo armazenar os valores, descontos, moedas e datas correspondentes às observações realizadas durante o monitoramento.
+
+A classe `ItemListaDesejos`, por sua vez, estabelece a associação entre um usuário e um jogo, permitindo representar os interesses individuais dos consumidores sem exigir a duplicação dos registros dos produtos.
+
+As associações e multiplicidades apresentadas evidenciam que cada item da lista de desejos está relacionado a um usuário e a um jogo, assim como cada oferta está associada a um jogo e a uma loja. Cada registro histórico está relacionado a uma oferta.
+
+A modelagem dessas entidades estabelece a base estrutural para a implementação das funcionalidades e para o mapeamento objeto-relacional realizado na camada de persistência.
+
+##### 4.4.5.2 Pesquisa, correspondência e detalhes de jogos
+
+A segunda representação estrutural apresenta os componentes envolvidos nos processos de pesquisa, identificação de correspondências entre as APIs e consulta das informações descritivas dos jogos.
+
+**Figura 21: Diagrama de classes da pesquisa, correspondência e detalhes de jogos**
+
+![Diagrama de classes da pesquisa e correspondência de jogos](docs/uml/diagrama-classes-pesquisa-correspondencia-e-detalhes-de-jogos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+Entre os componentes apresentados, destacam-se `PesquisaJogoController` e `JogoController`, responsáveis por disponibilizar os recursos de pesquisa e consulta, encaminhando as operações aos respectivos serviços.
+
+A classe `PesquisaJogoService` concentra as operações relacionadas à pesquisa e à validação dos jogos candidatos. A classe `JogoService` disponibiliza funcionalidades relacionadas à consulta, à obtenção de informações descritivas e ao cadastramento dos jogos quando necessário.
+
+A classe `CorrespondenciaJogoService` possui uma responsabilidade particularmente importante, uma vez que centraliza operações destinadas à identificação das correspondências entre jogos provenientes da IGDB e da IsThereAnyDeal. O componente apresenta mecanismos de validação rápida e complementar, além de estruturas de armazenamento temporário de informações.
+
+A comunicação externa é realizada pelas classes `IGDBProvider` e `IsThereAnyDealProvider`. Também está presente a classe `TwitchAuthProvider`, utilizada pelo componente de integração com a IGDB para obtenção das informações necessárias à autenticação junto ao serviço.
+
+A interface `JogoRepository` representa as operações de consulta e persistência relacionadas aos jogos armazenados no banco de dados.
+
+Essa organização demonstra a separação entre o recebimento das requisições, a aplicação das regras de negócio, a comunicação externa e o acesso aos dados persistidos.
+
+##### 4.4.5.3 Ofertas, vitrines e lojas
+
+A terceira representação apresenta os componentes responsáveis pela consulta das ofertas, pela sincronização das lojas e pela preparação das vitrines disponibilizadas na página inicial do sistema.
+
+**Figura 22: Diagrama de classes das ofertas, vitrines e lojas**
+
+![Diagrama de classes das ofertas, vitrines e lojas](docs/uml/diagrama-classes-ofertas-vitrines-e-lojas.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A classe `OfertaController` disponibiliza diferentes operações relacionadas à consulta de ofertas e vitrines, encaminhando as solicitações aos serviços responsáveis.
+
+A classe `OfertaService` concentra operações relacionadas à obtenção e organização das informações comerciais, enquanto `VitrineService` possui responsabilidades específicas relacionadas à preparação das diferentes categorias de ofertas apresentadas na página inicial.
+
+Entre as operações representadas encontram-se a obtenção das melhores ofertas, a consulta de ofertas por loja, os lançamentos em promoção, os jogos aclamados, os clássicos e os jogos em alta.
+
+A atualização das vitrines é coordenada pelo componente `VitrineScheduler`, permitindo que esse processo seja executado de maneira automatizada. A classe `VitrineStatusController` possibilita consultar o estado dessa atualização.
+
+A classe `LojaService` é responsável pelas operações relacionadas à sincronização das informações dos estabelecimentos digitais. Os repositórios e componentes de integração externa complementam o funcionamento dessas estruturas.
+
+A representação evidencia que a preparação das vitrines e a consulta de ofertas envolvem responsabilidades distintas, embora compartilhem determinadas fontes de informação e componentes da aplicação.
+
+##### 4.4.5.4 Lista de desejos
+
+A quarta representação apresenta a estrutura responsável pelo gerenciamento das listas de desejos dos usuários.
+
+**Figura 23: Diagrama de classes da lista de desejos**
+
+![Diagrama de classes da lista de desejos](docs/uml/diagrama-classes-lista-desejos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A classe `ItemListaDesejosController` disponibiliza operações de adição, remoção, listagem e verificação da presença de jogos nas listas de desejos.
+
+As regras de negócio dessas operações são concentradas na classe `ItemListaDesejosService`, que utiliza os repositórios relacionados aos usuários, jogos e itens das listas de desejos.
+
+A dependência em relação à classe `JogoService` permite que o processo de adição utilize a funcionalidade responsável pela obtenção ou pelo cadastramento de um jogo, evitando que essa responsabilidade seja implementada novamente no serviço da lista de desejos.
+
+A interface `ItemListaDesejosRepository` disponibiliza operações específicas para consulta e manipulação das associações entre usuários e jogos. Também apresenta a operação de obtenção dos jogos monitorados, utilizada por outros componentes do sistema.
+
+A divisão dessas responsabilidades permite que a lista de desejos seja gerenciada individualmente para cada usuário, mantendo sua integração com o processo compartilhado de monitoramento.
+
+##### 4.4.5.5 Monitoramento e histórico de preços
+
+A quinta representação apresenta os componentes envolvidos na execução automatizada do monitoramento e na recuperação das informações históricas.
+
+**Figura 24: Diagrama de classes do monitoramento e histórico de preços**
+
+![Diagrama de classes do monitoramento e histórico de preços](docs/uml/diagrama-classes-monitoramento-e-historico-precos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A classe `MonitoramentoScheduler` é responsável por iniciar a execução automatizada do processo, utilizando as operações disponibilizadas pela classe `MonitoramentoService`.
+
+O serviço de monitoramento estabelece dependências com os componentes necessários à identificação dos jogos monitorados, à consulta das ofertas externas e à persistência das informações comerciais. Entre esses componentes encontram-se `ItemListaDesejosRepository`, `IsThereAnyDealProvider`, `OfertaRepository` e `LojaRepository`.
+
+A recuperação das informações históricas é representada pelas classes `HistoricoPrecoController` e `HistoricoPrecoService`. Além da consulta dos registros históricos, o serviço disponibiliza operações relacionadas à obtenção do menor preço registrado e à identificação do estado de monitoramento dos jogos.
+
+Uma particularidade dessa estrutura consiste na ausência de uma dependência direta entre `MonitoramentoService` e `HistoricoPrecoService` para a criação dos registros históricos.
+
+O serviço de monitoramento realiza a persistência das ofertas, enquanto o registro das informações históricas é atribuído ao gatilho implementado no PostgreSQL. Dessa forma, o serviço de histórico concentra-se principalmente na recuperação e disponibilização dessas informações.
+
+Essa decisão evidencia a integração entre as regras implementadas na aplicação Java e os mecanismos de automatização presentes no banco de dados.
+
+##### 4.4.5.6 Usuários, autenticação e segurança
+
+A sexta representação apresenta os componentes responsáveis pelo gerenciamento dos usuários, pela identificação das sessões e pela configuração dos mecanismos de segurança.
+
+**Figura 25: Diagrama de classes dos usuários, autenticação e segurança**
+
+![Diagrama de classes dos usuários, autenticação e segurança](docs/uml/diagrama-classes-usuarios-autenticacao-e-seguranca.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A classe `UsuarioController` disponibiliza operações relacionadas ao cadastro, à consulta, à atualização e à exclusão de usuários, enquanto `UsuarioService` concentra as regras de negócio correspondentes, incluindo a desativação de contas e a proteção das senhas.
+
+A classe `SessaoController` disponibiliza recursos para consulta das informações relacionadas à sessão do usuário. Também está presente a classe `CsrfController`, destinada à disponibilização do token utilizado pelo mecanismo de proteção contra requisições indevidas entre sites (*Cross-Site Request Forgery*).
+
+A classe `SecurityConfig` reúne operações relacionadas à configuração do Spring Security, incluindo a definição do mecanismo de proteção de senhas, a obtenção das informações dos usuários utilizadas na autenticação e a configuração da cadeia de filtros de segurança.
+
+A interface `UsuarioRepository` disponibiliza as operações de persistência e consulta necessárias aos componentes responsáveis pelo gerenciamento e pela autenticação dos usuários.
+
+Essa estrutura permite estabelecer a separação entre as regras de negócio relacionadas às contas e os mecanismos de configuração responsáveis pela segurança da aplicação.
+
+##### 4.4.5.7 Configurações e backup
+
+A sétima representação apresenta componentes relacionados à inicialização da aplicação, à configuração da comunicação externa e à geração de cópias de segurança do banco de dados.
+
+**Figura 26: Diagrama de classes das configurações e do backup**
+
+![Diagrama de classes das configurações e do backup](docs/uml/diagrama-classes-configuracoes-e-backup.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A classe `OcelotGamesApplication` representa o ponto de entrada da aplicação, contendo o método principal responsável por sua inicialização.
+
+A classe `RestClientConfig` disponibiliza o componente de configuração utilizado na construção dos clientes responsáveis pelas requisições aos serviços externos.
+
+O mecanismo de geração de cópias de segurança é representado pelas classes `BackupInicializador` e `BackupService`. A primeira é responsável por iniciar a execução do processo, enquanto a segunda concentra as informações de configuração e a operação necessária à geração do backup.
+
+Entre os atributos apresentados na classe `BackupService` encontram-se as configurações de conexão com o banco de dados, o caminho do utilitário utilizado na geração dos arquivos, o diretório de armazenamento e a quantidade de backups mantidos.
+
+A implementação desses componentes permite incorporar à aplicação recursos relacionados à comunicação externa e à preservação das informações armazenadas no banco de dados, complementando suas funcionalidades principais.
+
+##### 4.4.5.8 Objetos de transferência de dados
+
+A oitava representação apresenta os objetos de transferência de dados utilizados durante a comunicação entre os componentes da aplicação e no processamento das informações provenientes das APIs externas.
+
+**Figura 27: Diagrama de classes dos objetos de transferência de dados**
+
+![Diagrama de classes dos objetos de transferência de dados](docs/uml/diagrama-classes-dtos.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O diagrama apresenta 18 classes pertencentes ao pacote `dto`, destinadas à representação de informações com diferentes finalidades dentro do sistema.
+
+Entre essas estruturas encontram-se objetos utilizados na pesquisa e identificação dos jogos, na representação das ofertas, na consulta das informações das lojas, no processamento do histórico de preços e no gerenciamento das listas de desejos.
+
+Também são apresentados objetos específicos para o cadastro, a atualização e a disponibilização das informações dos usuários, além da estrutura utilizada no processamento do token de autenticação fornecido pela Twitch.
+
+As classes `RespostaOfertasITADDTO` e `RespostaPrecosJogoITADDTO` possuem associações com os objetos que representam os elementos contidos nas respostas da IsThereAnyDeal. As multiplicidades apresentadas evidenciam que essas respostas podem conter nenhum ou vários registros de ofertas.
+
+A utilização dos DTOs permite representar informações que não correspondem necessariamente às entidades persistidas no banco de dados. Dessa forma, torna-se possível organizar os dados conforme as necessidades das funcionalidades e estabelecer uma separação entre a estrutura de persistência e as informações transmitidas pelos diferentes componentes da aplicação.
+
+A divisão da modelagem estrutural em oito representações complementares possibilitou documentar os principais elementos do Ocelot Games sem concentrar todas as classes e dependências em um único diagrama. Em conjunto com os modelos comportamentais apresentados anteriormente, essas representações permitem compreender tanto a organização interna da aplicação quanto o funcionamento de suas principais funcionalidades.
