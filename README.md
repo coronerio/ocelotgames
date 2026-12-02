@@ -1493,3 +1493,100 @@ As orientações de utilização dos utilitários encontram-se disponíveis na d
 A geração automatizada de backups, associada à política de retenção e à realização dos testes de restauração, constitui a estratégia adotada para a preservação das informações do Ocelot Games, especialmente dos registros históricos acumulados durante o monitoramento de preços.
 
 De maneira geral, os recursos implementados no PostgreSQL demonstram que o banco de dados do Ocelot Games não se limita ao armazenamento das informações. Sua estrutura também contempla mecanismos de integridade, automatização de operações, controle de acesso, recuperação de dados e análise de informações relacionadas ao modelo de negócio, integrando os conhecimentos adquiridos na disciplina de Banco de Dados II às funcionalidades desenvolvidas na aplicação.
+
+### 4.6 DOCUMENTAÇÃO DO CÓDIGO-FONTE
+
+A documentação de código-fonte do Ocelot Games foi elaborada, de acordo com os requisitos, utilizando JavaDOC. Dada a quantidade grande de classes e métodos do sistema, buscou-se documentar principalmente as responsabilidades dos componentes da aplicação e as operações relevantes para o funcionamento do sistema, o que perimite uma boa compreensão das finalidades do sistema sem manter informações redundantes ou que acrescentariam complexidade desnecessária à documentação.
+
+Na versão analisada do projeto, os 59 arquivos Java da aplicação principal apresentam documentação JavaDOC, totalizando 179 blocos de documentação. Foram utilizadas descrições textuais e marcações específicas, entre as quais se destacam `@param`, destinada à descrição dos parâmetros recebidos pelos métodos, e `@return`, utilizada para documentar os valores retornados.
+
+O Quadro 16 apresenta a distribuição dos arquivos Java documentados de acordo com a organização dos pacotes da aplicação.
+
+**Quadro 16: Distribuição dos arquivos Java documentados**
+
+| Pacote | Quantidade de arquivos Java | Arquivos com JavaDOC |
+|---|---:|---:|
+| `model` | 6 | 6 |
+| `repository` | 6 | 6 |
+| `service` | 11 | 11 |
+| `controller` | 9 | 9 |
+| `provider` | 3 | 3 |
+| `dto` | 18 | 18 |
+| `config` | 3 | 3 |
+| `scheduler` | 2 | 2 |
+| Pacote principal | 1 | 1 |
+| **Total** | **59** | **59** |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+Como exemplo da documentação atribuída às classes, apresenta-se um trecho da classe `MonitoramentoService`, responsável pelas operações relacionadas ao monitoramento automatizado das ofertas.
+
+```java
+/**
+ * Atualiza as ofertas dos jogos presentes nas listas de desejos.
+ */
+@Service
+public class MonitoramentoService {
+```
+
+A descrição permite identificar diretamente a responsabilidade do componente dentro da aplicação, complementando as informações apresentadas nos diagramas de classes.
+
+A documentação dos métodos, por sua vez, contempla informações relacionadas às operações realizadas, aos parâmetros necessários e aos resultados esperados. Um exemplo encontra-se no método `obterOuCadastrarJogo()`, pertencente à classe `JogoService`.
+
+```java
+/**
+ * Recupera ou cadastra um jogo com correspondência validada entre os catálogos.
+ *
+ * @param identificadorIGDB identificador do jogo na IGDB
+ * @return jogo recuperado ou cadastrado, quando disponível
+ */
+@Transactional
+public Optional<Jogo> obterOuCadastrarJogo(
+        Long identificadorIGDB) {
+```
+
+Nesse caso, a documentação informa a finalidade do método, identifica o significado do parâmetro recebido e descreve o resultado esperado da operação. A utilização de `Optional<Jogo>` como tipo de retorno também indica a possibilidade de ausência de um jogo correspondente.
+
+Outro exemplo encontra-se na classe `ItemListaDesejosService`, especificamente no método responsável por verificar se determinado jogo está presente na lista de desejos de um usuário.
+
+```java
+/**
+ * Verifica se o jogo está na lista de desejos do usuário.
+ *
+ * @param usuarioId identificador interno do usuário
+ * @param identificadorIGDB identificador do jogo na IGDB
+ * @return verdadeiro se o jogo estiver na lista
+ */
+@Transactional
+public boolean verificarJogoNaLista(
+        Long usuarioId, Long identificadorIGDB) {
+```
+
+A documentação estabelece uma distinção entre o identificador interno do usuário e o identificador externo do jogo na IGDB, facilitando a compreensão dos parâmetros necessários à execução do método.
+
+Os trechos apresentados correspondem às declarações e aos comentários presentes no código-fonte da aplicação, tendo sido omitidos os corpos dos métodos para destacar sua documentação.
+
+A nomenclatura dos componentes também foi definida considerando suas respectivas responsabilidades. Classes como `MonitoramentoService`, `HistoricoPrecoController` e `ItemListaDesejosRepository`, por exemplo, permitem identificar tanto o domínio ao qual pertencem quanto a função que desempenham na arquitetura da aplicação.
+
+A documentação completa está incorporada ao próprio código-fonte, disponibilizado no repositório do projeto:
+
+- [Código-fonte Java do Ocelot Games](src/main/java/br/edu/unoesc/springboot/ocelotGames).
+
+A utilização do JavaDOC, associada à organização dos pacotes, à separação das responsabilidades e à padronização da nomenclatura, contribui para a compreensão e a manutenção do sistema, especialmente diante da quantidade de componentes acrescentados ao longo do desenvolvimento.
+
+### 4.7 VALIDAÇÃO E RESULTADOS DOS TESTES
+
+A validação do Ocelot Games ocorreu por meio de testes unitários, testes de integração e verificações manuais realizadas ao longo do desenvolvimento. Buscou-se avaliar tanto o comportamento individual dos componentes quanto sua comunicação com as demais estruturas da aplicação, incluindo o banco de dados e as APIs externas.
+
+Os testes de integração realizados durante a etapa de desenvolvimento, e, posteriormente, logo antes da escrita desde artigo, permitiram verificar operações relacionadas à pesquisa de jogos, à correspondência entre os catálogos da IGDB e da IsThereAnyDeal, ao gerenciamento das listas de desejos, à persistência das ofertas e à geração dos registros históricos.
+
+Entre os resultados obtidos, destaca-se a validação de sete cenários relacionados à inclusão de jogos nas listas de desejos. Em cinco deles, foram confirmadas as correspondências entre os identificadores das APIs e a inclusão dos respectivos jogos. Nos outros dois cenários, envolvendo Dark Souls e Bloodborne, o sistema rejeitou corretamente a operação diante da ausência de uma correspondência válida, impedindo o cadastramento indevido de informações.
+
+Também foi verificada a atuação dos mecanismos de integridade implementados no PostgreSQL, incluindo a rejeição de ofertas em moedas diferentes de BRL pelo gatilho responsável pela validação das informações comerciais.
+
+Os testes contribuíram para a identificação de inconsistências e o aperfeiçoamento das regras de negócio durante o desenvolvimento. Embora os resultados observados demonstrem o funcionamento das operações avaliadas, não foi realizada uma análise quantitativa de cobertura de código ou de desempenho sob condições de elevada demanda.
+
+Os testes implementados encontram-se disponíveis no repositório do projeto:
+
+- [Código-fonte dos testes automatizados](src/test/java).
+
