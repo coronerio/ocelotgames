@@ -607,13 +607,11 @@ A utilização conjunta desses conceitos contribuiu para a organização do cód
 
 ### 4.4 MODELAGEM UML
 
-A modelagem do Ocelot Games foi realizada com base nos princípios UML, utilizando o programa Visual Paradigm Online. O objetivo é representar o funcionamento e a estrutura da aplicação sob diferentes perspectivas, sendo elas caso de uso, sequênia, atividades, estados e classes. Nota-se que, a fim de reduzir a complexidade de um diagrama único, como o de classes, certos diagramas foram divididos em vários menores, a fim não só de manter a organização mas também facilitar a posterior atualização deles.
+A modelagem do Ocelot Games foi realizada no Visual Paradigm Online, contemplando diagramas de casos de uso, sequência, atividades, estados e classes. Os modelos foram organizados em representações complementares, com diferentes níveis de abstração, para facilitar sua leitura e atualização.
 
 #### 4.4.1 Diagrama de casos de uso
 
-O diagrama de casos de uso apresenta as principais funcionalidades disponibilizadas pelo Ocelot Games e identifica os atores envolvidos em sua utilização. Foram considerados tanto os usuários da aplicação quanto os serviços externos responsáveis pelo fornecimento das informações utilizadas pelo sistema.
-
-A Figura 10 apresenta o diagrama de casos de uso elaborado para o projeto.
+A Figura 10 identifica os atores e as principais funcionalidades do sistema.
 
 **Figura 10: Diagrama de casos de uso do Ocelot Games**
 
@@ -621,25 +619,13 @@ A Figura 10 apresenta o diagrama de casos de uso elaborado para o projeto.
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O diagrama estabelece uma distinção entre dois perfis de utilização: o visitante e o usuário autenticado. O visitante pode realizar pesquisas, visualizar as vitrines, consultar informações sobre os jogos e acessar os recursos públicos da aplicação. Também são disponibilizadas as funcionalidades de criação de conta e autenticação.
-
-O usuário autenticado, representado como uma especialização do visitante, possui acesso adicional às funcionalidades relacionadas à sua conta e à lista de desejos, incluindo a consulta, a adição e a remoção de jogos.
-
-A representação também contempla a participação das APIs IGDB e IsThereAnyDeal no fornecimento das informações descritivas e comerciais dos jogos. A integração dessas fontes constitui um elemento fundamental para a identificação dos produtos e a apresentação de suas respectivas ofertas.
-
-A funcionalidade denominada "Encontrar jogo" representa a convergência entre duas possibilidades de interação: a pesquisa direta por determinado produto e a exploração das vitrines de ofertas. Independentemente da forma utilizada para localizar o jogo, o usuário pode prosseguir para a consulta de suas informações.
-
-O monitoramento automatizado de preços, por sua vez, constitui um processo interno da aplicação, sendo representado com maior detalhamento nos diagramas de sequência, atividades e estados apresentados posteriormente.
+O visitante pode pesquisar jogos, explorar vitrines e consultar ofertas. O usuário autenticado, representado como uma especialização do visitante, também pode gerenciar sua conta e lista de desejos. As APIs IGDB e IsThereAnyDeal fornecem as informações necessárias à identificação dos jogos e de suas ofertas. O caso de uso "Encontrar jogo" reúne as possibilidades de pesquisa e exploração das vitrines, enquanto o monitoramento automatizado, por constituir um processo interno, é detalhado nos demais diagramas.
 
 #### 4.4.2 Diagramas de sequência
 
-Os diagramas de sequência foram elaborados com o objetivo de representar a comunicação entre os principais participantes envolvidos na execução das funcionalidades do sistema, evidenciando a ordem lógica das operações e as informações transmitidas entre eles.
+Foram elaborados cinco diagramas de sequência, representando as interações entre usuário, interface, serviços, banco de dados e APIs externas. Adotou-se um nível de abstração funcional, utilizando descrições das operações em vez dos nomes dos métodos Java e omitindo detalhes como a autenticação via Twitch.
 
-Para favorecer a compreensão dos fluxos, determinadas estruturas internas da aplicação foram agrupadas em participantes com responsabilidades mais abrangentes. Dessa forma, os diagramas concentram-se nas interações entre o usuário, as interfaces, os serviços, o banco de dados e as APIs externas, enquanto a estrutura interna dos componentes é apresentada nos diagramas de classes.
-
-Nota-se que o grupo não considerou viável fazer um diagrama de sequência envolvendo as camadas de funções propriamente ditas do Java, ou seja, foi adotada uma certa abstração nas funcionalidades relatadas nesta etapa. Por consequência, os diagramas não utilizam nomes de métodos Java e atributos como parâmetros, mas sim frases que denotam a funcão dos mesmos. Assim sendo, etapas que agregaria complexidade desnecessária, como a autenticação via Twitch, foram removidas.
-
-Foram elaborados cinco diagramas de sequência, correspondentes aos processos de pesquisa de jogos, consulta de detalhes, adição à lista de desejos, monitoramento automatizado e consulta ao histórico de preços.
+A Figura 11 representa a pesquisa de jogos.
 
 **Figura 11: Diagrama de sequência da pesquisa de jogos**
 
@@ -647,13 +633,9 @@ Foram elaborados cinco diagramas de sequência, correspondentes aos processos de
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O processo de pesquisa inicia-se com o envio do nome informado pelo usuário ao serviço responsável pela consulta. Inicialmente, são obtidos jogos candidatos por meio da IGDB, considerando o escopo de jogos destinados a computadores pessoais.
+Os candidatos obtidos na IGDB são validados em lotes de cinco, consultando-se o banco de dados para reaproveitar correspondências existentes e recorrendo às APIs quando necessário. Essa estratégia permite disponibilizar os resultados progressivamente, enquanto as verificações complementares são realizadas.
 
-Os candidatos são submetidos a um processo de validação organizado em lotes de cinco jogos. Durante essa etapa, são consultados os registros existentes no banco de dados para identificar correspondências previamente estabelecidas entre os identificadores das APIs.
-
-Quando existem correspondências pendentes, são realizadas consultas complementares à IGDB e à IsThereAnyDeal, buscando obter as informações necessárias para sua validação.
-
-A organização desse processo em lotes possibilita a apresentação progressiva dos resultados, conforme demonstrado anteriormente na interface de pesquisa. Essa abordagem busca reduzir o tempo de espera percebido pelo usuário, ao mesmo tempo que permite reaproveitar informações já armazenadas no sistema.
+A consulta de detalhes é representada na Figura 12.
 
 **Figura 12: Diagrama de sequência da consulta de detalhes de jogos**
 
@@ -661,13 +643,9 @@ A organização desse processo em lotes possibilita a apresentação progressiva
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A consulta de detalhes inicia-se com a seleção de determinado jogo pelo usuário. O fluxo contempla a verificação de seu estado de monitoramento, a obtenção das informações descritivas e a consulta das ofertas disponíveis.
+O sistema verifica o estado de monitoramento no banco de dados e utiliza os identificadores da IGDB e da IsThereAnyDeal para obter, respectivamente, as informações descritivas e comerciais do jogo, reunindo-as na mesma interface.
 
-O banco de dados é consultado para identificar a situação de monitoramento e as referências associadas ao produto. As informações descritivas são obtidas por meio do identificador da IGDB, enquanto as informações comerciais são consultadas utilizando o identificador correspondente na IsThereAnyDeal.
-
-Embora provenientes de estruturas distintas, essas informações são reunidas na interface de detalhes, permitindo que o usuário consulte as características do jogo e compare suas ofertas em um mesmo ambiente.
-
-O diagrama evidencia, portanto, a complementaridade das duas APIs e a importância dos mecanismos de correspondência implementados durante o desenvolvimento.
+A Figura 13 representa a inclusão de jogos na lista de desejos.
 
 **Figura 13: Diagrama de sequência da adição de jogos à lista de desejos**
 
@@ -675,15 +653,9 @@ O diagrama evidencia, portanto, a complementaridade das duas APIs e a importânc
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O processo de adição de um jogo à lista de desejos envolve a identificação do usuário e a verificação da existência do jogo no banco de dados.
+Após identificar o usuário, o sistema verifica se o jogo está cadastrado e possui correspondência válida na IsThereAnyDeal. Quando necessário, obtém os dados externos, estabelece a correspondência e persiste o jogo. A associação com o usuário é criada somente quando ainda não existe, evitando duplicidades e o cadastramento indiscriminado dos resultados das pesquisas.
 
-Caso o produto ainda não esteja cadastrado ou não possua um identificador correspondente na IsThereAnyDeal, são realizadas operações complementares para obtenção de suas informações, estabelecimento da correspondência e persistência do registro.
-
-Posteriormente, verifica-se a existência da associação entre o usuário e o jogo. O fluxo apresentado representa a situação em que essa associação ainda não existe, permitindo a criação do item na lista de desejos e o retorno da confirmação ao usuário.
-
-Esse processo evidencia uma das decisões adotadas na persistência dos dados: a possibilidade de consultar jogos provenientes das APIs externas sem exigir que todos sejam previamente armazenados no banco de dados.
-
-A persistência dos registros ocorre conforme a necessidade das funcionalidades, evitando o cadastramento indiscriminado de todos os produtos retornados pelas pesquisas.
+O processo automatizado de monitoramento é apresentado na Figura 14.
 
 **Figura 14: Diagrama de sequência do monitoramento automatizado de preços**
 
@@ -691,17 +663,9 @@ A persistência dos registros ocorre conforme a necessidade das funcionalidades,
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O monitoramento automatizado constitui um dos processos centrais do Ocelot Games. Conforme representado no diagrama, sua execução é iniciada pelo componente `MonitoramentoScheduler`, tanto na inicialização da aplicação quanto em intervalos de uma hora.
+O `MonitoramentoScheduler` inicia a execução na inicialização da aplicação e em intervalos de uma hora. Para cada jogo distinto presente nas listas de desejos, são consultadas as ofertas na IsThereAnyDeal e selecionado o menor preço por loja. A aplicação identifica a loja e insere ou atualiza a oferta correspondente, enquanto o banco de dados registra o histórico por meio de um gatilho, quando aplicável. As ofertas anteriormente cadastradas que não retornam na consulta são marcadas como indisponíveis.
 
-Inicialmente, são consultados os jogos distintos presentes nas listas de desejos dos usuários. Para cada jogo monitorado, realiza-se uma consulta à IsThereAnyDeal utilizando seu identificador correspondente, seguida pela seleção do menor preço disponível por loja.
-
-Para cada oferta selecionada, o sistema identifica a loja responsável por sua comercialização e verifica a existência de uma oferta previamente cadastrada para a combinação entre jogo e loja. Dependendo do resultado da consulta, realiza-se a inserção de um novo registro ou a atualização de uma oferta existente.
-
-Durante a persistência dessas informações, o próprio banco de dados é responsável pelo registro histórico, mediante a execução de um gatilho (*trigger*), quando aplicável.
-
-Após o processamento das ofertas retornadas pela API, são verificadas as ofertas anteriormente cadastradas, permitindo identificar e desativar aquelas que deixaram de estar disponíveis.
-
-A estrutura do processo permite concentrar o monitoramento nos jogos pelos quais existe interesse manifestado pelos usuários, preservando os registros históricos e evitando a repetição de consultas para um mesmo produto.
+A Figura 15 apresenta a consulta ao histórico de preços.
 
 **Figura 15: Diagrama de sequência da consulta ao histórico de preços**
 
@@ -709,19 +673,11 @@ A estrutura do processo permite concentrar o monitoramento nos jogos pelos quais
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O processo de consulta ao histórico de preços inicia-se com a solicitação dos registros associados a determinada oferta.
-
-O serviço responsável consulta o banco de dados utilizando o identificador da oferta, recuperando os registros históricos em ordem cronológica. Essas informações são encaminhadas à interface, na qual são calculadas as estatísticas e gerados os elementos de visualização, incluindo o gráfico de evolução dos preços e a tabela de registros.
-
-Diferentemente das consultas de ofertas atuais, essa funcionalidade utiliza informações previamente armazenadas no banco de dados do Ocelot Games, não dependendo de uma nova consulta às APIs externas para recuperar os registros históricos.
-
-Essa distinção permite que o sistema disponibilize informações resultantes de seu próprio processo de monitoramento, complementando os dados comerciais obtidos externamente.
+Os registros associados à oferta são recuperados do PostgreSQL em ordem cronológica, sem depender de uma nova consulta às APIs externas. A interface utiliza essas informações para calcular os indicadores e apresentar o gráfico e a tabela do histórico.
 
 #### 4.4.3 Diagramas de atividades
 
-Os diagramas de atividades foram elaborados para representar os principais fluxos de execução do Ocelot Games, incluindo as alternativas de interação, as condições necessárias à realização de determinadas operações e os processos repetitivos presentes na aplicação. A ideia é ser uma alternativa ao diagrama de caso de uso, porém mais detalhada no que diz respeito às escolhas e possibilidades de interação do sistema.
-
-Foram selecionados dois fluxos principais: a interação do usuário com as funcionalidades do sistema e o processo automatizado de monitoramento de preços.
+Foram modelados dois fluxos de execução: a interação do usuário com o sistema (Figura 16) e o monitoramento automatizado de preços (Figura 17).
 
 **Figura 16: Diagrama de atividades da interação do usuário com o sistema**
 
@@ -729,17 +685,7 @@ Foram selecionados dois fluxos principais: a interação do usuário com as func
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O primeiro diagrama apresenta as possibilidades de interação do usuário a partir do acesso ao Ocelot Games. Inicialmente, o usuário pode optar pela pesquisa de um jogo específico ou pela exploração das vitrines de ofertas.
-
-Caso a pesquisa não retorne resultados, o sistema informa sua ausência, permitindo que o usuário realize uma nova tentativa. Quando são encontrados resultados ou selecionado um produto por meio das vitrines, o fluxo converge para a consulta das informações do jogo.
-
-A apresentação dos detalhes envolve a obtenção das informações descritivas na IGDB, a consulta das ofertas na IsThereAnyDeal e a verificação do estado de monitoramento. Essas atividades são representadas por meio de uma estrutura de bifurcação e sincronização, evidenciando sua complementaridade na composição das informações apresentadas.
-
-Após a exibição dos detalhes, são representadas três possibilidades de interação: adicionar o jogo à lista de desejos, consultar seu histórico de preços ou acessar a página da loja responsável por determinada oferta.
-
-A adição à lista de desejos depende da autenticação do usuário, enquanto a consulta ao histórico depende da existência das informações históricas correspondentes. Essas condições são representadas por estruturas de decisão, permitindo identificar os diferentes comportamentos previstos.
-
-O diagrama sintetiza, portanto, o fluxo de utilização das principais funcionalidades públicas e autenticadas do sistema.
+O primeiro fluxo contempla a pesquisa e a exploração das vitrines, que convergem para a consulta de detalhes. A bifurcação e a sincronização representam a composição das informações descritivas, comerciais e de monitoramento. As decisões posteriores distinguem a inclusão na lista de desejos, condicionada à autenticação, a consulta ao histórico, condicionada à existência de registros, e o acesso à loja. Pesquisas sem resultados permitem uma nova tentativa.
 
 **Figura 17: Diagrama de atividades do monitoramento automatizado de preços**
 
@@ -747,25 +693,11 @@ O diagrama sintetiza, portanto, o fluxo de utilização das principais funcional
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O segundo diagrama apresenta as atividades executadas durante o processo automatizado de monitoramento.
-
-Após sua inicialização, são identificados os jogos distintos presentes nas listas de desejos. Enquanto existirem jogos a serem processados, são realizadas consultas à IsThereAnyDeal para obtenção das ofertas atuais, seguidas pela seleção do menor preço por loja.
-
-O processamento de cada oferta envolve a identificação da loja e a verificação da existência de um registro correspondente no banco de dados. Conforme o resultado dessa verificação, o fluxo é direcionado à atualização de uma oferta existente ou à criação de um novo registro.
-
-Após a persistência, o histórico de preços é registrado por meio do gatilho implementado no banco de dados, quando aplicável.
-
-Ao concluir o processamento das ofertas de determinado jogo, são verificadas aquelas anteriormente cadastradas, permitindo marcar como indisponíveis as ofertas ausentes no retorno atual da API.
-
-Esse fluxo é repetido até que todos os jogos monitorados tenham sido processados.
-
-A representação evidencia a existência de duas estruturas de repetição: uma destinada ao processamento dos jogos e outra destinada ao processamento de suas respectivas ofertas. Essa organização permite compreender o funcionamento do monitoramento independentemente dos detalhes específicos de sua implementação em Java.
+O segundo fluxo evidencia duas estruturas de repetição: uma para os jogos monitorados e outra para suas ofertas. As decisões determinam a inserção ou atualização das ofertas, o registro histórico quando aplicável e a desativação daquelas ausentes no retorno da API. O processo é repetido até que todos os jogos sejam processados.
 
 #### 4.4.4 Diagramas de estados
 
-Os diagramas de estados foram utilizados para representar os comportamentos de elementos do sistema que possuem diferentes situações ao longo de sua utilização.
-
-No Ocelot Games, foram identificados dois aspectos particularmente relevantes para essa representação: a participação de um jogo no monitoramento automatizado e a disponibilidade das ofertas armazenadas no banco de dados. Os diagramas de estado ficaram bem menores que os anteriores, porém é notório que o grupo não localizou situações mais viáveis e com maior complexidade para representar nestes diagramas. Assim sendo, apesar de básicos, os dois diagramas de estado fornecidos abordam aspectos relevantes do Ocelot Games, e não são dispensáveis.
+Foram representados dois aspectos do sistema: a participação dos jogos no monitoramento (Figura 18) e a disponibilidade das ofertas (Figura 19).
 
 **Figura 18: Diagrama de estados do monitoramento de jogos**
 
@@ -773,15 +705,7 @@ No Ocelot Games, foram identificados dois aspectos particularmente relevantes pa
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O primeiro diagrama representa os dois estados possíveis de um jogo em relação ao processo de monitoramento: não monitorado e monitorado.
-
-Inicialmente, considera-se que o jogo não participa do monitoramento. A transição para o estado monitorado ocorre quando é estabelecida a primeira associação entre esse jogo e a lista de desejos de um usuário.
-
-A inclusão do mesmo jogo nas listas de outros usuários não modifica seu estado de monitoramento, uma vez que o produto já participa desse processo. Da mesma forma, a remoção de uma associação não interrompe o monitoramento enquanto existirem outros usuários interessados no jogo.
-
-A transição para o estado não monitorado ocorre somente quando é removida a última associação existente entre o jogo e as listas de desejos dos usuários.
-
-Essa representação sintetiza a regra de negócio segundo a qual o monitoramento é realizado de maneira compartilhada, independentemente da quantidade de usuários interessados em determinado produto.
+O jogo passa ao estado monitorado com a primeira inclusão em uma lista de desejos e permanece nesse estado enquanto houver pelo menos um usuário interessado. A remoção da última associação interrompe o monitoramento, evidenciando seu caráter compartilhado.
 
 **Figura 19: Diagrama de estados da disponibilidade de ofertas**
 
@@ -789,25 +713,15 @@ Essa representação sintetiza a regra de negócio segundo a qual o monitorament
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O segundo diagrama representa os estados de disponibilidade de uma oferta durante sua existência no sistema.
-
-Ao ser cadastrada, a oferta assume o estado disponível. Enquanto continuar presente nos resultados das consultas realizadas durante o monitoramento, suas informações podem ser atualizadas sem que ocorra uma mudança de estado.
-
-Quando determinada oferta anteriormente cadastrada deixa de ser retornada pela API durante o processo de monitoramento, ocorre sua transição para o estado indisponível.
-
-Caso volte a ser identificada em uma consulta posterior, a oferta pode ser reativada e ter suas informações atualizadas, retornando ao estado disponível.
-
-A manutenção desses dois estados permite representar a situação comercial das ofertas sem exigir a exclusão de seus registros. Consequentemente, as informações históricas podem ser preservadas mesmo durante os períodos em que determinada oferta não está disponível.
-
-Os dois diagramas de estados possuem uma característica em comum: não foi estabelecido um estado final, uma vez que as situações representadas podem sofrer novas alterações ao longo da utilização do sistema.
+Uma oferta é cadastrada como disponível e passa ao estado indisponível quando deixa de ser retornada durante o monitoramento. Seu reaparecimento permite a reativação, preservando os registros históricos. Nenhum dos diagramas apresenta estado final, pois os estados podem se alternar ao longo da utilização do sistema.
 
 #### 4.4.5 Diagramas de classes
 
-Para os diagramas de classes, foi necessária a divisão em oito diagramas com responsabilidades distintas. Isso porque agrupar todos os elementos resultaria em um diagrama de grandes dimensões, algo obviamente inviável de se fazer após a etapa de desenvolvimento do projeto. Sobre essa última observação, nota-se que o modelo inicial do diagrama de classes, elaborado ainda na etapa de planejamento, era significativamente menor que sua versão final, apresentada abaixo.
+A modelagem estrutural foi dividida em oito diagramas, considerando as responsabilidades dos componentes. O modelo inicial, elaborado durante o planejamento, foi ampliado à medida que novas funcionalidades foram desenvolvidas. As representações a seguir destacam as principais dependências e decisões estruturais.
 
 ##### 4.4.5.1 Entidades de domínio
 
-O diagrama de entidades de domínio apresenta as classes que representam os principais elementos persistidos pelo Ocelot Games, bem como seus atributos e relacionamentos.
+A Figura 20 apresenta as seis entidades persistidas e seus relacionamentos.
 
 **Figura 20: Diagrama de classes das entidades de domínio**
 
@@ -815,21 +729,11 @@ O diagrama de entidades de domínio apresenta as classes que representam os prin
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A estrutura é constituída por seis entidades: `Usuario`, `Jogo`, `Loja`, `Oferta`, `HistoricoPreco` e `ItemListaDesejos`.
-
-A classe `Jogo` representa as informações relacionadas aos jogos eletrônicos, incluindo seus identificadores nas APIs externas. A classe `Loja` representa os estabelecimentos responsáveis pela comercialização dos produtos, enquanto a classe `Oferta` estabelece a associação entre determinado jogo e uma loja, armazenando suas informações comerciais.
-
-A classe `HistoricoPreco` representa os registros históricos associados às ofertas, permitindo armazenar os valores, descontos, moedas e datas correspondentes às observações realizadas durante o monitoramento.
-
-A classe `ItemListaDesejos`, por sua vez, estabelece a associação entre um usuário e um jogo, permitindo representar os interesses individuais dos consumidores sem exigir a duplicação dos registros dos produtos.
-
-As associações e multiplicidades apresentadas evidenciam que cada item da lista de desejos está relacionado a um usuário e a um jogo, assim como cada oferta está associada a um jogo e a uma loja. Cada registro histórico está relacionado a uma oferta.
-
-A modelagem dessas entidades estabelece a base estrutural para a implementação das funcionalidades e para o mapeamento objeto-relacional realizado na camada de persistência.
+`ItemListaDesejos` estabelece a associação entre `Usuario` e `Jogo`, enquanto `Oferta` relaciona `Jogo` e `Loja`. Cada `HistoricoPreco` pertence a uma oferta. Essa estrutura fundamenta o mapeamento objeto-relacional e permite compartilhar os registros comerciais entre usuários sem duplicar os jogos.
 
 ##### 4.4.5.2 Pesquisa, correspondência e detalhes de jogos
 
-A segunda representação estrutural apresenta os componentes envolvidos nos processos de pesquisa, identificação de correspondências entre as APIs e consulta das informações descritivas dos jogos.
+A Figura 21 reúne os componentes responsáveis pela pesquisa, correspondência e consulta dos jogos.
 
 **Figura 21: Diagrama de classes da pesquisa, correspondência e detalhes de jogos**
 
@@ -837,21 +741,11 @@ A segunda representação estrutural apresenta os componentes envolvidos nos pro
 
 *Fonte: Elaborado pelos autores (2026).*
 
-Entre os componentes apresentados, destacam-se `PesquisaJogoController` e `JogoController`, responsáveis por disponibilizar os recursos de pesquisa e consulta, encaminhando as operações aos respectivos serviços.
-
-A classe `PesquisaJogoService` concentra as operações relacionadas à pesquisa e à validação dos jogos candidatos. A classe `JogoService` disponibiliza funcionalidades relacionadas à consulta, à obtenção de informações descritivas e ao cadastramento dos jogos quando necessário.
-
-A classe `CorrespondenciaJogoService` possui uma responsabilidade particularmente importante, uma vez que centraliza operações destinadas à identificação das correspondências entre jogos provenientes da IGDB e da IsThereAnyDeal. O componente apresenta mecanismos de validação rápida e complementar, além de estruturas de armazenamento temporário de informações.
-
-A comunicação externa é realizada pelas classes `IGDBProvider` e `IsThereAnyDealProvider`. Também está presente a classe `TwitchAuthProvider`, utilizada pelo componente de integração com a IGDB para obtenção das informações necessárias à autenticação junto ao serviço.
-
-A interface `JogoRepository` representa as operações de consulta e persistência relacionadas aos jogos armazenados no banco de dados.
-
-Essa organização demonstra a separação entre o recebimento das requisições, a aplicação das regras de negócio, a comunicação externa e o acesso aos dados persistidos.
+Destaca-se `CorrespondenciaJogoService`, que centraliza a validação rápida e complementar entre os catálogos, utilizando armazenamento temporário de informações. `PesquisaJogoService` e `JogoService` utilizam os componentes de integração e persistência conforme suas responsabilidades. A autenticação na IGDB é realizada com o auxílio de `TwitchAuthProvider`.
 
 ##### 4.4.5.3 Ofertas, vitrines e lojas
 
-A terceira representação apresenta os componentes responsáveis pela consulta das ofertas, pela sincronização das lojas e pela preparação das vitrines disponibilizadas na página inicial do sistema.
+A Figura 22 apresenta a organização dos componentes comerciais.
 
 **Figura 22: Diagrama de classes das ofertas, vitrines e lojas**
 
@@ -859,21 +753,11 @@ A terceira representação apresenta os componentes responsáveis pela consulta 
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A classe `OfertaController` disponibiliza diferentes operações relacionadas à consulta de ofertas e vitrines, encaminhando as solicitações aos serviços responsáveis.
-
-A classe `OfertaService` concentra operações relacionadas à obtenção e organização das informações comerciais, enquanto `VitrineService` possui responsabilidades específicas relacionadas à preparação das diferentes categorias de ofertas apresentadas na página inicial.
-
-Entre as operações representadas encontram-se a obtenção das melhores ofertas, a consulta de ofertas por loja, os lançamentos em promoção, os jogos aclamados, os clássicos e os jogos em alta.
-
-A atualização das vitrines é coordenada pelo componente `VitrineScheduler`, permitindo que esse processo seja executado de maneira automatizada. A classe `VitrineStatusController` possibilita consultar o estado dessa atualização.
-
-A classe `LojaService` é responsável pelas operações relacionadas à sincronização das informações dos estabelecimentos digitais. Os repositórios e componentes de integração externa complementam o funcionamento dessas estruturas.
-
-A representação evidencia que a preparação das vitrines e a consulta de ofertas envolvem responsabilidades distintas, embora compartilhem determinadas fontes de informação e componentes da aplicação.
+`OfertaService` concentra a consulta de ofertas, enquanto `VitrineService` prepara as categorias exibidas na página inicial. A atualização automatizada é coordenada por `VitrineScheduler`, com consulta de estado por `VitrineStatusController`. `LojaService` realiza a sincronização das lojas, mantendo separadas as responsabilidades de obtenção e apresentação das informações comerciais.
 
 ##### 4.4.5.4 Lista de desejos
 
-A quarta representação apresenta a estrutura responsável pelo gerenciamento das listas de desejos dos usuários.
+A Figura 23 representa a estrutura de gerenciamento das listas de desejos.
 
 **Figura 23: Diagrama de classes da lista de desejos**
 
@@ -881,19 +765,11 @@ A quarta representação apresenta a estrutura responsável pelo gerenciamento d
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A classe `ItemListaDesejosController` disponibiliza operações de adição, remoção, listagem e verificação da presença de jogos nas listas de desejos.
-
-As regras de negócio dessas operações são concentradas na classe `ItemListaDesejosService`, que utiliza os repositórios relacionados aos usuários, jogos e itens das listas de desejos.
-
-A dependência em relação à classe `JogoService` permite que o processo de adição utilize a funcionalidade responsável pela obtenção ou pelo cadastramento de um jogo, evitando que essa responsabilidade seja implementada novamente no serviço da lista de desejos.
-
-A interface `ItemListaDesejosRepository` disponibiliza operações específicas para consulta e manipulação das associações entre usuários e jogos. Também apresenta a operação de obtenção dos jogos monitorados, utilizada por outros componentes do sistema.
-
-A divisão dessas responsabilidades permite que a lista de desejos seja gerenciada individualmente para cada usuário, mantendo sua integração com o processo compartilhado de monitoramento.
+A dependência de `ItemListaDesejosService` em relação a `JogoService` permite reutilizar a obtenção e o cadastramento de jogos. `ItemListaDesejosRepository` disponibiliza tanto as operações relativas às associações individuais quanto a consulta dos jogos monitorados, integrando os interesses dos usuários ao monitoramento compartilhado.
 
 ##### 4.4.5.5 Monitoramento e histórico de preços
 
-A quinta representação apresenta os componentes envolvidos na execução automatizada do monitoramento e na recuperação das informações históricas.
+A Figura 24 apresenta os componentes de monitoramento e consulta histórica.
 
 **Figura 24: Diagrama de classes do monitoramento e histórico de preços**
 
@@ -901,21 +777,11 @@ A quinta representação apresenta os componentes envolvidos na execução autom
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A classe `MonitoramentoScheduler` é responsável por iniciar a execução automatizada do processo, utilizando as operações disponibilizadas pela classe `MonitoramentoService`.
-
-O serviço de monitoramento estabelece dependências com os componentes necessários à identificação dos jogos monitorados, à consulta das ofertas externas e à persistência das informações comerciais. Entre esses componentes encontram-se `ItemListaDesejosRepository`, `IsThereAnyDealProvider`, `OfertaRepository` e `LojaRepository`.
-
-A recuperação das informações históricas é representada pelas classes `HistoricoPrecoController` e `HistoricoPrecoService`. Além da consulta dos registros históricos, o serviço disponibiliza operações relacionadas à obtenção do menor preço registrado e à identificação do estado de monitoramento dos jogos.
-
-Uma particularidade dessa estrutura consiste na ausência de uma dependência direta entre `MonitoramentoService` e `HistoricoPrecoService` para a criação dos registros históricos.
-
-O serviço de monitoramento realiza a persistência das ofertas, enquanto o registro das informações históricas é atribuído ao gatilho implementado no PostgreSQL. Dessa forma, o serviço de histórico concentra-se principalmente na recuperação e disponibilização dessas informações.
-
-Essa decisão evidencia a integração entre as regras implementadas na aplicação Java e os mecanismos de automatização presentes no banco de dados.
+`MonitoramentoScheduler` aciona `MonitoramentoService`, que consulta os jogos monitorados, obtém as ofertas externas e realiza sua persistência. Não existe dependência direta de `HistoricoPrecoService` para a criação do histórico, pois essa responsabilidade pertence ao gatilho do PostgreSQL. O serviço de histórico concentra-se na recuperação dos registros e na identificação do estado de monitoramento.
 
 ##### 4.4.5.6 Usuários, autenticação e segurança
 
-A sexta representação apresenta os componentes responsáveis pelo gerenciamento dos usuários, pela identificação das sessões e pela configuração dos mecanismos de segurança.
+A Figura 25 reúne os componentes responsáveis pelas contas e pela segurança da aplicação.
 
 **Figura 25: Diagrama de classes dos usuários, autenticação e segurança**
 
@@ -923,19 +789,11 @@ A sexta representação apresenta os componentes responsáveis pelo gerenciament
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A classe `UsuarioController` disponibiliza operações relacionadas ao cadastro, à consulta, à atualização e à exclusão de usuários, enquanto `UsuarioService` concentra as regras de negócio correspondentes, incluindo a desativação de contas e a proteção das senhas.
-
-A classe `SessaoController` disponibiliza recursos para consulta das informações relacionadas à sessão do usuário. Também está presente a classe `CsrfController`, destinada à disponibilização do token utilizado pelo mecanismo de proteção contra requisições indevidas entre sites (*Cross-Site Request Forgery*).
-
-A classe `SecurityConfig` reúne operações relacionadas à configuração do Spring Security, incluindo a definição do mecanismo de proteção de senhas, a obtenção das informações dos usuários utilizadas na autenticação e a configuração da cadeia de filtros de segurança.
-
-A interface `UsuarioRepository` disponibiliza as operações de persistência e consulta necessárias aos componentes responsáveis pelo gerenciamento e pela autenticação dos usuários.
-
-Essa estrutura permite estabelecer a separação entre as regras de negócio relacionadas às contas e os mecanismos de configuração responsáveis pela segurança da aplicação.
+`UsuarioController` e `UsuarioService` concentram as operações cadastrais, enquanto `SecurityConfig` define a autenticação, a proteção das senhas e a cadeia de filtros. `SessaoController` disponibiliza informações da sessão e `CsrfController` fornece o token de proteção contra requisições indevidas entre sites (*Cross-Site Request Forgery*).
 
 ##### 4.4.5.7 Configurações e backup
 
-A sétima representação apresenta componentes relacionados à inicialização da aplicação, à configuração da comunicação externa e à geração de cópias de segurança do banco de dados.
+A Figura 26 apresenta os componentes de inicialização, comunicação externa e backup.
 
 **Figura 26: Diagrama de classes das configurações e do backup**
 
@@ -943,19 +801,11 @@ A sétima representação apresenta componentes relacionados à inicialização 
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A classe `OcelotGamesApplication` representa o ponto de entrada da aplicação, contendo o método principal responsável por sua inicialização.
-
-A classe `RestClientConfig` disponibiliza o componente de configuração utilizado na construção dos clientes responsáveis pelas requisições aos serviços externos.
-
-O mecanismo de geração de cópias de segurança é representado pelas classes `BackupInicializador` e `BackupService`. A primeira é responsável por iniciar a execução do processo, enquanto a segunda concentra as informações de configuração e a operação necessária à geração do backup.
-
-Entre os atributos apresentados na classe `BackupService` encontram-se as configurações de conexão com o banco de dados, o caminho do utilitário utilizado na geração dos arquivos, o diretório de armazenamento e a quantidade de backups mantidos.
-
-A implementação desses componentes permite incorporar à aplicação recursos relacionados à comunicação externa e à preservação das informações armazenadas no banco de dados, complementando suas funcionalidades principais.
+`OcelotGamesApplication` representa o ponto de entrada da aplicação e `RestClientConfig` configura os clientes utilizados nas requisições externas. `BackupInicializador` aciona `BackupService`, que concentra as configurações e operações necessárias à geração das cópias de segurança.
 
 ##### 4.4.5.8 Objetos de transferência de dados
 
-A oitava representação apresenta os objetos de transferência de dados utilizados durante a comunicação entre os componentes da aplicação e no processamento das informações provenientes das APIs externas.
+A Figura 27 reúne as 18 classes do pacote `dto`.
 
 **Figura 27: Diagrama de classes dos objetos de transferência de dados**
 
@@ -963,35 +813,23 @@ A oitava representação apresenta os objetos de transferência de dados utiliza
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O diagrama apresenta 18 classes pertencentes ao pacote `dto`, destinadas à representação de informações com diferentes finalidades dentro do sistema.
+Os DTOs organizam informações de jogos, ofertas, lojas, usuários, listas de desejos, históricos e autenticação externa sem exigir correspondência direta com as entidades persistidas. Destacam-se as associações de `RespostaOfertasITADDTO` e `RespostaPrecosJogoITADDTO` com os elementos das respostas da IsThereAnyDeal, que podem conter nenhum ou vários registros de ofertas.
 
-Entre essas estruturas encontram-se objetos utilizados na pesquisa e identificação dos jogos, na representação das ofertas, na consulta das informações das lojas, no processamento do histórico de preços e no gerenciamento das listas de desejos.
-
-Também são apresentados objetos específicos para o cadastro, a atualização e a disponibilização das informações dos usuários, além da estrutura utilizada no processamento do token de autenticação fornecido pela Twitch.
-
-As classes `RespostaOfertasITADDTO` e `RespostaPrecosJogoITADDTO` possuem associações com os objetos que representam os elementos contidos nas respostas da IsThereAnyDeal. As multiplicidades apresentadas evidenciam que essas respostas podem conter nenhum ou vários registros de ofertas.
-
-A utilização dos DTOs permite representar informações que não correspondem necessariamente às entidades persistidas no banco de dados. Dessa forma, torna-se possível organizar os dados conforme as necessidades das funcionalidades e estabelecer uma separação entre a estrutura de persistência e as informações transmitidas pelos diferentes componentes da aplicação.
-
-A divisão da modelagem estrutural em oito representações complementares possibilitou documentar os principais elementos do Ocelot Games sem concentrar todas as classes e dependências em um único diagrama. Em conjunto com os modelos comportamentais apresentados anteriormente, essas representações permitem compreender tanto a organização interna da aplicação quanto o funcionamento de suas principais funcionalidades.
+Em conjunto, os diagramas estruturais e comportamentais documentam as responsabilidades dos componentes e os principais fluxos do Ocelot Games.
 
 ### 4.5 BANCO DE DADOS
 
-O banco de dados do Ocelot Games foi desenvolvido utilizando o PostgreSQL, sendo responsável pela persistência das informações cadastrais dos usuários, dos jogos monitorados, das lojas digitais, das ofertas, dos registros históricos de preços e das listas de desejos. Além da persistência dos dados, buscou-se utilizar os recursos disponibilizados pelo próprio sistema gerenciador de banco de dados para estabelecer regras de integridade, automatizar operações, organizar consultas e controlar os privilégios de acesso.
+O PostgreSQL foi utilizado para persistir os dados do Ocelot Games, estabelecer regras de integridade, automatizar operações, organizar consultas e controlar privilégios de acesso.
 
 #### 4.5.1 Modelo lógico relacional e normalização
 
-O modelo relacional foi estruturado considerando as necessidades de armazenamento da aplicação e os relacionamentos existentes entre os elementos que constituem seu domínio.
-
-A Figura 28 apresenta o modelo lógico do banco de dados, obtido por meio da ferramenta DBeaver.
+A Figura 28 apresenta o modelo lógico relacional obtido no DBeaver. As finalidades das seis tabelas são sintetizadas no Quadro 7.
 
 **Figura 28: Modelo lógico relacional do Ocelot Games**
 
 ![Modelo lógico relacional do Ocelot Games](docs/diagrama-logico-normalizado-bd.png)
 
 *Fonte: Elaborado pelos autores (2026).*
-
-O modelo é composto por seis tabelas, cujas responsabilidades são apresentadas no Quadro 7.
 
 **Quadro 7: Tabelas do banco de dados**
 
@@ -1006,35 +844,17 @@ O modelo é composto por seis tabelas, cujas responsabilidades são apresentadas
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A tabela `item_lista_desejos` representa o relacionamento de muitos para muitos entre usuários e jogos. Dessa forma, um usuário pode adicionar diferentes jogos à sua lista de desejos, enquanto um mesmo jogo pode estar presente nas listas de diferentes usuários.
+A tabela `item_lista_desejos` representa o relacionamento de muitos para muitos entre usuários e jogos. A tabela `oferta` relaciona jogos e lojas, enquanto `historico_preco` armazena os registros associados às ofertas. Embora o diagrama apresente participação mínima igual a um nas extremidades dependentes, as chaves estrangeiras permitem que os registros referenciados existam sem dependentes.
 
-A tabela `oferta`, por sua vez, estabelece relacionamentos com as tabelas `jogo` e `loja`, permitindo representar as condições comerciais de um jogo em determinado estabelecimento. Os registros de `historico_preco` estão associados às respectivas ofertas, possibilitando preservar informações sobre os preços observados anteriormente.
+A normalização considerou as três primeiras formas normais. Na 1FN, foram observadas a atomicidade dos atributos e a ausência de grupos repetitivos. Na 2FN, foram analisadas as dependências funcionais em relação às chaves candidatas, incluindo a combinação entre usuário e jogo na lista de desejos. Na 3FN, buscou-se evitar dependências transitivas mediante a separação das informações conforme suas responsabilidades. Foram mantidas redundâncias controladas, como o percentual de desconto derivável dos preços e a indicação da moeda, atualmente restrita a BRL.
 
-Embora a representação gerada pelo DBeaver apresente cardinalidades de um para muitos com participação mínima igual a um nas extremidades dependentes, a estrutura das chaves estrangeiras permite que registros das tabelas referenciadas existam sem registros dependentes. Um usuário recém-cadastrado, por exemplo, pode ainda não possuir jogos em sua lista de desejos.
-
-O processo de normalização considerou os princípios das três primeiras formas normais, buscando reduzir redundâncias desnecessárias e evitar inconsistências decorrentes das operações realizadas sobre os dados.
-
-Na primeira forma normal (1FN), foram considerados a atomicidade dos atributos e a identificação individual dos registros. As seis tabelas possuem chaves primárias e armazenam suas informações em atributos individualizados, sem a necessidade de utilizar listas ou grupos repetitivos em uma mesma coluna.
-
-Na segunda forma normal (2FN), foram analisadas as dependências funcionais entre os atributos e as respectivas chaves candidatas. Todas as tabelas possuem chaves primárias simples. Também foram consideradas as chaves candidatas estabelecidas pelas restrições de unicidade, especialmente a combinação entre usuário e jogo na tabela `item_lista_desejos`.
-
-Quanto à terceira forma normal (3FN), buscou-se estabelecer uma separação entre as informações de acordo com suas respectivas responsabilidades, evitando dependências transitivas e a repetição de informações cadastrais em diferentes tabelas. Entretanto, determinadas redundâncias foram mantidas intencionalmente. A tabela `oferta`, por exemplo, armazena o percentual de desconto juntamente com o preço original e o preço atual, embora esse percentual possa ser derivado dos valores monetários. O atributo correspondente à moeda também foi mantido nas ofertas e nos registros históricos, apesar de o sistema trabalhar atualmente com valores em reais.
-
-Essas decisões foram consideradas na análise da normalização, reconhecendo-se que a estrutura apresenta redundâncias controladas destinadas a atender às necessidades de consulta, integração e possíveis ampliações do sistema.
-
-A documentação completa do processo encontra-se disponível no seguinte arquivo:
+A análise detalhada está disponível em:
 
 - [Normalização do banco de dados](docs/normalizacao.md).
 
-A organização adotada possibilita estabelecer uma correspondência entre as entidades do domínio da aplicação e as tabelas relacionais, preservando a separação entre informações cadastrais, comerciais e históricas.
-
 #### 4.5.2 Dicionário de dados
 
-Para complementar a representação gráfica do modelo relacional, elaborou-se um dicionário de dados contendo a descrição detalhada das tabelas e dos atributos que constituem o banco de dados.
-
-As informações estruturais utilizadas na elaboração do documento foram obtidas diretamente do PostgreSQL, por meio de consultas ao `information_schema` e ao catálogo de metadados do sistema gerenciador. Posteriormente, foram acrescentadas as descrições funcionais dos atributos, considerando suas respectivas finalidades dentro da aplicação.
-
-O Quadro 8 apresenta uma síntese da estrutura relacional documentada.
+O dicionário foi elaborado a partir de consultas ao `information_schema` e aos catálogos do PostgreSQL, complementadas pelas descrições funcionais dos atributos. O Quadro 8 sintetiza a estrutura documentada.
 
 **Quadro 8: Resumo da estrutura do banco de dados**
 
@@ -1050,21 +870,13 @@ O Quadro 8 apresenta uma síntese da estrutura relacional documentada.
 
 *Fonte: Elaborado pelos autores (2026).*
 
-O dicionário de dados apresenta, para cada atributo, seu nome, tipo, obrigatoriedade, restrições e descrição funcional. Também são documentados os relacionamentos entre as tabelas, as regras de integridade e as sequências utilizadas na geração dos identificadores internos. Entre os tipos de dados utilizados, destacam-se `bigint` para os identificadores internos, `numeric(38,2)` para os valores monetários e percentuais, `timestamp(6)` para os registros de data e horário e `boolean` para a representação de determinadas condições do sistema.
-
-O documento completo está disponível no repositório:
+O documento descreve os tipos, a obrigatoriedade, as restrições, os relacionamentos e as sequências, além da finalidade de cada atributo. Entre os tipos utilizados estão `bigint`, `numeric(38,2)`, `timestamp(6)` e `boolean`.
 
 - [Dicionário de dados do Ocelot Games](docs/dicionario-de-dados.md).
 
-A elaboração dessa documentação permite compreender a estrutura dos dados independentemente da leitura do código-fonte Java, contribuindo para a manutenção e a compreensão do funcionamento da aplicação.
-
 #### 4.5.3 Scripts de criação e restrições de integridade
 
-A estrutura do banco de dados foi documentada por meio de scripts SQL disponibilizados no repositório do projeto. O script principal foi obtido a partir da exportação da estrutura do banco de dados utilizando o utilitário `pg_dump` do PostgreSQL.
-
-Esse arquivo contém as definições necessárias à reconstrução dos objetos do esquema relacional em uma base previamente criada, incluindo tabelas, sequências, restrições, índices, visões, funções, gatilhos e procedimentos armazenados.
-
-Além desse script, foram organizados arquivos específicos para os diferentes recursos implementados no banco de dados, facilitando sua identificação e análise.
+O script principal foi exportado com `pg_dump` e permite reconstruir os objetos do esquema em uma base previamente criada. Os demais arquivos documentam separadamente os recursos implementados, conforme o Quadro 9.
 
 **Quadro 9: Organização dos scripts SQL**
 
@@ -1080,9 +892,7 @@ Além desse script, foram organizados arquivos específicos para os diferentes r
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A integridade dos registros é estabelecida por meio de diferentes mecanismos. As chaves primárias garantem a identificação individual dos registros, enquanto as chaves estrangeiras estabelecem os relacionamentos entre as tabelas.
-
-Também foram implementadas restrições de unicidade destinadas a evitar duplicidades relacionadas às regras de negócio do sistema.
+Além das chaves primárias, estrangeiras e restrições `NOT NULL`, foram estabelecidas as restrições de unicidade e validação apresentadas no Quadro 10.
 
 **Quadro 10: Principais restrições adicionais de integridade**
 
@@ -1095,21 +905,13 @@ Também foram implementadas restrições de unicidade destinadas a evitar duplic
 
 *Fonte: Elaborado pelos autores (2026).*
 
-As restrições `NOT NULL` também foram utilizadas nos atributos considerados obrigatórios para o funcionamento das funcionalidades e para a manutenção da consistência dos registros.
-
-A geração dos identificadores internos utiliza seis sequências do PostgreSQL, configuradas com valor inicial igual a um e incremento unitário. No caso da tabela `historico_preco`, a utilização de um valor padrão associado à sequência permite a geração dos identificadores durante a inserção automatizada dos registros pelo gatilho responsável pelo histórico.
-
-O script completo de definição da estrutura está disponível em:
+Os identificadores internos são gerados por seis sequências, com valor inicial um e incremento unitário. Em `historico_preco`, o valor padrão associado à sequência possibilita a geração do identificador durante a inserção automatizada pelo gatilho.
 
 - [Script de criação da estrutura do banco de dados](database/01_schema.sql).
 
-A utilização dessas restrições permite que determinadas regras sejam verificadas diretamente pelo banco de dados, complementando as validações realizadas pela aplicação Java.
-
 #### 4.5.4 Índices
 
-Considerando que determinadas consultas são realizadas repetidamente durante a utilização do sistema, foram implementados cinco índices adicionais do tipo B-tree.
-
-A escolha dos atributos indexados considerou principalmente as operações relacionadas à identificação das ofertas, à consulta dos registros históricos e à obtenção dos jogos monitorados.
+Foram implementados cinco índices adicionais do tipo B-tree, destinados a consultas recorrentes do monitoramento e do histórico de preços, conforme o Quadro 11.
 
 **Quadro 11: Índices adicionais implementados**
 
@@ -1123,28 +925,20 @@ A escolha dos atributos indexados considerou principalmente as operações relac
 
 *Fonte: Elaborado pelos autores (2026).*
 
-Como exemplo, apresenta-se a criação do índice utilizado nas consultas de ofertas associadas a determinado jogo e loja.
+Como exemplo, o índice a seguir auxilia a localização de uma oferta pela combinação entre jogo e loja.
 
 ```sql
 CREATE INDEX IF NOT EXISTS idx_oferta_jogo_loja
 ON oferta (jogo_id, loja_id);
 ```
 
-Esse índice está relacionado a uma das operações recorrentes do monitoramento, na qual o sistema precisa identificar se já existe uma oferta cadastrada para determinado jogo em uma loja específica.
-
-Trata-se de um índice destinado ao desempenho das consultas, não de uma restrição de unicidade. A seleção e a atualização das ofertas correspondentes são realizadas conforme a lógica implementada na aplicação.
-
-Os demais índices estão disponíveis no seguinte arquivo:
+Esse índice não estabelece unicidade; a seleção e a atualização das ofertas são tratadas pela aplicação. Não foram realizadas medições quantitativas dos ganhos individuais de desempenho.
 
 - [Script de criação dos índices](database/03_indices.sql).
 
-A implementação desses recursos busca proporcionar condições adequadas para a execução das consultas à medida que aumenta a quantidade de informações armazenadas. Entretanto, não foram estabelecidas, neste trabalho, métricas quantitativas de desempenho que permitam determinar os ganhos individuais proporcionados por cada índice.
-
 #### 4.5.5 Views e consultas dos relatórios
 
-Foram implementadas três *views* destinadas à organização e à recuperação de informações relevantes ao modelo de negócio do Ocelot Games.
-
-As *views* utilizam junções entre tabelas e, quando necessário, operações de agrupamento e funções de agregação, permitindo disponibilizar informações consolidadas sem exigir a repetição integral das consultas em cada relatório.
+Foram implementadas três *views*, utilizando junções e, quando necessário, agrupamentos e agregações para disponibilizar informações consolidadas. O Quadro 12 apresenta suas finalidades.
 
 **Quadro 12: *Views* implementadas no banco de dados**
 
@@ -1156,23 +950,15 @@ As *views* utilizam junções entre tabelas e, quando necessário, operações d
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A *view* `vw_ofertas_disponiveis` utiliza junções entre as tabelas `oferta`, `jogo` e `loja`, considerando somente ofertas cuja disponibilidade está registrada como verdadeira. Também calcula a economia absoluta a partir da diferença entre o preço original e o preço atual.
-
-A *view* `vw_jogos_monitorados` utiliza a associação entre jogos e itens das listas de desejos para identificar a quantidade de usuários distintos interessados em cada produto, além das datas da primeira e da última adição registradas nas listas existentes.
-
-A *view* `vw_resumo_historico_precos` realiza junções entre os registros históricos, as ofertas, os jogos e as lojas. Por meio de funções de agregação, são obtidos o menor preço, o maior preço, o preço médio, a quantidade de registros históricos e as datas correspondentes ao primeiro e ao último registro.
-
-As definições completas das três *views* encontram-se disponíveis em:
+A primeira reúne ofertas disponíveis e calcula a economia absoluta. A segunda contabiliza usuários distintos interessados em cada jogo e as datas de adição às listas. A terceira consolida preços mínimos, máximos e médios, quantidades de registros e datas do histórico.
 
 - [Script de criação das views](database/02_views.sql).
 
-A partir dessas estruturas, foram desenvolvidas três consultas SQL destinadas à geração de relatórios de negócio, apresentadas nas subseções seguintes.
+A partir dessas visões, foram elaborados três relatórios de negócio, todos com junções adicionais a tabelas do banco de dados.
 
 ##### 4.5.5.1 Relatório das melhores ofertas
 
-O primeiro relatório tem como objetivo identificar as dez ofertas disponíveis que apresentam as maiores economias monetárias.
-
-A consulta utiliza a visão `vw_ofertas_disponiveis` e realiza uma junção adicional com a tabela `jogo`, permitindo apresentar informações complementares, como a avaliação e a data de lançamento dos produtos.
+A consulta combina `vw_ofertas_disponiveis` e `jogo`, identificando até dez ofertas em BRL com as maiores reduções monetárias e apresentando dados complementares sobre os produtos.
 
 ```sql
 SELECT
@@ -1195,15 +981,11 @@ ORDER BY v.economia DESC,
 LIMIT 10;
 ```
 
-São consideradas somente ofertas em reais que apresentam uma redução positiva de preço. Os resultados são organizados em ordem decrescente de economia, utilizando o identificador da oferta como critério complementar de ordenação.
-
-O relatório está relacionado à proposta de valor do sistema, uma vez que possibilita identificar as ofertas armazenadas no banco de dados que apresentam as maiores reduções monetárias.
+A ordenação considera a economia absoluta e utiliza o identificador da oferta como critério de desempate.
 
 ##### 4.5.5.2 Relatório dos jogos mais monitorados
 
-O segundo relatório foi desenvolvido com o objetivo de identificar os jogos que possuem a maior quantidade de usuários interessados em acompanhar seus preços.
-
-A consulta utiliza a visão `vw_jogos_monitorados`, complementando suas informações por meio de uma junção com a tabela `jogo`.
+O relatório utiliza `vw_jogos_monitorados` e `jogo` para identificar os produtos com maior quantidade de usuários interessados, associando esse indicador às informações cadastrais dos jogos.
 
 ```sql
 SELECT
@@ -1223,17 +1005,11 @@ ORDER BY v.quantidade_usuarios DESC,
          v.jogo_id ASC;
 ```
 
-A ordenação considera inicialmente a quantidade de usuários interessados, seguida pelo nome e pelo identificador do jogo.
-
-Esse relatório permite analisar os interesses manifestados pelos usuários do Ocelot Games, fornecendo informações que poderiam auxiliar na identificação de produtos com maior demanda dentro da aplicação.
-
-Diferentemente dos indicadores de popularidade obtidos por meio das APIs externas, esse relatório utiliza informações provenientes das próprias interações dos usuários com o sistema.
+Diferentemente da popularidade obtida pelas APIs externas, esse indicador resulta dos interesses manifestados pelos usuários do próprio sistema.
 
 ##### 4.5.5.3 Relatório de análise do histórico de preços
 
-O terceiro relatório tem como finalidade analisar o comportamento dos preços registrados durante o monitoramento dos jogos comercializados pelas diferentes lojas digitais.
-
-A consulta utiliza a visão `vw_resumo_historico_precos` e realiza uma junção adicional com a tabela `loja`, permitindo complementar os resultados com o endereço eletrônico e a situação cadastral do estabelecimento.
+A consulta combina `vw_resumo_historico_precos` e `loja`, complementando as informações históricas com a situação cadastral e o endereço eletrônico do estabelecimento.
 
 ```sql
 SELECT
@@ -1260,31 +1036,19 @@ ORDER BY v.quantidade_registros DESC,
 LIMIT 15;
 ```
 
-Além das informações disponibilizadas pela visão, a consulta calcula a amplitude dos preços registrados, representada pela diferença entre o maior e o menor preço observado.
+São apresentados até quinze resultados, priorizados pela quantidade de registros. A amplitude corresponde à diferença entre o maior e o menor preço observado. A média é calculada sobre os registros armazenados, sem ponderação pela duração de cada preço.
 
-Os resultados são ordenados prioritariamente pela quantidade de registros históricos, sendo apresentados até quinze resultados.
-
-Cabe destacar que o preço médio apresentado corresponde à média aritmética dos registros armazenados, não considerando o período durante o qual cada preço permaneceu vigente. Dessa forma, sua interpretação deve levar em consideração as características do processo de monitoramento.
-
-Os três relatórios estão reunidos no seguinte arquivo:
+Os três relatórios encontram-se disponíveis em:
 
 - [Script SQL dos relatórios de negócio](database/07_relatorios.sql).
 
-A implementação dessas consultas permite utilizar os dados armazenados para finalidades que ultrapassam a apresentação individual das ofertas, possibilitando a análise de informações comerciais e dos interesses manifestados pelos usuários.
-
 #### 4.5.6 Gatilhos (triggers)
 
-A utilização de gatilhos no banco de dados foi motivada pela necessidade de automatizar determinadas operações e estabelecer regras de integridade diretamente na camada de persistência.
-
-Foram implementados dois gatilhos associados à tabela `oferta`, responsáveis pela validação das informações comerciais e pelo registro automatizado do histórico de preços.
+Foram implementados dois gatilhos na tabela `oferta`, responsáveis pela validação das informações comerciais e pela geração automatizada do histórico de preços.
 
 ##### 4.5.6.1 Validação das ofertas
 
-O gatilho `trigger_validar_oferta` é executado antes das operações de inserção e atualização de registros na tabela `oferta`.
-
-Sua finalidade consiste em verificar se as informações comerciais atendem às condições estabelecidas pelas regras de negócio do sistema.
-
-A definição do gatilho é apresentada a seguir.
+O gatilho `trigger_validar_oferta` é executado antes de inserções e atualizações.
 
 ```sql
 CREATE OR REPLACE TRIGGER trigger_validar_oferta
@@ -1294,23 +1058,11 @@ FOR EACH ROW
 EXECUTE FUNCTION public.validar_oferta();
 ```
 
-A função `validar_oferta()` verifica as seguintes condições:
-
-- O preço original não pode ser negativo.
-- O preço atual não pode ser negativo.
-- O preço atual não pode ser superior ao preço original.
-- O percentual de desconto deve estar compreendido entre 0 e 100.
-- A moeda utilizada deve corresponder a BRL.
-
-Caso alguma dessas condições não seja atendida, a função gera uma exceção, impedindo a conclusão da operação.
-
-A utilização desse mecanismo permite que as regras sejam aplicadas independentemente da origem da operação, contemplando tanto as alterações realizadas pela aplicação quanto aquelas executadas diretamente por meio de comandos SQL.
+A função `validar_oferta()` impede preços negativos, preço atual superior ao original, descontos fora do intervalo de 0 a 100 e moedas diferentes de BRL. Caso uma condição seja violada, uma exceção impede a operação, independentemente de sua origem.
 
 ##### 4.5.6.2 Registro do histórico de preços
 
-O gatilho `trigger_historico_preco` constitui um dos principais mecanismos de integração entre o banco de dados e as funcionalidades do Ocelot Games.
-
-Sua finalidade consiste em registrar automaticamente as informações históricas de uma oferta após sua inserção ou quando ocorrem alterações relevantes em seus dados comerciais.
+O gatilho `trigger_historico_preco` é executado após inserções e atualizações.
 
 ```sql
 CREATE OR REPLACE TRIGGER trigger_historico_preco
@@ -1320,9 +1072,7 @@ FOR EACH ROW
 EXECUTE FUNCTION public.registrar_historico_preco();
 ```
 
-Durante a inserção de uma nova oferta, a função `registrar_historico_preco()` cria seu primeiro registro histórico.
-
-Nas operações de atualização, são comparados os valores anteriores e os novos valores referentes ao preço atual, ao percentual de desconto e à moeda.
+A função `registrar_historico_preco()` cria o primeiro registro histórico durante a inserção da oferta. Nas atualizações, verifica se houve alteração do preço atual, do desconto ou da moeda:
 
 ```sql
 ELSIF OLD.preco_atual IS DISTINCT FROM NEW.preco_atual
@@ -1330,31 +1080,17 @@ ELSIF OLD.preco_atual IS DISTINCT FROM NEW.preco_atual
    OR OLD.moeda IS DISTINCT FROM NEW.moeda THEN
 ```
 
-Quando pelo menos uma dessas informações sofre alteração, é inserido um novo registro na tabela `historico_preco`, contendo o identificador da oferta, o preço atual, o percentual de desconto, a moeda e a data da consulta.
-
-Essa condição evita que atualizações nas quais os valores comerciais permanecem inalterados produzam registros históricos repetitivos. A simples atualização da data da consulta ou da disponibilidade da oferta, por exemplo, não é suficiente para gerar um novo registro.
-
-O mecanismo permite que a aplicação Java concentre suas responsabilidades na obtenção, no processamento e na persistência das ofertas, enquanto o próprio PostgreSQL realiza o armazenamento das informações históricas.
-
-A implementação completa das funções e dos gatilhos encontra-se disponível em:
+Quando a condição é satisfeita, são registrados a oferta, o preço, o desconto, a moeda e a data da consulta. Alterações isoladas de disponibilidade ou data da consulta não geram registros repetitivos.
 
 - [Script de criação dos triggers](database/04_triggers.sql).
 
-A combinação dos dois gatilhos permite validar as informações comerciais antes de sua persistência e registrar posteriormente as alterações relevantes, contribuindo para a integridade e a rastreabilidade dos dados.
-
 #### 4.5.7 Procedimentos armazenados
 
-Foram implementados dois procedimentos armazenados (*stored procedures*) destinados à execução de operações administrativas relacionadas à disponibilidade das ofertas.
-
-Ambos foram desenvolvidos utilizando PL/pgSQL, linguagem procedural disponibilizada pelo PostgreSQL.
+Foram desenvolvidos dois procedimentos em PL/pgSQL para a manutenção administrativa da disponibilidade das ofertas.
 
 ##### 4.5.7.1 Desativação de ofertas desatualizadas
 
-O procedimento `desativar_ofertas_desatualizadas` foi desenvolvido para identificar ofertas disponíveis cuja última consulta registrada ocorreu há um período superior ao limite informado.
-
-O procedimento recebe como parâmetro uma quantidade de dias, que deve possuir valor positivo. Após validar esse parâmetro, são desativadas as ofertas que atendem à condição estabelecida.
-
-A operação principal é representada pelo seguinte trecho:
+O procedimento `desativar_ofertas_desatualizadas` recebe uma quantidade positiva de dias e desativa ofertas cuja última consulta ultrapassa esse limite.
 
 ```sql
 UPDATE public.oferta
@@ -1364,21 +1100,17 @@ WHERE disponivel = TRUE
       - (p_dias * INTERVAL '1 day');
 ```
 
-Como exemplo, o procedimento pode ser executado para desativar ofertas cuja última consulta ocorreu há mais de sete dias.
+Exemplo de execução para ofertas sem atualização há mais de sete dias:
 
 ```sql
 CALL public.desativar_ofertas_desatualizadas(7);
 ```
 
-Após a execução, o procedimento informa a quantidade de ofertas desativadas.
-
-Sua finalidade consiste em disponibilizar um recurso administrativo para o tratamento de registros comerciais que deixaram de receber atualizações durante determinado período.
+O procedimento informa a quantidade de registros desativados.
 
 ##### 4.5.7.2 Desativação de ofertas de jogos não monitorados
 
-O procedimento `desativar_ofertas_nao_monitoradas` foi desenvolvido considerando a regra de negócio segundo a qual somente os jogos presentes nas listas de desejos participam do monitoramento automatizado.
-
-A operação identifica ofertas disponíveis associadas a jogos que não possuem mais registros correspondentes na tabela `item_lista_desejos`.
+O procedimento `desativar_ofertas_nao_monitoradas` desativa ofertas de jogos ausentes das listas de desejos.
 
 ```sql
 UPDATE public.oferta o
@@ -1391,33 +1123,19 @@ WHERE o.disponivel = TRUE
   );
 ```
 
-A execução do procedimento é realizada por meio do comando:
+Sua execução ocorre por meio do comando:
 
 ```sql
 CALL public.desativar_ofertas_nao_monitoradas();
 ```
 
-Assim como no procedimento anterior, é informada a quantidade de ofertas desativadas.
-
-A operação permite atualizar a situação das ofertas de jogos que deixaram de participar do monitoramento, evitando que seus registros sejam tratados como ofertas disponíveis nas consultas administrativas ao banco.
-
-Os dois procedimentos realizam a desativação lógica das ofertas, sem excluir seus registros. Dessa forma, são preservados os relacionamentos existentes e as informações históricas correspondentes.
-
-Esses procedimentos foram disponibilizados como recursos administrativos do banco de dados, não sendo necessário associar sua execução automática ao fluxo principal de monitoramento da aplicação.
-
-A implementação completa está disponível em:
+Ambos os procedimentos informam a quantidade de ofertas desativadas e preservam seus registros e históricos. Constituem recursos administrativos, sem execução automática no fluxo principal do monitoramento.
 
 - [Script de criação dos procedimentos armazenados](database/05_procedures.sql).
 
-A utilização desses recursos permite realizar operações de manutenção relacionadas às regras de negócio diretamente no PostgreSQL, preservando os dados necessários à análise histórica.
-
 #### 4.5.8 Políticas de acesso
 
-A configuração das políticas de acesso ao banco de dados foi realizada utilizando o sistema de papéis (*roles*) disponibilizado pelo PostgreSQL.
-
-Foram definidos três grupos de acesso, destinados a estabelecer diferentes níveis de responsabilidade sobre as informações e os objetos do banco de dados.
-
-Cada grupo está associado a um usuário correspondente, permitindo organizar os privilégios de acordo com a finalidade de utilização.
+O controle de acesso utiliza os papéis (*roles*) do PostgreSQL, organizados em três grupos com usuários correspondentes, conforme o Quadro 13.
 
 **Quadro 13: Grupos e usuários do banco de dados**
 
@@ -1429,11 +1147,7 @@ Cada grupo está associado a um usuário correspondente, permitindo organizar os
 
 *Fonte: Elaborado pelos autores (2026).*
 
-Os três grupos recebem privilégios de conexão ao banco de dados e de utilização do esquema `public`. Entretanto, os privilégios relacionados às tabelas, sequências e demais objetos são concedidos de acordo com as responsabilidades estabelecidas para cada grupo.
-
-O grupo administrador recebe privilégios sobre o esquema, as tabelas, as sequências e as rotinas existentes. Também é estabelecida sua propriedade sobre os principais objetos implementados no projeto.
-
-O grupo destinado à aplicação recebe privilégios para realizar operações de consulta, inserção, atualização e exclusão de registros, além daqueles necessários à utilização das sequências.
+Os grupos recebem privilégios de conexão e utilização do esquema `public`. O administrador possui privilégios administrativos e a propriedade dos principais objetos. O grupo da aplicação recebe permissões de leitura e modificação de registros e utilização das sequências:
 
 ```sql
 GRANT SELECT, INSERT, UPDATE, DELETE
@@ -1445,7 +1159,7 @@ ON ALL SEQUENCES IN SCHEMA public
 TO grupo_ocelot_app;
 ```
 
-O grupo destinado às consultas recebe privilégios de leitura sobre as três visões implementadas.
+O grupo de consulta recebe acesso de leitura às três visões:
 
 ```sql
 GRANT SELECT ON
@@ -1455,49 +1169,21 @@ GRANT SELECT ON
 TO grupo_ocelot_consulta;
 ```
 
-Também são concedidos privilégios de leitura sobre determinados atributos das tabelas `jogo` e `loja`, necessários à execução dos relatórios que realizam junções adicionais.
-
-Para restringir a execução dos procedimentos administrativos, foram revogados os privilégios de execução concedidos ao papel `PUBLIC`, sendo estabelecida a concessão específica dessas operações ao grupo administrador.
-
-O script também contempla a definição de privilégios padrão para determinados objetos futuros criados pelo grupo administrador.
-
-A configuração completa encontra-se disponível em:
+Também são concedidas permissões de leitura sobre atributos específicos de `jogo` e `loja` necessários aos relatórios. A execução dos procedimentos administrativos é restrita ao grupo administrador, mediante revogação dos privilégios do papel `PUBLIC`. O script estabelece ainda privilégios padrão para determinados objetos futuros.
 
 - [Script de usuários, grupos e privilégios](database/06_permissoes.sql).
 
-A separação entre esses perfis permite estabelecer diferentes responsabilidades sobre o banco de dados, evitando a necessidade de conceder privilégios administrativos a todos os usuários. A utilização efetiva desses perfis depende também da configuração das credenciais e das conexões estabelecidas no ambiente de execução.
-
-Essas políticas são distintas dos mecanismos de autenticação dos consumidores na aplicação web, uma vez que tratam diretamente das permissões concedidas pelo PostgreSQL.
+Esses perfis são distintos da autenticação dos usuários da aplicação web. Sua utilização depende das credenciais configuradas no ambiente de execução.
 
 #### 4.5.9 Backup e restauração
 
-Considerando a importância das informações armazenadas, especialmente dos registros históricos acumulados durante o monitoramento, foi implementado um mecanismo automatizado de geração de cópias de segurança do banco de dados.
-
-A implementação foi organizada em duas classes Java: `BackupInicializador` e `BackupService`.
-
-A classe `BackupInicializador` utiliza o evento `ApplicationReadyEvent` do Spring Boot para acionar o processo após a inicialização da aplicação. Sua utilização está condicionada à propriedade de configuração `backup.enabled`, que deve possuir valor verdadeiro.
-
-A classe `BackupService` concentra as operações necessárias à geração do arquivo de backup, utilizando o utilitário `pg_dump` disponibilizado pelo PostgreSQL.
-
-O processo utiliza o formato personalizado (*custom*) de exportação, produzindo arquivos com a extensão `.backup`, que podem ser utilizados posteriormente pelo utilitário `pg_restore`.
-
-Os arquivos são identificados pela data de sua geração, conforme o seguinte padrão:
+O backup foi implementado nas classes `BackupInicializador` e `BackupService`. O processo é acionado pelo evento `ApplicationReadyEvent`, quando `backup.enabled` está habilitado, e utiliza `pg_dump` no formato personalizado. Os arquivos seguem o padrão:
 
 ```text
 ocelotGames_auto_AAAA-MM-DD.backup
 ```
 
-Antes de iniciar o procedimento, a aplicação verifica se já existe um arquivo de backup não vazio correspondente à data atual. Caso exista, a geração de um novo arquivo é dispensada.
-
-Dessa forma, evita-se a criação de cópias redundantes quando a aplicação é inicializada diversas vezes durante um mesmo dia. Entretanto, como o processo é acionado na inicialização, não há garantia de geração diária caso a aplicação permaneça continuamente em execução.
-
-A geração utiliza inicialmente um arquivo temporário e possui um limite de cinco minutos para a conclusão do processo. Após o encerramento do utilitário, são verificados seu código de saída e a existência de conteúdo no arquivo gerado.
-
-Somente após essas verificações o arquivo temporário é transferido para seu endereço definitivo.
-
-Também foi implementada uma política de retenção, responsável por controlar a quantidade de backups armazenados. A quantidade padrão é de sete arquivos, podendo ser alterada por meio das propriedades de configuração da aplicação.
-
-Após a geração bem-sucedida de um novo backup, os arquivos são organizados de acordo com suas datas, sendo removidos aqueles que excedem o limite de retenção estabelecido.
+O Quadro 14 apresenta a política de backup adotada.
 
 **Quadro 14: Política de backup do Ocelot Games**
 
@@ -1515,19 +1201,11 @@ Após a geração bem-sucedida de um novo backup, os arquivos são organizados d
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A política estabelecida busca manter cópias recentes das informações armazenadas, evitando a geração desnecessária de arquivos e permitindo a recuperação dos dados em caso de falhas. Sua implementação foi complementada pela realização de testes de restauração.
+A geração é dispensada quando já existe um arquivo não vazio correspondente à data atual. O novo backup utiliza um arquivo temporário, transferido para seu destino definitivo somente após a verificação do código de saída e da existência de conteúdo. Após uma geração bem-sucedida, são removidos os arquivos que excedem o limite de retenção. Como o processo é acionado na inicialização, não há garantia de geração diária caso a aplicação permaneça continuamente em execução.
 
 ##### 4.5.9.1 Procedimento de restauração
 
-A restauração dos arquivos de backup foi realizada utilizando o DBeaver, por meio de sua integração com o utilitário `pg_restore` do PostgreSQL.
-
-Para verificar a efetividade do mecanismo de recuperação, foram realizados dois testes de restauração durante o desenvolvimento do projeto. O segundo teste ocorreu em 28 de novembro de 2026, após a consolidação da estrutura definitiva do banco de dados.
-
-Inicialmente, foi criada uma base de dados denominada `ocelotGames_restore_final`, destinada exclusivamente à validação do procedimento, evitando alterações na base original utilizada pela aplicação.
-
-Após a restauração do arquivo de backup, foram realizadas consultas SQL para verificar a existência das tabelas e comparar a quantidade de registros armazenados nas bases original e restaurada.
-
-O Quadro 15 apresenta os resultados obtidos durante esse procedimento.
+Foram realizados dois testes de restauração com o DBeaver, utilizando `pg_restore`. No segundo teste, em 28 de novembro de 2026, foi criada a base `ocelotGames_restore_final`, preservando-se a base original. O Quadro 15 apresenta a comparação das quantidades de registros obtidas por consultas SQL.
 
 **Quadro 15: Resultados do teste de restauração do banco de dados**
 
@@ -1543,13 +1221,9 @@ O Quadro 15 apresenta os resultados obtidos durante esse procedimento.
 
 *Fonte: Elaborado pelos autores (2026).*
 
-Os resultados demonstraram a recuperação das seis tabelas e a correspondência entre as quantidades de registros existentes nas bases original e restaurada, totalizando 275 registros em cada uma delas.
+As seis tabelas apresentaram quantidades correspondentes, totalizando 275 registros em cada base. Embora essa comparação não constitua uma verificação integral do conteúdo, os resultados evidenciam a recuperação da estrutura e dos dados.
 
-Embora a comparação quantitativa não constitua, isoladamente, uma verificação integral do conteúdo de todos os registros, os resultados obtidos evidenciam o funcionamento do procedimento de recuperação da estrutura relacional e dos dados armazenados.
-
-A restauração constitui uma operação administrativa manual, não sendo executada automaticamente pela aplicação Java. Para sua realização em situações futuras, deve-se selecionar um arquivo de backup válido e utilizar o utilitário `pg_restore`, preferencialmente realizando uma recuperação inicial em uma base separada para evitar o comprometimento dos dados existentes.
-
-Também é necessário considerar que os papéis globais do PostgreSQL não são exportados individualmente pelo `pg_dump`. Dessa forma, em uma recuperação realizada em outro ambiente, os usuários, grupos e respectivos privilégios devem ser preservados separadamente ou restabelecidos por meio dos mecanismos administrativos e scripts disponibilizados pelo projeto.
+A restauração é uma operação administrativa manual, preferencialmente realizada inicialmente em uma base separada. Como `pg_dump` não exporta os papéis globais do PostgreSQL, estes devem ser preservados separadamente ou restabelecidos no novo ambiente, utilizando os mecanismos administrativos e os scripts do projeto.
 
 As orientações de utilização dos utilitários encontram-se disponíveis na documentação oficial do PostgreSQL (PostgreSQL Global Development Group, 2026):
 
@@ -1557,9 +1231,7 @@ As orientações de utilização dos utilitários encontram-se disponíveis na d
 - [Documentação do pg_restore](https://www.postgresql.org/docs/18/app-pgrestore.html).
 - [Documentação do pg_dumpall](https://www.postgresql.org/docs/18/app-pg-dumpall.html).
 
-A geração automatizada de backups, associada à política de retenção e à realização dos testes de restauração, constitui a estratégia adotada para a preservação das informações do Ocelot Games, especialmente dos registros históricos acumulados durante o monitoramento de preços.
-
-De maneira geral, os recursos implementados no PostgreSQL demonstram que o banco de dados do Ocelot Games não se limita ao armazenamento das informações. Sua estrutura também contempla mecanismos de integridade, automatização de operações, controle de acesso, recuperação de dados e análise de informações relacionadas ao modelo de negócio, integrando os conhecimentos adquiridos na disciplina de Banco de Dados II às funcionalidades desenvolvidas na aplicação.
+Os recursos implementados integram a persistência, a integridade, a automatização de operações, a segurança e a recuperação de dados às funcionalidades do Ocelot Games.
 
 ### 4.6 DOCUMENTAÇÃO DO CÓDIGO-FONTE
 
