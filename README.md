@@ -4,11 +4,11 @@
 
 Felipe Schmitt¹  
 Gabriel R. M. Corona¹  
-Rafael Salles Tissian  
+Rafael Salles Tissian¹  
 Thiago de Bortoli¹  
 Thiago Stein¹  
 
-Otilia Donato Barbora²  
+Otilia Donato Barbosa²  
 Franciele Carla Petry²  
 Roberson Junior Fernandes Alves²  
 
@@ -25,11 +25,11 @@ Curso de Ciência da Computação
 
 ---
 
-## Resumo
+### RESUMO
 
-[O resumo será elaborado após a conclusão do artigo, contemplando a contextualização, a problemática, os objetivos, a metodologia empregada e os principais resultados obtidos no desenvolvimento do sistema.]
+A comercialização de jogos eletrônicos por meio de diferentes lojas digitais proporciona aos consumidores diversas possibilidades de aquisição, mas também dificulta a comparação das condições comerciais disponíveis. Diante desse cenário, este trabalho apresenta o desenvolvimento do Ocelot Games, um sistema web destinado à centralização de informações sobre jogos eletrônicos para computadores, à comparação de ofertas e ao monitoramento das variações de preços. O desenvolvimento adotou uma abordagem iterativa e incremental, utilizando a linguagem Java, o framework Spring Boot, o sistema gerenciador de banco de dados PostgreSQL e tecnologias web. A obtenção das informações ocorreu por meio da integração das APIs IGDB e IsThereAnyDeal, exigindo a elaboração de mecanismos de correspondência entre seus respectivos catálogos. Entre as funcionalidades implementadas, destacam-se a pesquisa de jogos, a apresentação de vitrines de ofertas, a comparação de preços, o gerenciamento de listas de desejos e o registro automatizado do histórico de preços. Os resultados dos testes realizados evidenciaram o funcionamento das operações avaliadas, embora tenham sido reconhecidas limitações relacionadas à dependência de serviços externos e à correspondência entre catálogos. O projeto possibilitou a integração prática dos conhecimentos adquiridos nas disciplinas de Programação II, Engenharia de Software I e Banco de Dados II, resultando em uma aplicação funcional voltada ao auxílio na tomada de decisão dos consumidores.
 
-**Palavras-chave:** Jogos eletrônicos. Monitoramento de preços. Engenharia de software. Banco de dados. Programação orientada a objetos.
+**Palavras-chave:** Jogos eletrônicos. Monitoramento de preços. Integração de APIs. Desenvolvimento de software. Banco de dados.
 
 ---
 
@@ -53,7 +53,7 @@ O desenvolvimento do sistema utilizou conhecimentos adquiridos nas disciplinas d
 
 ### 2.1 COMÉRCIO DIGITAL E MERCADO DE JOGOS ELETRÔNICOS
 
-A expansão do acesso à internet e o desenvolvimento das tecnologias de distribuição digital modificaram a estrutura comercial da indústria de jogos eletrônicos. Segundo Kelly et al. (2021), a comercialização de jogos por meios digitais reduziu a dependência da distribuição física e transformou as relações entre desenvolvedores, distribuidores e consumidores. No mercado de jogos para computadores pessoais, a distribuição digital possibilitou o surgimento de diferentes lojas, como Steam, Epic Games Store e Nuuvem, nas quais os consumidores podem adquirir jogos sem a necessidade de uma mídia física.
+A expansão do acesso à internet e o desenvolvimento das tecnologias de distribuição digital modificaram a estrutura comercial da indústria de jogos eletrônicos. Segundo Kelly *et al.* (2021), a comercialização de jogos por meios digitais reduziu a dependência da distribuição física e transformou as relações entre desenvolvedores, distribuidores e consumidores. No mercado de jogos para computadores pessoais, a distribuição digital possibilitou o surgimento de diferentes lojas, como Steam, Epic Games Store e Nuuvem, nas quais os consumidores podem adquirir jogos sem a necessidade de uma mídia física.
 
 Entretanto, a disponibilidade de produtos em diferentes estabelecimentos virtuais não implica necessariamente uma uniformidade dos preços praticados. Brynjolfsson e Smith (2000), ao analisarem o comércio eletrônico, identificaram diferenças significativas entre os preços praticados por diferentes varejistas digitais, demonstrando que a comercialização pela internet não elimina a dispersão de preços.
 
@@ -61,7 +61,7 @@ Nesse contexto, os sistemas de comparação e monitoramento de preços constitue
 
 ### 2.2 PROGRAMAÇÃO ORIENTADA A OBJETOS
 
-A programação orientada a objetos (POO) consiste em um paradigma de programação pautado na estruturação de sistemas por meio de objetos, ou seja, elementos com características (atributos) e comportamentos (métodos) próprios. No código, esses objetos são definidos a partir de classes, cuja estrutura estabelece os atributos e métodos que os caracterizam. De acordo com a Oracle (s.d.), entre os principais conceitos da programação orientada a objetos encontram-se o encapsulamento, a herança e o polimorfismo.
+A programação orientada a objetos (POO) consiste em um paradigma de programação pautado na estruturação de sistemas por meio de objetos, ou seja, elementos com características (atributos) e comportamentos (métodos) próprios. No código, esses objetos são definidos a partir de classes, cuja estrutura estabelece os atributos e métodos que os caracterizam. De acordo com Gosling e McGilton (1996), entre os principais conceitos da programação orientada a objetos encontram-se o encapsulamento, a herança e o polimorfismo.
 
 O encapsulamento consiste na proteção dos dados internos de um objeto, permitindo controlar o acesso e a modificação de seus atributos. A herança possibilita a definição de novos tipos a partir de estruturas existentes, favorecendo a reutilização de código. O polimorfismo, por sua vez, permite que objetos de diferentes tipos sejam manipulados por meio de uma abstração comum, apresentando comportamentos de acordo com suas respectivas implementações. Esses conceitos, quando empregados em conjunto, contribuem para a manutenção, a reutilização de código e a extensibilidade dos sistemas computacionais, especialmente daqueles compostos por diversas funcionalidades, como é o caso do Ocelot Games.
 
@@ -77,7 +77,7 @@ Os bancos de dados relacionais constituem uma forma amplamente utilizada de orga
 
 Outro aspecto relevante na modelagem relacional é a normalização, processo que busca reduzir redundâncias desnecessárias e evitar inconsistências decorrentes das operações de inserção, atualização e exclusão de dados. A normalização é discutida com maior atenção em uma seção posterior deste artigo.
 
-Além do armazenamento de informações, os sistemas gerenciadores de bancos de dados disponibilizam recursos que auxiliam na integridade, recuperação e manipulação dos registros. Entre esses recursos encontram-se as restrições de integridade (*constraints*), os índices, as visões (*views*), os gatilhos (*triggers*) e os procedimentos armazenados (*stored procedures*). Tais mecanismos permitem atribuir ao próprio banco de dados determinadas responsabilidades que poderiam ser implementadas na aplicação, além de contribuir para a organização das consultas, a integridade das informações e a otimização de determinadas operações. Esses aspectos tornam-se especialmente relevantes nas etapas de desenvolvimento em que a consistência dos dados e o desempenho do sistema passam a ser analisados com maior atenção.
+Conforme a documentação do PostgreSQL Global Development Group (2026), os sistemas gerenciadores de bancos de dados disponibilizam, além do armazenamento de informações, recursos que auxiliam na integridade, recuperação e manipulação dos registros. Entre esses recursos encontram-se as restrições de integridade (*constraints*), os índices, as visões (*views*), os gatilhos (*triggers*) e os procedimentos armazenados (*stored procedures*). Tais mecanismos permitem atribuir ao próprio banco de dados determinadas responsabilidades que poderiam ser implementadas na aplicação, além de contribuir para a organização das consultas, a integridade das informações e a otimização de determinadas operações. Esses aspectos tornam-se especialmente relevantes nas etapas de desenvolvimento em que a consistência dos dados e o desempenho do sistema passam a ser analisados com maior atenção.
 
 ## 3 MATERIAIS E MÉTODOS
 
@@ -186,8 +186,7 @@ A divisão das responsabilidades entre esses componentes contribui para a reduç
 
 Uma das principais características do Ocelot Games consiste na integração de informações provenientes de diferentes serviços externos. Para viabilizar suas funcionalidades, foram utilizadas duas APIs: a IGDB (*Internet Game Database*) e a IsThereAnyDeal (ITAD).
 
-A IGDB é utilizada como fonte de informações relacionadas às características dos jogos eletrônicos. Por meio dessa API, a aplicação obtém dados como nome, descrição, imagem de capa, data de lançamento e avaliações. O acesso ao serviço ocorre mediante autenticação utilizando os mecanismos disponibilizados pela Twitch. A API IsThereAnyDeal é responsável pelo fornecimento das informações comerciais utilizadas pelo sistema, incluindo preços atuais, preços originais, percentuais de desconto, lojas responsáveis pela comercialização dos jogos e endereços eletrônicos das ofertas.
-
+A IGDB é utilizada como fonte de informações relacionadas às características dos jogos eletrônicos. Por meio dessa API, a aplicação obtém dados como nome, descrição, imagem de capa, data de lançamento e avaliações. O acesso ao serviço ocorre mediante autenticação utilizando os mecanismos disponibilizados pela Twitch (IGDB, [20--]). A API IsThereAnyDeal é responsável pelo fornecimento das informações comerciais utilizadas pelo sistema, incluindo preços atuais, preços originais, percentuais de desconto, lojas responsáveis pela comercialização dos jogos e endereços eletrônicos das ofertas (IsThereAnyDeal, [20--]).
 A escolha das APIs constituiu uma das etapas mais decisivas do projeto. Durante o levantamento realizado pelo grupo, foram identificadas APIs que possibilitariam a inclusão de jogos destinados a consoles. Entretanto, essas alternativas não foram adotadas por disponibilizarem informações comerciais em dólares, sem contemplar adequadamente os preços praticados no mercado brasileiro.
 
 Considerando a existência de políticas de precificação regional na indústria de jogos eletrônicos, a simples conversão monetária com base na cotação vigente não representaria necessariamente os valores efetivamente praticados no Brasil. Além disso, dentre as alternativas analisadas pelo grupo, não foi identificada uma API de uso gratuito que reunisse satisfatoriamente as informações comerciais e descritivas necessárias ao funcionamento do sistema, incluindo ofertas, descrições e imagens dos jogos. Esses fatores fundamentaram a decisão de integrar duas APIs distintas, apesar do aumento da complexidade de implementação.
@@ -1484,7 +1483,7 @@ A restauração constitui uma operação administrativa manual, não sendo execu
 
 Também é necessário considerar que os papéis globais do PostgreSQL não são exportados individualmente pelo `pg_dump`. Dessa forma, em uma recuperação realizada em outro ambiente, os usuários, grupos e respectivos privilégios devem ser preservados separadamente ou restabelecidos por meio dos mecanismos administrativos e scripts disponibilizados pelo projeto.
 
-As orientações de utilização dos utilitários encontram-se disponíveis na documentação oficial do PostgreSQL:
+As orientações de utilização dos utilitários encontram-se disponíveis na documentação oficial do PostgreSQL (PostgreSQL Global Development Group, 2026):
 
 - [Documentação do pg_dump](https://www.postgresql.org/docs/18/app-pgdump.html).
 - [Documentação do pg_restore](https://www.postgresql.org/docs/18/app-pgrestore.html).
@@ -1590,3 +1589,42 @@ Os testes implementados encontram-se disponíveis no repositório do projeto:
 
 - [Código-fonte dos testes automatizados](src/test/java).
 
+## 5 CONCLUSÃO
+
+O desenvolvimento do Ocelot Games possibilitou a construção de um sistema voltado à unificação de informações comerciais sobre jogos eletrônicos em um único ambiente, favorecendo a conexão dos consumidores com as ofertas mais vantajosas, seja em termos quantitativos, seja em termos qualitativos. As funcionalidades de consulta, comparação de preços e análise de histórico não foram concebidas de maneira isolada, mas como recursos complementares que compõem um ambiente integrado, buscando proporcionar uma boa experiência ao usuário por meio de uma interface com identidade visual bem definida e navegação intuitiva. Nesse sentido, considera-se que os objetivos estabelecidos inicialmente foram alcançados dentro do escopo definido para o projeto.
+
+O principal desafio do desenvolvimento do sistema foi a integração de duas APIs cujos catálogos não possuem um identificador em comum, conforme discutido ao longo do artigo. A necessidade de estabelecer correspondências entre jogos provenientes de fontes distintas, considerando diferenças de nomenclatura, edições e datas de lançamento, desencadeou a elaboração de um mecanismo de pesquisa complexo, que, apesar dos testes e aperfeiçoamentos realizados, ainda está sujeito a imperfeições, embora se mostre adequado à proposta atual do projeto acadêmico. As sucessivas análises e reformulações das estratégias adotadas demonstraram que a integração entre sistemas não se limita à obtenção de informações, envolvendo também sua interpretação, validação e adequação às regras de negócio da aplicação.
+
+Sob a perspectiva acadêmica, o projeto possibilitou a integração prática dos conhecimentos adquiridos nas disciplinas de Programação II, Engenharia de Software I e Banco de Dados II. A aplicação dos conceitos de programação orientada a objetos, a elaboração dos diagramas UML, a modelagem relacional e a implementação dos recursos do PostgreSQL contribuíram para uma compreensão mais ampla das diferentes etapas e responsabilidades envolvidas no desenvolvimento de software.
+
+Apesar dos resultados alcançados, o sistema apresenta limitações decorrentes do escopo estabelecido e da dependência de serviços externos. A disponibilidade e a precisão das informações estão condicionadas, em parte, aos dados fornecidos pelas APIs utilizadas. Além disso, o monitoramento periódico não garante o registro de todas as variações de preços ocorridas entre os intervalos de consulta. Ainda assim, a integração com serviços externos foi fundamental para evitar a dependência do cadastramento manual de informações em um sistema que requer grandes volumes de dados provenientes de diversas fontes. Em suma, as APIs representam tanto uma fonte de limitações quanto um meio de ampliar as possibilidades da aplicação.
+
+Como possibilidades de trabalhos futuros, destacam-se a implementação de notificações personalizadas sobre reduções de preços, o estabelecimento de valores desejados pelos usuários, a ampliação da cobertura de lojas e plataformas e a realização de análises mais aprofundadas sobre o desempenho e a escalabilidade da aplicação.
+
+Por fim, o desenvolvimento do Ocelot Games representou uma oportunidade de aplicar os conhecimentos adquiridos em sala de aula à resolução de um problema concreto. Mais do que a construção de uma aplicação funcional, o projeto proporcionou experiências relacionadas à tomada de decisões, à investigação de problemas, à revisão de soluções e à necessidade de conciliar diferentes aspectos técnicos na construção de um mesmo sistema.
+
+## OCELOT GAMES: DEVELOPMENT OF A VIDEO GAME DEAL MONITORING SYSTEM
+
+### ABSTRACT
+
+The sale of video games through different digital stores provides consumers with various purchasing options but also makes it difficult to compare available commercial conditions. In this context, this study presents the development of Ocelot Games, a web-based system designed to centralize information about PC games, compare deals, and monitor price fluctuations. The development adopted an iterative and incremental approach, using the Java programming language, the Spring Boot framework, the PostgreSQL database management system, and web technologies. Information was obtained through the integration of the IGDB and IsThereAnyDeal APIs, requiring the development of mechanisms to match games across their respective catalogs. The implemented features include game search, deal showcases, price comparison, wishlist management, and automated price history recording. The test results demonstrated the operation of the evaluated features, although limitations related to external service dependency and catalog matching were acknowledged. The project enabled the practical integration of knowledge acquired in the Programming II, Software Engineering I, and Database II courses, resulting in a functional application designed to support consumer decision-making.
+
+**Keywords:** Video games. Price monitoring. API integration. Software development. Database.
+
+## REFERÊNCIAS
+
+BRYNJOLFSSON, Erik; SMITH, Michael D. Frictionless commerce? A comparison of Internet and conventional retailers. **Management Science**, [S. l.], v. 46, n. 4, p. 563-585, abr. 2000. DOI: 10.1287/mnsc.46.4.563.12061. Disponível em: https://doi.org/10.1287/mnsc.46.4.563.12061. Acesso em: 2 dez. 2026.
+
+CODD, Edgar F. A relational model of data for large shared data banks. **Communications of the ACM**, New York, v. 13, n. 6, p. 377-387, jun. 1970. DOI: 10.1145/362384.362685. Disponível em: https://doi.org/10.1145/362384.362685. Acesso em: 2 dez. 2026.
+
+GOSLING, James; MCGILTON, Henry. **The Java Language Environment: a white paper**. Sun Microsystems, maio 1996. Disponível em: https://www.oracle.com/java/technologies/language-environment.html. Acesso em: 2 dez. 2026.
+
+IGDB. **IGDB API docs**. Versão 4. [20--]. Disponível em: https://api-docs.igdb.com/. Acesso em: 2 dez. 2026.
+
+ISTHEREANYDEAL. **IsThereAnyDeal API**. [20--]. Disponível em: https://docs.isthereanydeal.com/. Acesso em: 2 dez. 2026.
+
+KELLY, Stephen; KLÉZL, Vojtech; ISRAILIDIS, John; MALONE, Neil; BUTLER, Stuart. Digital supply chain management in the videogames industry: a systematic literature review. **The Computer Games Journal**, [S. l.], v. 10, n. 1-4, p. 19-40, jun. 2021. DOI: 10.1007/s40869-020-00118-0. Disponível em: https://doi.org/10.1007/s40869-020-00118-0. Acesso em: 2 dez. 2026.
+
+OBJECT MANAGEMENT GROUP (OMG). **Unified Modeling Language (UML)**. Versão 2.5.1. OMG, dez. 2017. Disponível em: https://www.omg.org/spec/UML/2.5.1. Acesso em: 2 dez. 2026.
+
+POSTGRESQL GLOBAL DEVELOPMENT GROUP. **PostgreSQL 18.7 documentation**. c2026. Disponível em: https://www.postgresql.org/docs/18/. Acesso em: 2 dez. 2026.
