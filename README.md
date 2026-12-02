@@ -907,3 +907,589 @@ As classes `RespostaOfertasITADDTO` e `RespostaPrecosJogoITADDTO` possuem associ
 A utilização dos DTOs permite representar informações que não correspondem necessariamente às entidades persistidas no banco de dados. Dessa forma, torna-se possível organizar os dados conforme as necessidades das funcionalidades e estabelecer uma separação entre a estrutura de persistência e as informações transmitidas pelos diferentes componentes da aplicação.
 
 A divisão da modelagem estrutural em oito representações complementares possibilitou documentar os principais elementos do Ocelot Games sem concentrar todas as classes e dependências em um único diagrama. Em conjunto com os modelos comportamentais apresentados anteriormente, essas representações permitem compreender tanto a organização interna da aplicação quanto o funcionamento de suas principais funcionalidades.
+
+### 4.5 BANCO DE DADOS
+
+O banco de dados do Ocelot Games foi desenvolvido utilizando o PostgreSQL, sendo responsável pela persistência das informações cadastrais dos usuários, dos jogos monitorados, das lojas digitais, das ofertas, dos registros históricos de preços e das listas de desejos. Além da persistência dos dados, buscou-se utilizar os recursos disponibilizados pelo próprio sistema gerenciador de banco de dados para estabelecer regras de integridade, automatizar operações, organizar consultas e controlar os privilégios de acesso.
+
+#### 4.5.1 Modelo lógico relacional e normalização
+
+O modelo relacional foi estruturado considerando as necessidades de armazenamento da aplicação e os relacionamentos existentes entre os elementos que constituem seu domínio.
+
+A Figura 28 apresenta o modelo lógico do banco de dados, obtido por meio da ferramenta DBeaver.
+
+**Figura 28: Modelo lógico relacional do Ocelot Games**
+
+![Modelo lógico relacional do Ocelot Games](docs/diagrama-logico-normalizado-bd.png)
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O modelo é composto por seis tabelas, cujas responsabilidades são apresentadas no Quadro 7.
+
+**Quadro 7: Tabelas do banco de dados**
+
+| Tabela | Finalidade |
+|---|---|
+| `usuario` | Armazenamento das informações cadastrais e de autenticação dos usuários. |
+| `jogo` | Armazenamento das informações dos jogos e de seus identificadores nas APIs externas. |
+| `loja` | Armazenamento das informações referentes às lojas digitais. |
+| `oferta` | Armazenamento dos preços e das condições comerciais dos jogos monitorados. |
+| `historico_preco` | Armazenamento dos registros históricos associados às ofertas. |
+| `item_lista_desejos` | Representação das associações entre usuários e jogos presentes nas listas de desejos. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A tabela `item_lista_desejos` representa o relacionamento de muitos para muitos entre usuários e jogos. Dessa forma, um usuário pode adicionar diferentes jogos à sua lista de desejos, enquanto um mesmo jogo pode estar presente nas listas de diferentes usuários.
+
+A tabela `oferta`, por sua vez, estabelece relacionamentos com as tabelas `jogo` e `loja`, permitindo representar as condições comerciais de um jogo em determinado estabelecimento. Os registros de `historico_preco` estão associados às respectivas ofertas, possibilitando preservar informações sobre os preços observados anteriormente.
+
+Embora a representação gerada pelo DBeaver apresente cardinalidades de um para muitos com participação mínima igual a um nas extremidades dependentes, a estrutura das chaves estrangeiras permite que registros das tabelas referenciadas existam sem registros dependentes. Um usuário recém-cadastrado, por exemplo, pode ainda não possuir jogos em sua lista de desejos.
+
+O processo de normalização considerou os princípios das três primeiras formas normais, buscando reduzir redundâncias desnecessárias e evitar inconsistências decorrentes das operações realizadas sobre os dados.
+
+Na primeira forma normal (1FN), foram considerados a atomicidade dos atributos e a identificação individual dos registros. As seis tabelas possuem chaves primárias e armazenam suas informações em atributos individualizados, sem a necessidade de utilizar listas ou grupos repetitivos em uma mesma coluna.
+
+Na segunda forma normal (2FN), foram analisadas as dependências funcionais entre os atributos e as respectivas chaves candidatas. Todas as tabelas possuem chaves primárias simples. Também foram consideradas as chaves candidatas estabelecidas pelas restrições de unicidade, especialmente a combinação entre usuário e jogo na tabela `item_lista_desejos`.
+
+Quanto à terceira forma normal (3FN), buscou-se estabelecer uma separação entre as informações de acordo com suas respectivas responsabilidades, evitando dependências transitivas e a repetição de informações cadastrais em diferentes tabelas. Entretanto, determinadas redundâncias foram mantidas intencionalmente. A tabela `oferta`, por exemplo, armazena o percentual de desconto juntamente com o preço original e o preço atual, embora esse percentual possa ser derivado dos valores monetários. O atributo correspondente à moeda também foi mantido nas ofertas e nos registros históricos, apesar de o sistema trabalhar atualmente com valores em reais.
+
+Essas decisões foram consideradas na análise da normalização, reconhecendo-se que a estrutura apresenta redundâncias controladas destinadas a atender às necessidades de consulta, integração e possíveis ampliações do sistema.
+
+A documentação completa do processo encontra-se disponível no seguinte arquivo:
+
+- [Normalização do banco de dados](docs/normalizacao.md).
+
+A organização adotada possibilita estabelecer uma correspondência entre as entidades do domínio da aplicação e as tabelas relacionais, preservando a separação entre informações cadastrais, comerciais e históricas.
+
+#### 4.5.2 Dicionário de dados
+
+Para complementar a representação gráfica do modelo relacional, elaborou-se um dicionário de dados contendo a descrição detalhada das tabelas e dos atributos que constituem o banco de dados.
+
+As informações estruturais utilizadas na elaboração do documento foram obtidas diretamente do PostgreSQL, por meio de consultas ao `information_schema` e ao catálogo de metadados do sistema gerenciador. Posteriormente, foram acrescentadas as descrições funcionais dos atributos, considerando suas respectivas finalidades dentro da aplicação.
+
+O Quadro 8 apresenta uma síntese da estrutura relacional documentada.
+
+**Quadro 8: Resumo da estrutura do banco de dados**
+
+| Elemento | Quantidade |
+|---|---:|
+| Tabelas | 6 |
+| Atributos | 41 |
+| Chaves primárias | 6 |
+| Chaves estrangeiras | 5 |
+| Restrições de unicidade (UNIQUE) | 3 |
+| Restrições de validação (CHECK) | 1 |
+| Sequências | 6 |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+O dicionário de dados apresenta, para cada atributo, seu nome, tipo, obrigatoriedade, restrições e descrição funcional. Também são documentados os relacionamentos entre as tabelas, as regras de integridade e as sequências utilizadas na geração dos identificadores internos. Entre os tipos de dados utilizados, destacam-se `bigint` para os identificadores internos, `numeric(38,2)` para os valores monetários e percentuais, `timestamp(6)` para os registros de data e horário e `boolean` para a representação de determinadas condições do sistema.
+
+O documento completo está disponível no repositório:
+
+- [Dicionário de dados do Ocelot Games](docs/dicionario-de-dados.md).
+
+A elaboração dessa documentação permite compreender a estrutura dos dados independentemente da leitura do código-fonte Java, contribuindo para a manutenção e a compreensão do funcionamento da aplicação.
+
+#### 4.5.3 Scripts de criação e restrições de integridade
+
+A estrutura do banco de dados foi documentada por meio de scripts SQL disponibilizados no repositório do projeto. O script principal foi obtido a partir da exportação da estrutura do banco de dados utilizando o utilitário `pg_dump` do PostgreSQL.
+
+Esse arquivo contém as definições necessárias à reconstrução dos objetos do esquema relacional em uma base previamente criada, incluindo tabelas, sequências, restrições, índices, visões, funções, gatilhos e procedimentos armazenados.
+
+Além desse script, foram organizados arquivos específicos para os diferentes recursos implementados no banco de dados, facilitando sua identificação e análise.
+
+**Quadro 9: Organização dos scripts SQL**
+
+| Arquivo | Finalidade |
+|---|---|
+| [`01_schema.sql`](database/01_schema.sql) | Definição da estrutura exportada do banco de dados. |
+| [`02_views.sql`](database/02_views.sql) | Definição das visões utilizadas nas consultas. |
+| [`03_indices.sql`](database/03_indices.sql) | Criação dos índices adicionais. |
+| [`04_triggers.sql`](database/04_triggers.sql) | Implementação das funções e dos gatilhos. |
+| [`05_procedures.sql`](database/05_procedures.sql) | Implementação dos procedimentos armazenados. |
+| [`06_permissoes.sql`](database/06_permissoes.sql) | Configuração dos usuários, grupos e privilégios de acesso. |
+| [`07_relatorios.sql`](database/07_relatorios.sql) | Consultas SQL destinadas aos relatórios de negócio. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A integridade dos registros é estabelecida por meio de diferentes mecanismos. As chaves primárias garantem a identificação individual dos registros, enquanto as chaves estrangeiras estabelecem os relacionamentos entre as tabelas.
+
+Também foram implementadas restrições de unicidade destinadas a evitar duplicidades relacionadas às regras de negócio do sistema.
+
+**Quadro 10: Principais restrições adicionais de integridade**
+
+| Tabela | Restrição | Finalidade |
+|---|---|---|
+| `jogo` | `UNIQUE (identificadorigdb)` | Impedir o cadastramento duplicado de um jogo com o mesmo identificador da IGDB. |
+| `loja` | `UNIQUE (identificador_externo)` | Impedir a duplicação de lojas identificadas pela IsThereAnyDeal. |
+| `item_lista_desejos` | `UNIQUE (usuario_id, jogo_id)` | Impedir que um usuário adicione o mesmo jogo mais de uma vez à sua lista de desejos. |
+| `jogo` | `CHECK (TRIM(identificadoritad) <> '')` | Impedir identificadores ITAD vazios ou compostos exclusivamente por espaços comuns. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+As restrições `NOT NULL` também foram utilizadas nos atributos considerados obrigatórios para o funcionamento das funcionalidades e para a manutenção da consistência dos registros.
+
+A geração dos identificadores internos utiliza seis sequências do PostgreSQL, configuradas com valor inicial igual a um e incremento unitário. No caso da tabela `historico_preco`, a utilização de um valor padrão associado à sequência permite a geração dos identificadores durante a inserção automatizada dos registros pelo gatilho responsável pelo histórico.
+
+O script completo de definição da estrutura está disponível em:
+
+- [Script de criação da estrutura do banco de dados](database/01_schema.sql).
+
+A utilização dessas restrições permite que determinadas regras sejam verificadas diretamente pelo banco de dados, complementando as validações realizadas pela aplicação Java.
+
+#### 4.5.4 Índices
+
+Considerando que determinadas consultas são realizadas repetidamente durante a utilização do sistema, foram implementados cinco índices adicionais do tipo B-tree.
+
+A escolha dos atributos indexados considerou principalmente as operações relacionadas à identificação das ofertas, à consulta dos registros históricos e à obtenção dos jogos monitorados.
+
+**Quadro 11: Índices adicionais implementados**
+
+| Índice | Tabela | Atributos indexados | Finalidade |
+|---|---|---|---|
+| `idx_oferta_jogo_loja` | `oferta` | `jogo_id`, `loja_id` | Auxiliar na localização de ofertas durante o monitoramento. |
+| `idx_oferta_loja` | `oferta` | `loja_id` | Auxiliar nas consultas de ofertas associadas a determinada loja. |
+| `idx_historico_oferta_data` | `historico_preco` | `oferta_id`, `data_registro` | Auxiliar na recuperação cronológica dos registros históricos. |
+| `idx_historico_oferta_preco` | `historico_preco` | `oferta_id`, `preco` | Auxiliar na identificação dos menores preços registrados. |
+| `idx_lista_desejos_jogo` | `item_lista_desejos` | `jogo_id` | Auxiliar na identificação dos jogos monitorados e dos usuários interessados. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+Como exemplo, apresenta-se a criação do índice utilizado nas consultas de ofertas associadas a determinado jogo e loja.
+
+```sql
+CREATE INDEX IF NOT EXISTS idx_oferta_jogo_loja
+ON oferta (jogo_id, loja_id);
+```
+
+Esse índice está relacionado a uma das operações recorrentes do monitoramento, na qual o sistema precisa identificar se já existe uma oferta cadastrada para determinado jogo em uma loja específica.
+
+Trata-se de um índice destinado ao desempenho das consultas, não de uma restrição de unicidade. A seleção e a atualização das ofertas correspondentes são realizadas conforme a lógica implementada na aplicação.
+
+Os demais índices estão disponíveis no seguinte arquivo:
+
+- [Script de criação dos índices](database/03_indices.sql).
+
+A implementação desses recursos busca proporcionar condições adequadas para a execução das consultas à medida que aumenta a quantidade de informações armazenadas. Entretanto, não foram estabelecidas, neste trabalho, métricas quantitativas de desempenho que permitam determinar os ganhos individuais proporcionados por cada índice.
+
+#### 4.5.5 Views e consultas dos relatórios
+
+Foram implementadas três *views* destinadas à organização e à recuperação de informações relevantes ao modelo de negócio do Ocelot Games.
+
+As *views* utilizam junções entre tabelas e, quando necessário, operações de agrupamento e funções de agregação, permitindo disponibilizar informações consolidadas sem exigir a repetição integral das consultas em cada relatório.
+
+**Quadro 12: *Views* implementadas no banco de dados**
+
+| View | Finalidade |
+|---|---|
+| `vw_ofertas_disponiveis` | Reunir informações dos jogos, das lojas e das ofertas disponíveis, incluindo a economia proporcionada. |
+| `vw_jogos_monitorados` | Identificar os jogos presentes nas listas de desejos e a quantidade de usuários interessados. |
+| `vw_resumo_historico_precos` | Consolidar informações históricas dos preços por jogo, loja e moeda. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A *view* `vw_ofertas_disponiveis` utiliza junções entre as tabelas `oferta`, `jogo` e `loja`, considerando somente ofertas cuja disponibilidade está registrada como verdadeira. Também calcula a economia absoluta a partir da diferença entre o preço original e o preço atual.
+
+A *view* `vw_jogos_monitorados` utiliza a associação entre jogos e itens das listas de desejos para identificar a quantidade de usuários distintos interessados em cada produto, além das datas da primeira e da última adição registradas nas listas existentes.
+
+A *view* `vw_resumo_historico_precos` realiza junções entre os registros históricos, as ofertas, os jogos e as lojas. Por meio de funções de agregação, são obtidos o menor preço, o maior preço, o preço médio, a quantidade de registros históricos e as datas correspondentes ao primeiro e ao último registro.
+
+As definições completas das três *views* encontram-se disponíveis em:
+
+- [Script de criação das views](database/02_views.sql).
+
+A partir dessas estruturas, foram desenvolvidas três consultas SQL destinadas à geração de relatórios de negócio, apresentadas nas subseções seguintes.
+
+##### 4.5.5.1 Relatório das melhores ofertas
+
+O primeiro relatório tem como objetivo identificar as dez ofertas disponíveis que apresentam as maiores economias monetárias.
+
+A consulta utiliza a visão `vw_ofertas_disponiveis` e realiza uma junção adicional com a tabela `jogo`, permitindo apresentar informações complementares, como a avaliação e a data de lançamento dos produtos.
+
+```sql
+SELECT
+    v.jogo,
+    v.loja,
+    j.avaliacao,
+    j.data_lancamento,
+    v.preco_original,
+    v.preco_atual,
+    v.percentual_desconto,
+    v.economia,
+    v.moeda
+FROM public.vw_ofertas_disponiveis v
+INNER JOIN public.jogo j
+    ON v.jogo_id = j.id
+WHERE v.moeda = 'BRL'
+    AND v.economia > 0
+ORDER BY v.economia DESC,
+         v.oferta_id ASC
+LIMIT 10;
+```
+
+São consideradas somente ofertas em reais que apresentam uma redução positiva de preço. Os resultados são organizados em ordem decrescente de economia, utilizando o identificador da oferta como critério complementar de ordenação.
+
+O relatório está relacionado à proposta de valor do sistema, uma vez que possibilita identificar as ofertas armazenadas no banco de dados que apresentam as maiores reduções monetárias.
+
+##### 4.5.5.2 Relatório dos jogos mais monitorados
+
+O segundo relatório foi desenvolvido com o objetivo de identificar os jogos que possuem a maior quantidade de usuários interessados em acompanhar seus preços.
+
+A consulta utiliza a visão `vw_jogos_monitorados`, complementando suas informações por meio de uma junção com a tabela `jogo`.
+
+```sql
+SELECT
+    v.jogo_id,
+    v.jogo,
+    j.avaliacao,
+    j.quantidade_avaliacoes,
+    j.data_lancamento,
+    v.quantidade_usuarios,
+    v.primeira_adicao,
+    v.ultima_adicao
+FROM public.vw_jogos_monitorados v
+INNER JOIN public.jogo j
+    ON v.jogo_id = j.id
+ORDER BY v.quantidade_usuarios DESC,
+         v.jogo ASC,
+         v.jogo_id ASC;
+```
+
+A ordenação considera inicialmente a quantidade de usuários interessados, seguida pelo nome e pelo identificador do jogo.
+
+Esse relatório permite analisar os interesses manifestados pelos usuários do Ocelot Games, fornecendo informações que poderiam auxiliar na identificação de produtos com maior demanda dentro da aplicação.
+
+Diferentemente dos indicadores de popularidade obtidos por meio das APIs externas, esse relatório utiliza informações provenientes das próprias interações dos usuários com o sistema.
+
+##### 4.5.5.3 Relatório de análise do histórico de preços
+
+O terceiro relatório tem como finalidade analisar o comportamento dos preços registrados durante o monitoramento dos jogos comercializados pelas diferentes lojas digitais.
+
+A consulta utiliza a visão `vw_resumo_historico_precos` e realiza uma junção adicional com a tabela `loja`, permitindo complementar os resultados com o endereço eletrônico e a situação cadastral do estabelecimento.
+
+```sql
+SELECT
+    v.jogo,
+    v.loja,
+    l.url AS url_loja,
+    l.ativo AS loja_ativa,
+    v.moeda,
+    v.menor_preco,
+    v.maior_preco,
+    v.preco_medio,
+    v.maior_preco - v.menor_preco AS amplitude_preco,
+    v.quantidade_registros,
+    v.primeiro_registro,
+    v.ultimo_registro
+FROM public.vw_resumo_historico_precos v
+INNER JOIN public.loja l
+    ON v.loja_id = l.id
+ORDER BY v.quantidade_registros DESC,
+         v.jogo ASC,
+         v.jogo_id ASC,
+         v.loja_id ASC,
+         v.moeda ASC
+LIMIT 15;
+```
+
+Além das informações disponibilizadas pela visão, a consulta calcula a amplitude dos preços registrados, representada pela diferença entre o maior e o menor preço observado.
+
+Os resultados são ordenados prioritariamente pela quantidade de registros históricos, sendo apresentados até quinze resultados.
+
+Cabe destacar que o preço médio apresentado corresponde à média aritmética dos registros armazenados, não considerando o período durante o qual cada preço permaneceu vigente. Dessa forma, sua interpretação deve levar em consideração as características do processo de monitoramento.
+
+Os três relatórios estão reunidos no seguinte arquivo:
+
+- [Script SQL dos relatórios de negócio](database/07_relatorios.sql).
+
+A implementação dessas consultas permite utilizar os dados armazenados para finalidades que ultrapassam a apresentação individual das ofertas, possibilitando a análise de informações comerciais e dos interesses manifestados pelos usuários.
+
+#### 4.5.6 Gatilhos (triggers)
+
+A utilização de gatilhos no banco de dados foi motivada pela necessidade de automatizar determinadas operações e estabelecer regras de integridade diretamente na camada de persistência.
+
+Foram implementados dois gatilhos associados à tabela `oferta`, responsáveis pela validação das informações comerciais e pelo registro automatizado do histórico de preços.
+
+##### 4.5.6.1 Validação das ofertas
+
+O gatilho `trigger_validar_oferta` é executado antes das operações de inserção e atualização de registros na tabela `oferta`.
+
+Sua finalidade consiste em verificar se as informações comerciais atendem às condições estabelecidas pelas regras de negócio do sistema.
+
+A definição do gatilho é apresentada a seguir.
+
+```sql
+CREATE OR REPLACE TRIGGER trigger_validar_oferta
+BEFORE INSERT OR UPDATE
+ON public.oferta
+FOR EACH ROW
+EXECUTE FUNCTION public.validar_oferta();
+```
+
+A função `validar_oferta()` verifica as seguintes condições:
+
+- O preço original não pode ser negativo.
+- O preço atual não pode ser negativo.
+- O preço atual não pode ser superior ao preço original.
+- O percentual de desconto deve estar compreendido entre 0 e 100.
+- A moeda utilizada deve corresponder a BRL.
+
+Caso alguma dessas condições não seja atendida, a função gera uma exceção, impedindo a conclusão da operação.
+
+A utilização desse mecanismo permite que as regras sejam aplicadas independentemente da origem da operação, contemplando tanto as alterações realizadas pela aplicação quanto aquelas executadas diretamente por meio de comandos SQL.
+
+##### 4.5.6.2 Registro do histórico de preços
+
+O gatilho `trigger_historico_preco` constitui um dos principais mecanismos de integração entre o banco de dados e as funcionalidades do Ocelot Games.
+
+Sua finalidade consiste em registrar automaticamente as informações históricas de uma oferta após sua inserção ou quando ocorrem alterações relevantes em seus dados comerciais.
+
+```sql
+CREATE OR REPLACE TRIGGER trigger_historico_preco
+AFTER INSERT OR UPDATE
+ON public.oferta
+FOR EACH ROW
+EXECUTE FUNCTION public.registrar_historico_preco();
+```
+
+Durante a inserção de uma nova oferta, a função `registrar_historico_preco()` cria seu primeiro registro histórico.
+
+Nas operações de atualização, são comparados os valores anteriores e os novos valores referentes ao preço atual, ao percentual de desconto e à moeda.
+
+```sql
+ELSIF OLD.preco_atual IS DISTINCT FROM NEW.preco_atual
+   OR OLD.percentual_desconto IS DISTINCT FROM NEW.percentual_desconto
+   OR OLD.moeda IS DISTINCT FROM NEW.moeda THEN
+```
+
+Quando pelo menos uma dessas informações sofre alteração, é inserido um novo registro na tabela `historico_preco`, contendo o identificador da oferta, o preço atual, o percentual de desconto, a moeda e a data da consulta.
+
+Essa condição evita que atualizações nas quais os valores comerciais permanecem inalterados produzam registros históricos repetitivos. A simples atualização da data da consulta ou da disponibilidade da oferta, por exemplo, não é suficiente para gerar um novo registro.
+
+O mecanismo permite que a aplicação Java concentre suas responsabilidades na obtenção, no processamento e na persistência das ofertas, enquanto o próprio PostgreSQL realiza o armazenamento das informações históricas.
+
+A implementação completa das funções e dos gatilhos encontra-se disponível em:
+
+- [Script de criação dos triggers](database/04_triggers.sql).
+
+A combinação dos dois gatilhos permite validar as informações comerciais antes de sua persistência e registrar posteriormente as alterações relevantes, contribuindo para a integridade e a rastreabilidade dos dados.
+
+#### 4.5.7 Procedimentos armazenados
+
+Foram implementados dois procedimentos armazenados (*stored procedures*) destinados à execução de operações administrativas relacionadas à disponibilidade das ofertas.
+
+Ambos foram desenvolvidos utilizando PL/pgSQL, linguagem procedural disponibilizada pelo PostgreSQL.
+
+##### 4.5.7.1 Desativação de ofertas desatualizadas
+
+O procedimento `desativar_ofertas_desatualizadas` foi desenvolvido para identificar ofertas disponíveis cuja última consulta registrada ocorreu há um período superior ao limite informado.
+
+O procedimento recebe como parâmetro uma quantidade de dias, que deve possuir valor positivo. Após validar esse parâmetro, são desativadas as ofertas que atendem à condição estabelecida.
+
+A operação principal é representada pelo seguinte trecho:
+
+```sql
+UPDATE public.oferta
+SET disponivel = FALSE
+WHERE disponivel = TRUE
+  AND data_consulta < LOCALTIMESTAMP
+      - (p_dias * INTERVAL '1 day');
+```
+
+Como exemplo, o procedimento pode ser executado para desativar ofertas cuja última consulta ocorreu há mais de sete dias.
+
+```sql
+CALL public.desativar_ofertas_desatualizadas(7);
+```
+
+Após a execução, o procedimento informa a quantidade de ofertas desativadas.
+
+Sua finalidade consiste em disponibilizar um recurso administrativo para o tratamento de registros comerciais que deixaram de receber atualizações durante determinado período.
+
+##### 4.5.7.2 Desativação de ofertas de jogos não monitorados
+
+O procedimento `desativar_ofertas_nao_monitoradas` foi desenvolvido considerando a regra de negócio segundo a qual somente os jogos presentes nas listas de desejos participam do monitoramento automatizado.
+
+A operação identifica ofertas disponíveis associadas a jogos que não possuem mais registros correspondentes na tabela `item_lista_desejos`.
+
+```sql
+UPDATE public.oferta o
+SET disponivel = FALSE
+WHERE o.disponivel = TRUE
+  AND NOT EXISTS (
+      SELECT 1
+      FROM public.item_lista_desejos i
+      WHERE i.jogo_id = o.jogo_id
+  );
+```
+
+A execução do procedimento é realizada por meio do comando:
+
+```sql
+CALL public.desativar_ofertas_nao_monitoradas();
+```
+
+Assim como no procedimento anterior, é informada a quantidade de ofertas desativadas.
+
+A operação permite atualizar a situação das ofertas de jogos que deixaram de participar do monitoramento, evitando que seus registros sejam tratados como ofertas disponíveis nas consultas administrativas ao banco.
+
+Os dois procedimentos realizam a desativação lógica das ofertas, sem excluir seus registros. Dessa forma, são preservados os relacionamentos existentes e as informações históricas correspondentes.
+
+Esses procedimentos foram disponibilizados como recursos administrativos do banco de dados, não sendo necessário associar sua execução automática ao fluxo principal de monitoramento da aplicação.
+
+A implementação completa está disponível em:
+
+- [Script de criação dos procedimentos armazenados](database/05_procedures.sql).
+
+A utilização desses recursos permite realizar operações de manutenção relacionadas às regras de negócio diretamente no PostgreSQL, preservando os dados necessários à análise histórica.
+
+#### 4.5.8 Políticas de acesso
+
+A configuração das políticas de acesso ao banco de dados foi realizada utilizando o sistema de papéis (*roles*) disponibilizado pelo PostgreSQL.
+
+Foram definidos três grupos de acesso, destinados a estabelecer diferentes níveis de responsabilidade sobre as informações e os objetos do banco de dados.
+
+Cada grupo está associado a um usuário correspondente, permitindo organizar os privilégios de acordo com a finalidade de utilização.
+
+**Quadro 13: Grupos e usuários do banco de dados**
+
+| Grupo | Usuário associado | Finalidade |
+|---|---|---|
+| `grupo_ocelot_admin` | `ocelot_admin` | Administração dos objetos e execução de operações administrativas. |
+| `grupo_ocelot_app` | `ocelot_app` | Operações necessárias ao funcionamento da aplicação. |
+| `grupo_ocelot_consulta` | `ocelot_consulta` | Consulta de informações e execução dos relatórios de negócio. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+Os três grupos recebem privilégios de conexão ao banco de dados e de utilização do esquema `public`. Entretanto, os privilégios relacionados às tabelas, sequências e demais objetos são concedidos de acordo com as responsabilidades estabelecidas para cada grupo.
+
+O grupo administrador recebe privilégios sobre o esquema, as tabelas, as sequências e as rotinas existentes. Também é estabelecida sua propriedade sobre os principais objetos implementados no projeto.
+
+O grupo destinado à aplicação recebe privilégios para realizar operações de consulta, inserção, atualização e exclusão de registros, além daqueles necessários à utilização das sequências.
+
+```sql
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON ALL TABLES IN SCHEMA public
+TO grupo_ocelot_app;
+
+GRANT USAGE, SELECT
+ON ALL SEQUENCES IN SCHEMA public
+TO grupo_ocelot_app;
+```
+
+O grupo destinado às consultas recebe privilégios de leitura sobre as três visões implementadas.
+
+```sql
+GRANT SELECT ON
+    public.vw_ofertas_disponiveis,
+    public.vw_jogos_monitorados,
+    public.vw_resumo_historico_precos
+TO grupo_ocelot_consulta;
+```
+
+Também são concedidos privilégios de leitura sobre determinados atributos das tabelas `jogo` e `loja`, necessários à execução dos relatórios que realizam junções adicionais.
+
+Para restringir a execução dos procedimentos administrativos, foram revogados os privilégios de execução concedidos ao papel `PUBLIC`, sendo estabelecida a concessão específica dessas operações ao grupo administrador.
+
+O script também contempla a definição de privilégios padrão para determinados objetos futuros criados pelo grupo administrador.
+
+A configuração completa encontra-se disponível em:
+
+- [Script de usuários, grupos e privilégios](database/06_permissoes.sql).
+
+A separação entre esses perfis permite estabelecer diferentes responsabilidades sobre o banco de dados, evitando a necessidade de conceder privilégios administrativos a todos os usuários. A utilização efetiva desses perfis depende também da configuração das credenciais e das conexões estabelecidas no ambiente de execução.
+
+Essas políticas são distintas dos mecanismos de autenticação dos consumidores na aplicação web, uma vez que tratam diretamente das permissões concedidas pelo PostgreSQL.
+
+#### 4.5.9 Backup e restauração
+
+Considerando a importância das informações armazenadas, especialmente dos registros históricos acumulados durante o monitoramento, foi implementado um mecanismo automatizado de geração de cópias de segurança do banco de dados.
+
+A implementação foi organizada em duas classes Java: `BackupInicializador` e `BackupService`.
+
+A classe `BackupInicializador` utiliza o evento `ApplicationReadyEvent` do Spring Boot para acionar o processo após a inicialização da aplicação. Sua utilização está condicionada à propriedade de configuração `backup.enabled`, que deve possuir valor verdadeiro.
+
+A classe `BackupService` concentra as operações necessárias à geração do arquivo de backup, utilizando o utilitário `pg_dump` disponibilizado pelo PostgreSQL.
+
+O processo utiliza o formato personalizado (*custom*) de exportação, produzindo arquivos com a extensão `.backup`, que podem ser utilizados posteriormente pelo utilitário `pg_restore`.
+
+Os arquivos são identificados pela data de sua geração, conforme o seguinte padrão:
+
+```text
+ocelotGames_auto_AAAA-MM-DD.backup
+```
+
+Antes de iniciar o procedimento, a aplicação verifica se já existe um arquivo de backup não vazio correspondente à data atual. Caso exista, a geração de um novo arquivo é dispensada.
+
+Dessa forma, evita-se a criação de cópias redundantes quando a aplicação é inicializada diversas vezes durante um mesmo dia. Entretanto, como o processo é acionado na inicialização, não há garantia de geração diária caso a aplicação permaneça continuamente em execução.
+
+A geração utiliza inicialmente um arquivo temporário e possui um limite de cinco minutos para a conclusão do processo. Após o encerramento do utilitário, são verificados seu código de saída e a existência de conteúdo no arquivo gerado.
+
+Somente após essas verificações o arquivo temporário é transferido para seu endereço definitivo.
+
+Também foi implementada uma política de retenção, responsável por controlar a quantidade de backups armazenados. A quantidade padrão é de sete arquivos, podendo ser alterada por meio das propriedades de configuração da aplicação.
+
+Após a geração bem-sucedida de um novo backup, os arquivos são organizados de acordo com suas datas, sendo removidos aqueles que excedem o limite de retenção estabelecido.
+
+**Quadro 14: Política de backup do Ocelot Games**
+
+| Elemento | Configuração |
+|---|---|
+| Tipo de backup | Exportação lógica do banco de dados. |
+| Ferramenta de geração | `pg_dump`. |
+| Formato | Custom (`.backup`). |
+| Acionamento | Inicialização da aplicação, quando habilitado. |
+| Frequência | No máximo uma cópia por data pelo mecanismo implementado. |
+| Tempo limite | Cinco minutos por tentativa. |
+| Retenção padrão | Sete arquivos de backup. |
+| Verificação | Código de saída do processo e tamanho do arquivo. |
+| Ferramenta de restauração | `pg_restore`. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A política estabelecida busca manter cópias recentes das informações armazenadas, evitando a geração desnecessária de arquivos e permitindo a recuperação dos dados em caso de falhas. Sua implementação foi complementada pela realização de testes de restauração.
+
+##### 4.5.9.1 Procedimento de restauração
+
+A restauração dos arquivos de backup foi realizada utilizando o DBeaver, por meio de sua integração com o utilitário `pg_restore` do PostgreSQL.
+
+Para verificar a efetividade do mecanismo de recuperação, foram realizados dois testes de restauração durante o desenvolvimento do projeto. O segundo teste ocorreu em 28 de novembro de 2026, após a consolidação da estrutura definitiva do banco de dados.
+
+Inicialmente, foi criada uma base de dados denominada `ocelotGames_restore_final`, destinada exclusivamente à validação do procedimento, evitando alterações na base original utilizada pela aplicação.
+
+Após a restauração do arquivo de backup, foram realizadas consultas SQL para verificar a existência das tabelas e comparar a quantidade de registros armazenados nas bases original e restaurada.
+
+O Quadro 15 apresenta os resultados obtidos durante esse procedimento.
+
+**Quadro 15: Resultados do teste de restauração do banco de dados**
+
+| Tabela | Registros originais | Registros restaurados |
+|---|---:|---:|
+| `historico_preco` | 145 | 145 |
+| `item_lista_desejos` | 11 | 11 |
+| `jogo` | 20 | 20 |
+| `loja` | 35 | 35 |
+| `oferta` | 63 | 63 |
+| `usuario` | 1 | 1 |
+| **Total** | **275** | **275** |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+Os resultados demonstraram a recuperação das seis tabelas e a correspondência entre as quantidades de registros existentes nas bases original e restaurada, totalizando 275 registros em cada uma delas.
+
+Embora a comparação quantitativa não constitua, isoladamente, uma verificação integral do conteúdo de todos os registros, os resultados obtidos evidenciam o funcionamento do procedimento de recuperação da estrutura relacional e dos dados armazenados.
+
+A restauração constitui uma operação administrativa manual, não sendo executada automaticamente pela aplicação Java. Para sua realização em situações futuras, deve-se selecionar um arquivo de backup válido e utilizar o utilitário `pg_restore`, preferencialmente realizando uma recuperação inicial em uma base separada para evitar o comprometimento dos dados existentes.
+
+Também é necessário considerar que os papéis globais do PostgreSQL não são exportados individualmente pelo `pg_dump`. Dessa forma, em uma recuperação realizada em outro ambiente, os usuários, grupos e respectivos privilégios devem ser preservados separadamente ou restabelecidos por meio dos mecanismos administrativos e scripts disponibilizados pelo projeto.
+
+As orientações de utilização dos utilitários encontram-se disponíveis na documentação oficial do PostgreSQL:
+
+- [Documentação do pg_dump](https://www.postgresql.org/docs/18/app-pgdump.html).
+- [Documentação do pg_restore](https://www.postgresql.org/docs/18/app-pgrestore.html).
+- [Documentação do pg_dumpall](https://www.postgresql.org/docs/18/app-pg-dumpall.html).
+
+A geração automatizada de backups, associada à política de retenção e à realização dos testes de restauração, constitui a estratégia adotada para a preservação das informações do Ocelot Games, especialmente dos registros históricos acumulados durante o monitoramento de preços.
+
+De maneira geral, os recursos implementados no PostgreSQL demonstram que o banco de dados do Ocelot Games não se limita ao armazenamento das informações. Sua estrutura também contempla mecanismos de integridade, automatização de operações, controle de acesso, recuperação de dados e análise de informações relacionadas ao modelo de negócio, integrando os conhecimentos adquiridos na disciplina de Banco de Dados II às funcionalidades desenvolvidas na aplicação.
